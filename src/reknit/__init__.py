@@ -16,6 +16,7 @@ from .models import DoctorResult, ProjectOverview, RetrievalResult
 from .project import Project, open_project
 from .review.dependencies import ReviewResult
 from .output.report import load_report, save_report
+from .web import DEFAULT_WEB_URL, build_web_url, open_in_web
 from .execution import (
     DockerExecutionBackend,
     EnvironmentSpec,
@@ -43,6 +44,9 @@ __all__ = [
     "ReviewResult",
     "save_report",
     "load_report",
+    "DEFAULT_WEB_URL",
+    "build_web_url",
+    "open_in_web",
     "EnvironmentSpec",
     "ExecutionBackend",
     "ProvisionedEnvironment",

@@ -4,11 +4,12 @@ import { isManifest, repositorySummary } from './repository-manifests.js'
 import CloudReview from './cloud-review.jsx'
 import StartupEvidence from './startup-evidence.jsx'
 import PullReview from './pull-review.jsx'
+import CliReportView, { decodeReportFragment, normalizeCliReport } from './cli-report.jsx'
 
 const clientId = import.meta.env.VITE_GITHUB_CLIENT_ID
 const installUrl = import.meta.env.VITE_GITHUB_INSTALL_URL
 const authKey = 'reknit.github.authorization'
-import {GitBranch, ArrowUpRight, Terminal, Copy, ScanSearch, Boxes, FlaskConical, LockKeyhole, LogOut, FolderGit2} from 'lucide-react'
+import {GitBranch, ArrowUpRight, Terminal, Copy, ScanSearch, Boxes, FlaskConical, LockKeyhole, LogOut, FolderGit2, Upload} from 'lucide-react'
 
 function Network(){
   return <svg className="network" viewBox="0 0 420 200" aria-hidden="true">
@@ -24,14 +25,14 @@ function Network(){
   </svg>
 }
 
-function LocalCommand(){
+function CopyCommand({command}){
   const [status,setStatus]=useState('')
-  return <div className="command"><Terminal size={18}/> <code>npx reknit</code>
-    <button aria-label="Copy command" onClick={async()=>{
-      try { await navigator.clipboard.writeText('npx reknit'); setStatus('Copied') }
+  return <div className="command"><Terminal size={16}/> <code>{command}</code>
+    <button type="button" aria-label={'Copy '+command} onClick={async()=>{
+      try { await navigator.clipboard.writeText(command); setStatus('Copied') }
       catch { setStatus('Select to copy') }
       setTimeout(()=>setStatus(''),2500)
-    }}>{status || <Copy size={16}/>}</button></div>
+    }}>{status || <Copy size={15}/>}</button></div>
 }
 
 function base64url(bytes) {
@@ -111,14 +112,17 @@ async function readManifests(repo, token) {
   return {...summary, warnings: [...summary.warnings, ...warnings], commit: ref.sha}
 }
 
-function initialInventory() {
-  const fragment = new URLSearchParams(location.hash.slice(1)).get('inventory')
-  if (!fragment) return {summary: null, error: ''}
+function initialFragmentState() {
+  const params = new URLSearchParams(location.hash.slice(1))
+  const reportFragment = params.get('report')
+  if (reportFragment) return {summary: null, error: '', reportFragment}
+  const fragment = params.get('inventory')
+  if (!fragment) return {summary: null, error: '', reportFragment: ''}
   try {
     if (fragment.length > 100000) throw new Error('The dependency inventory is too large.')
-    return {summary: decodeInventory(fragment), error: ''}
+    return {summary: decodeInventory(fragment), error: '', reportFragment: ''}
   } catch (error) {
-    return {summary: null, error: error.message}
+    return {summary: null, error: error.message, reportFragment: ''}
   }
 }
 
@@ -159,11 +163,12 @@ function Inventory({ summary }) {
 }
 
 export function Workspace({ api }) {
-  const [initial] = useState(initialInventory)
-  const [mode,setMode] = useState(initial.summary || initial.error || location.pathname!=='/' || location.search.includes('repository') ? 'repo':'pr')
+  const [initial] = useState(initialFragmentState)
+  const [mode,setMode] = useState(initial.summary || initial.error || initial.reportFragment || location.pathname!=='/' || location.search.includes('repository') ? 'repo':'pr')
   const [summary, setSummary] = useState(initial.summary)
+  const [cliReport, setCliReport] = useState(null)
   const [error, setError] = useState(initial.error)
-  const [busy, setBusy] = useState('')
+  const [busy, setBusy] = useState(initial.reportFragment ? 'Decoding CLI report…' : '')
   const [user, setUser] = useState(null)
   const [token, setToken] = useState('')
   const [repos, setRepos] = useState([])
@@ -173,8 +178,43 @@ export function Workspace({ api }) {
   const [selection, setSelection] = useState('')
 
   useEffect(() => {
+    function handleFragment(hashText) {
+      const params = new URLSearchParams(hashText.slice(1))
+      const reportFragment = params.get('report')
+      if (reportFragment) {
+        setMode('repo')
+        setBusy('Decoding CLI report…')
+        decodeReportFragment(reportFragment)
+          .then(decoded => { setCliReport(decoded); setError('') })
+          .catch(err => setError(err.message))
+          .finally(() => setBusy(''))
+        history.replaceState(null, '', location.pathname + location.search)
+        return
+      }
+      const inventoryFragment = params.get('inventory')
+      if (inventoryFragment) {
+        try {
+          if (inventoryFragment.length > 100000) throw new Error('The dependency inventory is too large.')
+          setSummary(decodeInventory(inventoryFragment))
+          setError('')
+          setMode('repo')
+        } catch (err) {
+          setError(err.message)
+        }
+        history.replaceState(null, '', location.pathname + location.search)
+      }
+    }
+    if (initial.reportFragment) {
+      setBusy('Decoding CLI report…')
+      decodeReportFragment(initial.reportFragment)
+        .then(decoded => { setCliReport(decoded); setError('') })
+        .catch(err => setError(err.message))
+        .finally(() => setBusy(''))
+    }
     if (location.hash) history.replaceState(null, '', location.pathname + location.search)
-    if (location.pathname !== '/github/callback') return
+    const onHashChange = () => handleFragment(location.hash)
+    window.addEventListener('hashchange', onHashChange)
+    if (location.pathname !== '/github/callback') return () => window.removeEventListener('hashchange', onHashChange)
     const params = new URLSearchParams(location.search)
     history.replaceState(null, '', '/workspace')
     const entered = sessionStorage.getItem(authKey)
@@ -207,6 +247,7 @@ export function Workspace({ api }) {
       }
     }
     exchange()
+    return () => window.removeEventListener('hashchange', onHashChange)
   }, [])
 
   async function analyze() {
@@ -243,6 +284,29 @@ export function Workspace({ api }) {
       setSummary(inventory)
     } catch(e) {setError(e.message)}
     finally {setBusy('')}
+  }
+
+  async function loadReportFile(event) {
+    const file = event.target.files?.[0]
+    event.target.value = ''
+    if (!file) return
+    if (file.size > 5 * 1024 * 1024) {
+      setError('Report file exceeds the 5 MiB viewer limit.')
+      setMode('repo')
+      return
+    }
+    setBusy('Loading CLI report…')
+    setError('')
+    try {
+      const parsed = JSON.parse(await file.text())
+      setCliReport(normalizeCliReport(parsed))
+      setMode('repo')
+    } catch (err) {
+      setError(err.message || 'Could not parse JSON report.')
+      setMode('repo')
+    } finally {
+      setBusy('')
+    }
   }
 
   function signOut() {
@@ -290,6 +354,7 @@ export function Workspace({ api }) {
       </div>
     </section>
     <StartupEvidence api={api}/>
+    {cliReport && <CliReportView envelope={cliReport} onClear={() => setCliReport(null)}/>}
     {summary ? <>
       <div className="metrics">{[['Manifests',summary.files.length],['Declarations',summary.rows.length],['Warnings',summary.warnings.length],['Revision',summary.commit?.slice(0,8)||'Local']].map(([label,value])=>
         <div key={label}>{label}<strong>{value}</strong></div>)}</div>
@@ -303,7 +368,19 @@ export function Workspace({ api }) {
           <section key={title}><Icon size={22}/><h3>{title}</h3><p>{info}</p></section>)}
     </div>}
     </>}
-    <section className="local-strip"><div><h2>Working locally?</h2><p>Open a dependency inventory from your project root. <a href="https://www.npmjs.com/package/reknit">CLI docs ↗</a></p></div><LocalCommand/></section>
+    <section className="local-strip cli-connect">
+      <div>
+        <h2>Connect pip, npm, and CLI reports</h2>
+        <p>Run REKNIT locally and open redacted results right here — reports stay in the URL fragment or browser memory. <a href="https://www.npmjs.com/package/reknit">npm docs ↗</a></p>
+        <div className="cli-commands">
+          <CopyCommand command="pip install reknit"/>
+          <CopyCommand command="reknit review-change --base HEAD~1 --head HEAD --open"/>
+          <CopyCommand command="npx reknit"/>
+          <CopyCommand command="npx reknit open report.json"/>
+        </div>
+      </div>
+      <label className="cli-upload"><Upload size={16}/>Open CLI report (.json)<input className="cli-file-input" type="file" accept=".json,application/json" onChange={loadReportFile}/></label>
+    </section>
     <footer><LockKeyhole size={14}/> Read-only GitHub access · No changes pushed</footer>
   </main>
 }

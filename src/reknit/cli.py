@@ -9,6 +9,7 @@ from . import __version__, open_project
 from .errors import InvalidInputError, ReKnitError
 from .output.report import load_report, save_report
 from .runtime.repair import RepairLimits
+from .web import open_in_web
 
 
 def _common(parser: argparse.ArgumentParser) -> None:
@@ -16,6 +17,8 @@ def _common(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--config", type=Path)
     parser.add_argument("--format", choices=("text", "json"), default="text")
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--open", dest="open_web", action="store_true", help="Open the result in the REKNIT web dashboard.")
+    parser.add_argument("--web-url", help="Override the REKNIT web dashboard origin (default: REKNIT_WEB_URL or https://reknit.amplify.app).")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -103,10 +106,24 @@ def build_parser() -> argparse.ArgumentParser:
     report.add_argument("path", type=Path)
     report.add_argument("--format", choices=("text", "json"), default="text")
     report.add_argument("--output", type=Path)
+    report.add_argument("--open", dest="open_web", action="store_true", help="Open the report in the REKNIT web dashboard.")
+    report.add_argument("--web-url", help="Override the REKNIT web dashboard origin (default: REKNIT_WEB_URL or https://reknit.amplify.app).")
+    web_open = commands.add_parser("open", help="Open a saved REKNIT JSON report in the web dashboard.")
+    web_open.add_argument("path", type=Path)
+    web_open.add_argument("--print", dest="print_only", action="store_true", help="Print the web dashboard URL without opening a browser.")
+    web_open.add_argument("--web-url", help="Override the REKNIT web dashboard origin (default: REKNIT_WEB_URL or https://reknit.amplify.app).")
     return parser
 
 
-def _emit(value: object, output_format: str, output_path: Path | None = None) -> None:
+def _emit(
+    value: object,
+    output_format: str,
+    output_path: Path | None = None,
+    *,
+    open_web: bool = False,
+    web_url: str | None = None,
+    command: str | None = None,
+) -> None:
     payload = value.to_dict() if hasattr(value, "to_dict") else value
     if output_path is not None:
         if not isinstance(payload, dict):
@@ -117,6 +134,12 @@ def _emit(value: object, output_format: str, output_path: Path | None = None) ->
     else:
         for key, item in payload.items():
             print(f"{key}: {item}")
+    if open_web:
+        if not isinstance(payload, dict):
+            raise InvalidInputError("Only object results can be opened in the web dashboard.")
+        url = open_in_web(payload, web_url=web_url, command=command)
+        stream = sys.stderr if output_format == "json" else sys.stdout
+        print(f"Web dashboard: {url}", file=stream)
 
 
 def _result_exit_code(payload: object) -> int:
@@ -131,44 +154,49 @@ def _result_exit_code(payload: object) -> int:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
+        if args.command == "open":
+            url = open_in_web(load_report(args.path), web_url=args.web_url, command="open", print_only=args.print_only)
+            print(url)
+            return 0
         if args.command == "report":
-            _emit(load_report(args.path), args.format, args.output)
+            _emit(load_report(args.path), args.format, args.output, open_web=args.open_web, web_url=args.web_url, command="report")
             return 0
         project = open_project(args.root, config_path=args.config)
+        emit_kwargs = {"open_web": args.open_web, "web_url": args.web_url, "command": args.command}
         if args.command == "init":
             path = project.initialize()
-            _emit({"version": 1, "package_version": __version__, "index_path": str(path)}, args.format, args.output)
+            _emit({"version": 1, "package_version": __version__, "index_path": str(path)}, args.format, args.output, **emit_kwargs)
         elif args.command == "doctor":
-            _emit(project.doctor(), args.format, args.output)
+            _emit(project.doctor(), args.format, args.output, **emit_kwargs)
         elif args.command == "overview":
-            _emit(project.overview(), args.format, args.output)
+            _emit(project.overview(), args.format, args.output, **emit_kwargs)
         elif args.command == "index":
-            _emit(project.refresh_index(force=args.force), args.format, args.output)
+            _emit(project.refresh_index(force=args.force), args.format, args.output, **emit_kwargs)
         elif args.command == "symbol":
-            _emit(project.find_symbol(args.name, all_matches=args.all), args.format, args.output)
+            _emit(project.find_symbol(args.name, all_matches=args.all), args.format, args.output, **emit_kwargs)
         elif args.command == "callers":
-            _emit(project.callers(args.target), args.format, args.output)
+            _emit(project.callers(args.target), args.format, args.output, **emit_kwargs)
         elif args.command == "callees":
-            _emit(project.callees(args.target), args.format, args.output)
+            _emit(project.callees(args.target), args.format, args.output, **emit_kwargs)
         elif args.command == "dependencies":
-            _emit(project.dependencies(args.target), args.format, args.output)
+            _emit(project.dependencies(args.target), args.format, args.output, **emit_kwargs)
         elif args.command == "impact":
-            _emit(project.impact(args.target, depth=args.depth), args.format, args.output)
+            _emit(project.impact(args.target, depth=args.depth), args.format, args.output, **emit_kwargs)
         elif args.command == "tests":
-            _emit(project.tests(args.target), args.format, args.output)
+            _emit(project.tests(args.target), args.format, args.output, **emit_kwargs)
         elif args.command == "retrieve":
-            _emit(project.retrieve(args.query, budget=args.tokens, depth=args.depth, full_file=args.full_file), args.format, args.output)
+            _emit(project.retrieve(args.query, budget=args.tokens, depth=args.depth, full_file=args.full_file), args.format, args.output, **emit_kwargs)
         elif args.command == "probes":
-            _emit(project.select_runtime_probes(args.dependencies, max_probes=args.max_probes, max_depth=args.depth, total_budget_seconds=args.budget), args.format, args.output)
+            _emit(project.select_runtime_probes(args.dependencies, max_probes=args.max_probes, max_depth=args.depth, total_budget_seconds=args.budget), args.format, args.output, **emit_kwargs)
         elif args.command == "compare-probes":
-            _emit(project.compare_runtime_probes(args.dependencies, base_root=args.base_root, pr_root=args.pr_root, base_python=args.base_python, pr_python=args.pr_python, max_probes=args.max_probes, max_depth=args.depth, probe_budget=args.budget, timeout=args.timeout, trace_level=args.trace_level), args.format, args.output)
+            _emit(project.compare_runtime_probes(args.dependencies, base_root=args.base_root, pr_root=args.pr_root, base_python=args.base_python, pr_python=args.pr_python, max_probes=args.max_probes, max_depth=args.depth, probe_budget=args.budget, timeout=args.timeout, trace_level=args.trace_level), args.format, args.output, **emit_kwargs)
         elif args.command == "review":
-            _emit(project.review(args.base, args.head, keep=tuple(args.keep), forward=args.forward, nearest=args.nearest, check=args.check, sandbox=args.sandbox, allow_unsafe_host=args.allow_unsafe_host, timeout=args.timeout, execute=args.execute, resolve=args.resolve, allow_network=args.allow_network, runtime_probes=args.runtime_probes, max_probes=args.max_probes, probe_depth=args.probe_depth, probe_budget=args.probe_budget), args.format, args.output)
+            _emit(project.review(args.base, args.head, keep=tuple(args.keep), forward=args.forward, nearest=args.nearest, check=args.check, sandbox=args.sandbox, allow_unsafe_host=args.allow_unsafe_host, timeout=args.timeout, execute=args.execute, resolve=args.resolve, allow_network=args.allow_network, runtime_probes=args.runtime_probes, max_probes=args.max_probes, probe_depth=args.probe_depth, probe_budget=args.probe_budget), args.format, args.output, **emit_kwargs)
         elif args.command == "review-change":
             limits = RepairLimits(max_candidates=args.max_repair_candidates, max_changed_files=args.max_repair_files, max_patch_bytes=args.max_repair_bytes, execution_timeout_seconds=min(args.timeout, 60), max_iterations=args.max_repair_iterations)
             result = project.review_dependency_change(base=args.base, head=args.head, checks=tuple(args.check), probe_budget=args.probe_budget, backend=args.backend, execute=args.execute, allow_unsafe_host=args.allow_unsafe_host, allow_network=args.allow_network, timeout=args.timeout, trace_level=args.trace_level, docker_image=args.docker_image, python_executable=args.python_executable, verify_repairs=args.verify_repairs, repair_limits=limits)
             payload = result.to_dict()
-            _emit(payload, args.format, args.output)
+            _emit(payload, args.format, args.output, **emit_kwargs)
             return _result_exit_code(payload)
         return 0
     except ReKnitError as exc:

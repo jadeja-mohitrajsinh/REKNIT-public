@@ -24,13 +24,16 @@ Use `npx reknit --print` to print the link instead. Keep it private because the 
 
 | Goal | Command |
 | --- | --- |
-| Check whether uv and Docker are available | `npx reknit check` |
-| Inspect Python calls against an installed environment | `npx reknit scan . --venv .venv` |
-| Compare two environments | `npx reknit scan . --venv .venv-old --compare-venv .venv-new` |
-| Search for a one- or two-package repair | `npx reknit discover . --venv .venv --max-changes 2` |
-| Run the same operation before and after an upgrade | `npx reknit replay app.py --before before.txt --after after.txt` |
+| Check whether uv, Docker, and web dashboard config are ready | `npx reknit check` |
+| Open a saved REKNIT JSON report in the browser | `npx reknit open report.json` |
+| Review a dependency PR change and open in the browser | `npx reknit review-change --base HEAD~1 --head HEAD --open` |
+| Index or query Python code intelligence (`reknit` v1.3.1) | `npx reknit index`, `npx reknit retrieve QUERY`, `npx reknit impact TARGET` |
+| Inspect Python calls against an installed environment | `npx reknit scan . --venv .venv --open` |
+| Compare two environments | `npx reknit scan . --venv .venv-old --compare-venv .venv-new --open` |
+| Search for a one- or two-package repair | `npx reknit discover . --venv .venv --max-changes 2 --open` |
+| Run the same operation before and after an upgrade | `npx reknit replay app.py --before before.txt --after after.txt --open` |
 
-The npm package bundles the Python analysis code. Install [uv](https://docs.astral.sh/uv/) for scan, discover and replay. The first run may download Python and dependencies. Add `--format json` to these commands for scripts and coding agents.
+The npm package bundles the Python `reknit` v1.3.1 wheel (including `snippetcompat`). Install [uv](https://docs.astral.sh/uv/) for Python analysis and replay commands; `npx reknit` (inventory) and `npx reknit open <report.json>` work in Node.js without Python. Set `REKNIT_WEB_URL` or pass `--web-url` to open reports in a self-hosted dashboard (reports travel in the URL `#report=` fragment and are redacted before encoding). Add `--format json` to CLI commands for scripts and coding agents.
 
 ## Example — catch an upgrade that installs but crashes
 
