@@ -17,7 +17,7 @@ export default function FailureGraph({report:r,line}){
   const [selected,select]=useState(0)
   const repaired=mode==='repair'
   const check=repaired?verified.check:r.after.check
-  const items=[...new Set(site.chain||[])]
+  const items=[...new Set([...(site.chain||[]),...(r.trigger?[r.trigger]:[])])]
   const error=r.after.check.error||site.detail
   const changes=verified?.changes||[]
   const nodes=[{
@@ -55,6 +55,6 @@ export default function FailureGraph({report:r,line}){
         </button>
       </React.Fragment>)}</div>
     <div className="map-detail" aria-live="polite">{nodes[selected].body}</div>
-    <small>Modules appear in first-seen order from the failing trace. {repaired?'Versions reflect the passing candidate.':'Select a node to inspect the evidence.'}</small>
+    <small>Traceback modules appear in order, followed by the protected upgrade if absent. {repaired?'Versions reflect the passing candidate.':'Select a node to inspect the evidence.'}</small>
   </section>
 }

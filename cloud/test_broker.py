@@ -33,6 +33,16 @@ class ReviewTests(unittest.TestCase):
                 z.writestr("source/uv.lock",lock)
             self.assertEqual(broker.preflight(data.getvalue(),"pytest"),expected)
 
+    def test_forward_manifest(self):
+        import io
+        import zipfile
+        data=io.BytesIO()
+        with zipfile.ZipFile(data,"w") as z:
+            z.writestr("repo/requirements.txt","a==1")
+        self.assertFalse(broker.preflight(data.getvalue(),"forward"))
+        with self.assertRaises(ValueError):
+            broker.pull_request(dict(check="forward",pull="https://github.com/a/b/pull/1",nearest=True))
+
     def test_preflight(self):
         import io
         import zipfile

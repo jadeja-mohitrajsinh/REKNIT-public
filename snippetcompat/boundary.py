@@ -33,7 +33,7 @@ def prepare(runner, work, deps, python):
 
 
 def check_upgrade(root, requirement, before, head, dependencies, command, *,
-                  python="3.11", keep=(), limit=6, timeout=60):
+                  python="3.11", keep=(), limit=6, timeout=60, nearest=False):
     started = monotonic()
     req = Requirement(requirement)
     name = canonicalize_name(req.name)
@@ -46,7 +46,7 @@ def check_upgrade(root, requirement, before, head, dependencies, command, *,
         raise ValueError("Use two increasing allowed releases and separate PyPI requirements.")
     root = Path(root).resolve(strict=True)
     report = dict(requirement=requirement, package=name, before=before, head=head,
-                  dependencies=dependencies, command=command, protected=list(keep),
+                  nearest=nearest,dependencies=dependencies, command=command, protected=list(keep),
                   verdict="Inconclusive", runs=[], repair=None, limit=limit)
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
@@ -84,6 +84,8 @@ def check_upgrade(root, requirement, before, head, dependencies, command, *,
                 report["reason"]="Changed package is protected"
                 return report
             for distance,version in neighbors(req,head,pypi_releases(name)):
+                if not nearest and Version(version)<=Version(head):
+                    continue
                 if len(report["runs"])-2>=limit:
                     break
                 try:

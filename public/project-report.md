@@ -2,7 +2,27 @@
 
 **25 December 2026** · [Production dashboard](https://reknit.amplify.app/) · [Interactive failure graph](https://reknit.amplify.app/?example=104) · [20 public PRs](https://reknit.amplify.app/benchmark.html)
 
-## Five automatic version repairs
+## Forward repairs on five public dependency PRs
+
+[Browse the failed calls and patches](https://reknit.amplify.app/forward.html) or [download the replay evidence](https://reknit.amplify.app/forward-results.json). The first four comparisons use the root requirements file and pinned upstream merge base and head. The fifth uses the checked-in uv lock. REKNIT found a newer caller version in every case without lowering the PR upgrade. Each named operation passed on the base, failed on the head, then passed after one installed version changed relative to the head.
+
+| PR and caller | Upgrade kept | Automatic repair | What passed |
+|---|---|---|---|
+| [BetterTwitFix #158](https://github.com/dylanpdx/BetterTwitFix/pull/158) twitfix.py L2 | Werkzeug 3.0.0 | Flask 2.2.3 to 2.2.4 | Flask imported and registered routes in serverless mode. External requests were not tested. |
+| [video-image-extractor #3](https://github.com/Lxcasx/video-image-extractor/pull/3) main.py L3 | NumPy 2.0.0 | opencv-python 4.9.0.80 to 4.10.0.84 | Extracted and decoded one generated JPEG. Dimensions and mean intensity matched. Version 4.10.0.82 still failed. |
+| [SIMOC #280](https://github.com/overthesun/simoc/pull/280) simoc_server/__init__.py L67 | SQLAlchemy 2.0.0 | Flask-SQLAlchemy 2.5.1 to 3.0.0 | Initialized the MySQL dialect without connecting. A focused profile covered seven declared pins and excluded 15. Full server compatibility remains unknown. |
+| [groq-chatbot #139](https://github.com/mmuyakwa/groq-chatbot/pull/139) app.py L22 | HTTPX 0.28.0 | Groq 0.12.0 to 0.13.0 | The app constructed its chat client with an offline placeholder. No API request was made. |
+| [exchange-changelog #104](https://github.com/narumiruna/exchange-changelog/pull/104) src/exchange_changelog/cli.py L25 | Click 8.2.1 | Typer 0.15.3 to 0.16.0 | CLI help returned zero. Version 0.15.4 conflicted with Click. Changelog generation was not checked. |
+
+These are selected examples, including the previously known CLI regression. They are not a random sample or an estimate of general success. The Python checks were supplied for each repository. The search was not given the winning package or release. Only the observed operations are verified. No PR was modified. The dashboard runs a separate check based on pinned pytest or root module startup for requirements PRs.
+
+[Open the recorded AWS review](https://reknit.amplify.app/?example=3). The live worker independently reproduced the NumPy import failure, rejected OpenCV 4.10.0.82 and imported main.py with 4.10.0.84. The review phase took 26.44 seconds, excluding worker provisioning and mapping. The local JPEG test exercises additional behavior.
+
+All five patches passed git apply --check against the corresponding PR heads. The recorded local runs took 75.16 to 181.38 seconds, with a median of 133.88 seconds. These are machine timings with concurrent Docker work and cache reuse, not developer time saved.
+
+The SIMOC upgrade added typing-extensions transitively. An initial check rejected the additional package at the upgrade stage. Replay now records new dependencies introduced by the PR while keeping the repair itself restricted to one installed version change. The excluded pins and recorded inputs are included in the JSON.
+
+## Earlier controlled downgrade experiments
 
 [Inspect the five recorded runs](https://reknit.amplify.app/repairs.html) or [download commands, pins and outputs](https://reknit.amplify.app/family-results.json).
 
@@ -24,7 +44,7 @@ On the dashboard, select CLI help or pytest and opt into nearby downgrades to se
 
 [Open the exchange-changelog map](https://reknit.amplify.app/?example=104#impact) or select Repository, analyze a public URL and choose Map repository. The same static index runs on public PR heads. Select an import such as typer to see linked files, follow a caller, filter by definition and open the precise source line. Potential tests come from reverse links, including indirect consumers. A missing edge does not rule out a runtime dependency.
 
-The AWS worker reads a pinned checkout offline. The map accepts Python and JS/TS without installing the project. The web view retains at most 500 files, 1,800 links and 1,200 definitions and may trim further for size. It reports indexing warnings and partial results. The four saved examples have companion maps generated separately from their exact head commits. Private checkouts are excluded from hosted mapping.
+The AWS worker reads a pinned checkout offline. The map accepts Python and JS/TS without installing the project. The web view retains at most 500 files, 1,800 links and 1,200 definitions and may trim further for size. It reports indexing warnings and partial results. Four older saved examples have companion maps generated separately from their exact head commits. Private checkouts are excluded from hosted mapping.
 
 ### Live AWS acceptance results
 

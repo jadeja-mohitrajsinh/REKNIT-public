@@ -1,5 +1,13 @@
 # AWS Amplify skill evidence
 
+## Forward companion release
+
+The authenticated Gen 3 app list confirmed reknit in us-east-1. Production deployment ur7hkom3lw succeeded after local Vite and desktop/mobile checks. The AWS worker found the NumPy 2.0.0 and OpenCV import failure at main.py line 3 on video-image-extractor PR #3 and repaired it with opencv-python 4.10.0.84. See [the saved run](https://reknit.amplify.app/?example=3) and [five local PR comparisons](https://reknit.amplify.app/forward.html). Startup and JPEG extraction were verified separately.
+
+## Nearby version search and five application replays
+
+The authenticated existing Gen 3 production app reknit was updated with deployment jtbukbqj8a. The local production build and saved example checks passed at 1360 and 390 pixels. Post-deployment browser checks confirmed the five tabs, the signed-out AWS review with --nearest, and a fresh mobile session. The report, evidence JSON and 90-second video matched local bytes. The review phase for exchange-changelog #104 took 28.57 seconds. Typer 0.15.4 and 0.15.2 did not yield a passing repair. Typer 0.16.0 restored CLI help with Click 8.2.1 protected. The patch SHA-256 was 57ab0c58a9ef09a337318f19c5a3750bd8d8791d74c8276adc1f61f9db4b32bd.
+
 ## Production verification · 24 December 2026
 
 The Gen 3 workflow was executed again after the earlier session expired. The authenticated app list returned `reknit`. The local Vite production build passed. The hosting script staged only its web inputs and saved evidence, and production deployment [3btat3uz8o](https://us-east-1.console.aws.amazon.com/amplifygen3/apps/reknit/deployments/production/3btat3uz8o) succeeded. The public [dashboard](https://reknit.amplify.app/), [benchmark](https://reknit.amplify.app/benchmark.html), [JSON](https://reknit.amplify.app/pr20.json), [video](https://reknit.amplify.app/walkthrough.mp4) and [report](https://reknit.amplify.app/project-report.md) returned HTTP 200. Desktop and mobile browser checks passed. See [release script](../cloud/publish-hosting.ps1), [graph checks](../cloud/check_graph.py) and [live review test](../cloud/check_pull.py).

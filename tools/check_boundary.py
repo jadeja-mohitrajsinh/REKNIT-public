@@ -16,7 +16,7 @@ class BoundaryTests(unittest.TestCase):
         self.assertEqual(list(b.neighbors(b.Requirement("dep>=2"),"3",self.releases)),
                          [(1,"5"),(1,"2")])
 
-    def check(self, *, protect=False, extra=False, fail=False, healthy=False):
+    def check(self, *, protect=False, extra=False, nearest=False, fail=False, healthy=False):
         def prepare(runner,work,deps,python):
             version=deps[0].split("==")[1]
             return dict(pins={"dep":version,"other":"2" if extra and version=="5" else "1"},
@@ -27,15 +27,18 @@ class BoundaryTests(unittest.TestCase):
             mock.return_value.check.side_effect=lambda root,env,cmd,t:dict(
                 exit=int(fail or (not healthy and env["pins"]["dep"]=="3")),log="TypeError: example")
             return b.check_upgrade(Path.cwd(),"dep>=1","1","3",[],["python","check.py"],
-                                   keep=["DEP"] if protect else [],limit=2)
+                                   keep=["DEP"] if protect else [],limit=2,nearest=nearest)
 
     def test_protect(self):
         self.assertEqual(len(self.check(protect=True)["runs"]),2)
 
     def test_collateral_change(self):
-        result=self.check(extra=True)
+        result=self.check(extra=True,nearest=True)
         self.assertIn("unavailable",result["runs"][2])
         self.assertEqual(result["repair"]["after"],"2")
+
+    def test_no_implicit_downgrade(self):
+        self.assertIsNone(self.check(extra=True)["repair"])
 
     def test_forward_tie(self):
         self.assertEqual(self.check()["repair"]["after"],"5")

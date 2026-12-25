@@ -3,6 +3,7 @@ import React,{useEffect,useState} from 'react'
 import {GitPullRequest,ArrowRight,Download,Link2,Activity,CheckCircle2,AlertCircle,Layers,GitCommitHorizontal,FlaskConical,FileCode2} from 'lucide-react'
 import './pull-review.css'
 import FailureGraph from './failure-graph.jsx'
+import forwardRun from '../evidence/aws-forward.json'
 import savedRun from '../evidence/aws-exchange-104.json'
 import uvg from '../evidence/awsuvg.json'
 import cisco from '../evidence/awscisco.json'
@@ -22,8 +23,8 @@ function Timer({start}){
 
 const sample='https://github.com/narumiruna/exchange-changelog/pull/104'
 const autoSample='https://github.com/toonarmycaptain/dionysus/pull/630'
-const checksById={api:'Automatic API repair',help:'CLI help',pytest:'pytest'}
-const examples=[discovery,savedRun,uvg,cisco]
+const checksById={forward:'Forward repair (requirements.txt)',api:'Automatic API repair',help:'CLI help',pytest:'pytest'}
+const examples=[forwardRun,discovery,savedRun,uvg,cisco]
 function Library({runs,clear}){
   const [recentTab,change]=useState(false)
   return <aside className="library">
@@ -42,7 +43,7 @@ function Library({runs,clear}){
       {runs.map(v=><a key={v.id} href={'?review='+v.id}>{v.label}<small>{new Date(v.time).toLocaleTimeString()}</small></a>)}
       <button onClick={clear}>Clear history</button></>}</div>:
     examples.map(({revision:v,report:r})=><a className="lib-item" key={r.head} href={'?example='+v.pr.number}>
-      <GitBranch size={17}/><span>{r.repo.split('/')[1]} <em>#{v.pr.number}</em><small>{v.pr.check==='api'?'Pillow · Removed constant':v.pr.number===104?'Click · Missing argument':'Typer · Missing import'}</small></span>
+      <GitBranch size={17}/><span>{r.repo.split('/')[1]} <em>#{v.pr.number}</em><small>{v.pr.check==='forward'?'NumPy / OpenCV startup':v.pr.check==='api'?'Pillow · Removed constant':v.pr.number===104?'Click · Missing argument':'Typer · Missing import'}</small></span>
       <ChevronRight size={16}/></a>)}
   </aside>
 }
@@ -97,6 +98,7 @@ function Evidence({job,saved}){
     <div className="scope"><ShieldCheck size={19}/><div><strong>{checksById[job.revision.pr.check]||'Recorded check'}</strong>
       <p>{r.scope||'Only the recorded command was tested. Review the check results before merging.'}</p>
       {r.scope&&<p>Probe results below cover only the installed dependency. Application results are shown separately.</p>}</div></div>
+    {r.trigger&&<p>Kept {r.trigger} at the PR version. {r.command[1]==='-c'?'Only module startup was checked. No functional tests ran.':'This review required matching pytest tests.'}</p>}
     {r.nearest&&<p>Search included older stable releases. Review any downgrade before merging.</p>}
     {r.verdict.startsWith('Inconclusive')&&<p>Check the base environment and test coverage before deciding whether to merge.</p>}
     {r.command.some(x=>x.includes('/openapi.json'))&&<p>Server entry point detected. Tested startup and GET /openapi.json instead of CLI help.</p>}
@@ -130,7 +132,7 @@ function Evidence({job,saved}){
     {site&&<FailureGraph report={r} line={line}/>}
     <h3>Dependency changes</h3>
     <div className="pr-table"><table><thead><tr>{['Package','Base','PR head','Repair'].map(x=><th key={x}>{x}</th>)}</tr></thead>
-    <tbody>{r.changes.map(row=><tr key={row.name}><td><b>{row.name}</b> · {row.kind} {r.protected.includes(row.name)&&' · protected'}</td>
+    <tbody>{[...r.changes,...(winner?.changes||[]).filter(f=>!r.changes.some(x=>x.name===f.name)).map(f=>({...f,after:f.before}))].map(row=><tr key={row.name}><td><b>{row.name}</b> · {row.kind} {r.protected.includes(row.name)&&' · protected'}</td>
       <td>{row.before||'—'}</td><td>{row.after||'—'}</td><td>{winner?(winner.changes.find(x=>x.name===row.name)?.after||row.after||'—'):'—'}</td></tr>)}</tbody></table></div>
     {!r.changes.length&&<p>No installed version changes. This command did not exercise a dependency upgrade in this environment.</p>}
     {r.trials.map((t,i)=><details key={i}><summary>{t.steps.join(' → ')} · {t.unavailable?'Unavailable':t.check.exit?'Failed':'Passed'}</summary>
@@ -190,7 +192,7 @@ export default function PullReview({api,onRunning}){
     setStartTime(time);setSaved(false);setBusy(true);setError('');setJob(null);setId('')
     history.replaceState(null,'',location.pathname)
     try{
-      const next=await request(api,{pull:pull.trim(),check,...(nearest&&check!=="api"?{nearest:true}:{}),keep:check==='api'?'':keep.trim()})
+      const next=await request(api,{pull:pull.trim(),check,...(nearest&&check!=="api"&&check!=="forward"?{nearest:true}:{}),keep:check==='api'?'':keep.trim()})
       history.replaceState(null,'','?review='+next.id)
       const list=[{id:next.id,label:next.revision.full_name+' #'+next.revision.pr.number,time},...recent()].slice(0,5)
       setRuns(list)
@@ -208,15 +210,16 @@ export default function PullReview({api,onRunning}){
         <label>Check<select value={check} disabled={busy} onChange={e=>setCheck(e.target.value)}>{Object.entries(checksById).map(([v,label])=><option key={v} value={v}>{label}</option>)}</select></label>
         {check==='api'?<div className="pin"><ShieldCheck size={17}/>Upgrade stays pinned</div>:<label>Protect package<input placeholder="Optional" value={keep} disabled={busy} onChange={e=>setKeep(e.target.value)}/></label>}
       </div>
-      <div className="check-info"><ScanLine size={17}/><span>{check==='api'?'Checks one exact version change for removed enum aliases and unused fixture parameters. Tests candidate edits with project tests when available.':check==='help'?'Tests one CLI entry point. Recognized services and downloaders use local HTTP checks.':'Runs the project’s pytest suite offline inside a disposable container.'}</span></div>
-      {check!=='api'&&<label className="nearby"><input type="checkbox" checked={nearest} disabled={busy} onChange={e=>setNearest(e.target.checked)}/> Allow nearby downgrades if needed. Protected pins stay fixed.</label>}
-      <div className="pr-note"><button type="button" disabled={busy} onClick={()=>{setPull(check==='help'?sample:check==='api'?autoSample:'https://github.com/Reddan/checkpointer/pull/2');setKeep(check==='help'?'click':'')}}>Load example PR</button>
+      <div className="check-info"><ScanLine size={17}/><span>{check==='forward'?'Keeps the upgraded pin fixed and tries newer callers. Runs pinned pytest or imports main.py, app.py or server.py offline with Python 3.11. Run only on trusted PRs.':check==='api'?'Checks one exact version change for removed enum aliases and unused fixture parameters. Tests candidate edits with project tests when available.':check==='help'?'Tests one CLI entry point. Recognized services and downloaders use local HTTP checks.':'Runs the project’s pytest suite offline inside a disposable container.'}</span></div>
+      {check!=='api'&&check!=='forward'&&<label className="nearby"><input type="checkbox" checked={nearest} disabled={busy} onChange={e=>setNearest(e.target.checked)}/> Allow nearby downgrades if needed. Protected pins stay fixed.</label>}
+      <div className="pr-note"><button type="button" disabled={busy} onClick={()=>{setPull(check==='forward'?'https://github.com/Lxcasx/video-image-extractor/pull/3':check==='help'?sample:check==='api'?autoSample:'https://github.com/Reddan/checkpointer/pull/2');setKeep(check==='help'?'click':'')}}>Load example PR</button>
       <button className="primary" disabled={busy}>{busy?'Reviewing…':'Run on AWS'}<ArrowRight size={17}/></button></div>
     </form>
     <Library runs={runs} clear={()=>{setRuns([]);try{localStorage.removeItem(historyKey)}catch{}}}/></div>
     {!busy&&<div className="pr-links">
       {[[Network,'?example=104','Open saved failure graph + MAP'],[ChartNoAxesColumn,'/benchmark.html','20-PR benchmark'],[Terminal,'/complexity.html','Project complexity'],[CirclePlay,'/walkthrough.mp4','Watch walkthrough']].map(([Icon,url,title])=><a key={url} href={url}><Icon size={17}/>{title}<ArrowUpRight size={14}/></a>)}</div>}
-    {!busy&&!job&&<a className="experiment-link" href="/repairs.html">Explore five real dependency upgrades and their repair logs <ArrowUpRight size={15}/></a>}
+    {!busy&&!job&&<a className="experiment-link" href="/forward.html">Forward repairs on public PRs <ArrowUpRight size={15}/></a>}
+    {!busy&&!job&&<a className="experiment-link" href="/repairs.html">Earlier downgrade experiments <ArrowUpRight size={15}/></a>}
     {busy&&<div className="pr-progress"><span role="status">{job?.stage||'Resolving GitHub commits'}</span> · <Timer start={startTime}/> · Keep this link to resume</div>}
     {error&&<p className="pr-paper" role="alert">Review unavailable · {error}</p>}
     {job?.state==='done'&&<Evidence job={job} saved={saved}/>}

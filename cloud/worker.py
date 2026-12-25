@@ -202,6 +202,21 @@ def review_pull(rev, head, work, send):
     args=SimpleNamespace(base=pr["base"],head=rev["sha"],github_repo=rev["full_name"],
         keep=[rev["keep"]] if rev["keep"] else [],check=command,python=None,
         blocking=False,limit=3,timeout=budget,no_dev=help_mode,forward=not pr.get("nearest"),nearest=pr.get("nearest",False))
+    if pr["check"]=="forward":
+        from snippetcompat.forward import manifest
+        _,pins,_=manifest(head)
+        args.requirements_mode=True
+        args.limit=5
+        args.graphics=True
+        args.python="3.11"
+        if "pytest" not in pins:
+            entry=next((m for m in ("main","app","server") if (head/(m+".py")).is_file()
+                        and (base/(m+".py")).is_file()),None)
+            if not entry:
+                raise ReviewError("Include pinned pytest or an importable root main.py, app.py or server.py.")
+            args.check=["python","-c",f"import {entry}; from pathlib import Path; "
+                        f"assert Path({entry}.__file__).resolve()==Path('{entry}.py').resolve(); "
+                        f"print('Imported {entry}.py')"]
     if pr["check"]=="api":
         args.api_changes=True
         args.limit=7

@@ -59,7 +59,7 @@ def run(case):
     repo,sha,req,base,head,deps,script=case
     with TemporaryDirectory() as tmp:
         source=snapshot({"repo":repo},sha,Path(tmp))
-        report=check_upgrade(source,req,base,head,deps,["python","-c",script])
+        report=check_upgrade(source,req,base,head,deps,["python","-c",script],nearest=True)
     report.update(repo=repo,commit=sha)
     path=ROOT/"release"/("family-"+report["package"]+".json")
     path.write_text(json.dumps(report,indent=2),encoding="utf8")

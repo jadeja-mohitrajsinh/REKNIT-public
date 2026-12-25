@@ -319,19 +319,20 @@ def offline_wheels(meta, image):
 
 
 class Runner:
-    def __init__(self, work, version, no_dev=False):
+    def __init__(self, work, version, no_dev=False, *, graphics=False):
         self.no_dev = no_dev
         self.pytest = False
         if not re.fullmatch(r"3\.1[1-4](?:\.\d{1,3})?", version):
             raise ValueError("Use a Python version such as 3.12 or 3.11.11")
         self.work = work
         self.images = []
-        self.base = f"reknit-pr:{version}-{UV}"
+        self.base = f"reknit-pr:{version}-{UV}" + ("-graphics" if graphics else "")
         run(
             ["docker", "build", "-q", "-t", self.base, "-"],
             data=(
                 f"FROM python:{version}-slim\n"
                 f"RUN python -m pip install -q --no-cache-dir --only-binary=:all: uv=={UV}\n"
+                + ("RUN apt-get update && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 && rm -rf /var/lib/apt/lists/*\n" if graphics else "")
             ).encode(),
         )
         self.image = (

@@ -266,6 +266,7 @@ def main():
     boundary.add_argument("--keep", action="append", default=[])
     boundary.add_argument("--python", default="3.11")
     boundary.add_argument("--limit", type=int, default=6)
+    boundary.add_argument("--nearest",action="store_true",help="Explicitly permit a downgrade")
     boundary.add_argument("--check", required=True, help="Trusted Python file inside the checkout, executed offline")
     review = commands.add_parser("review", help="Replay a dependency PR in Docker")
     review.add_argument("--repo", type=Path, default=Path("."))
@@ -277,6 +278,7 @@ def main():
     review.add_argument("--python")
     review.add_argument("--keep", action="append", default=[])
     review.add_argument("--blocking", action="store_true")
+    review.add_argument("--graphics",action="store_true",help="Include Linux graphics libraries in forward requirements checks")
     review.add_argument("--no-dev", action="store_true", help="Replay runtime dependencies only")
     modes = review.add_mutually_exclusive_group()
     modes.add_argument("--nearest",action="store_true",help="Allow nearby stable downgrades as well as upgrades")
@@ -296,12 +298,13 @@ def main():
         try:
             report = check_upgrade(root, args.requirement, args.before, args.head, args.dependency,
                                    ["python", "./"+script.relative_to(root).as_posix()],
-                                   python=args.python, keep=args.keep, limit=args.limit)
+                                   python=args.python, keep=args.keep, limit=args.limit, nearest=args.nearest)
         except (ValueError, OSError, subprocess.TimeoutExpired) as exc:
             parser.error(str(exc))
         print(json.dumps(report, indent=2))
         return 1 if report["repair"] else 2 if report["verdict"]=="Inconclusive" else 0
     if args.command == "review":
+        args.forward = not args.nearest and not args.api_changes
         from .pr import main as review_main
         return review_main(args)
     if args.command == "complexity":

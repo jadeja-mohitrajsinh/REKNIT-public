@@ -106,10 +106,10 @@ def public_archive(repo, sha, address):
 
 
 def pull_request(body):
-    if type(body.get("nearest",False)) is not bool or (body.get("nearest") and body.get("check")=="api"):
+    if type(body.get("nearest",False)) is not bool or (body.get("nearest") and body.get("check") in ("api","forward")):
         raise ValueError("Nearby versions require CLI help or pytest.")
-    if set(body) - {"pull", "check", "keep", "nearest"} or body.get("check") not in ("help","pytest","api"):
-        raise ValueError("Choose CLI help, API changes or pytest.")
+    if set(body) - {"pull", "check", "keep", "nearest"} or body.get("check") not in ("help","pytest","api","forward"):
+        raise ValueError("Choose CLI help, forward repair, API changes or pytest.")
     match = re.fullmatch(r"https://github\.com/([a-zA-Z0-9-]+/[\w.-]+)/pull/([1-9]\d{0,8})/?",body["pull"],re.ASCII)
     if not match or match[1].split("/")[1] in (".",".."):
         raise ValueError("Paste a public GitHub pull request URL.")
@@ -139,6 +139,10 @@ def preflight(archive,check):
     """Reject unsupported public PR heads before provisioning CodeBuild."""
     try:
         with zipfile.ZipFile(io.BytesIO(archive)) as z:
+            if check=="forward":
+                if not any(f.filename.partition("/")[2]=="requirements.txt" and f.file_size<=64000 for f in z.infolist()):
+                    raise ValueError("Forward repair requires a root requirements.txt under 64 KB.")
+                return False
             if check=="api":
                 if not any(f.filename.partition("/")[2] in ("setup.py","requirements.txt","requirements/testing.txt","requirements-dev.txt","pyproject.toml","uv.lock") and f.file_size<=2000000 for f in z.infolist()):
                     raise ValueError("API changes requires a supported manifest with exact pins.")

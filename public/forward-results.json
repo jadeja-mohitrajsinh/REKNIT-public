@@ -1,0 +1,754 @@
+[
+  {
+    "command": [
+      "python",
+      "-c",
+      "import os\nos.environ['RUNNING_SERVERLESS']='1'\nimport twitfix\nassert len(list(twitfix.app.url_map.iter_rules()))>1\nprint('Flask routes registered')"
+    ],
+    "protected": [
+      "werkzeug"
+    ],
+    "trials": [
+      {
+        "steps": [
+          "Upgrade flask to 2.2.4"
+        ],
+        "distance": 1,
+        "changes": [
+          {
+            "name": "flask",
+            "before": "2.2.3",
+            "after": "2.2.4",
+            "kind": "direct"
+          }
+        ],
+        "check": {
+          "exit": 0,
+          "error": "",
+          "passed": null,
+          "summary": "Flask routes registered"
+        }
+      }
+    ],
+    "forward": true,
+    "excluded": [],
+    "verdict": "Repair verified for this check",
+    "trigger": "werkzeug",
+    "limit": 6,
+    "timeout": 60,
+    "profile": "requirements.txt",
+    "location": {
+      "file": "twitfix.py",
+      "line": 2,
+      "call_line": 2,
+      "source": "from flask import Flask, render_template, request, redirect, abort, Response, send_from_directory, url_for, send_file, make_response, jsonify",
+      "chain": [
+        "flask",
+        "werkzeug"
+      ],
+      "changed": [
+        "werkzeug"
+      ],
+      "versions": {
+        "flask": "2.2.3",
+        "werkzeug": "3.0.0"
+      },
+      "trigger": "werkzeug",
+      "detail": "ImportError: cannot import name 'url_quote' from 'werkzeug.urls' (/env/lib/python3.11/site-packages/werkzeug/urls.py)"
+    },
+    "before": {
+      "python": "3.11.18",
+      "resolution": "fresh resolution",
+      "profile": "--no-dev",
+      "lock_sha256": "44817856d5d013ba51e08b3b2ef4dac6586d9a9bd596591a43be8907e5137317",
+      "check": {
+        "exit": 0,
+        "error": "",
+        "passed": null,
+        "summary": "Flask routes registered"
+      },
+      "pins": {
+        "boto3": "1.28.1",
+        "botocore": "1.31.85",
+        "brotli": "1.2.1",
+        "certifi": "2026.11.20",
+        "charset-normalizer": "3.5.3",
+        "click": "8.5.1",
+        "dnspython": "2.9.2",
+        "flask": "2.2.3",
+        "flask-cors": "4.0.0",
+        "idna": "3.22",
+        "itsdangerous": "2.2.0",
+        "jinja2": "3.1.6",
+        "jmespath": "1.1.0",
+        "markupsafe": "3.0.4",
+        "mutagen": "1.48.1",
+        "pillow": "10.0.0",
+        "pycryptodomex": "3.24.2",
+        "pymongo": "4.4.0",
+        "python-dateutil": "2.9.0.post0",
+        "requests": "2.31.0",
+        "s3transfer": "0.6.2",
+        "six": "1.17.0",
+        "urllib3": "2.0.7",
+        "websockets": "17.4",
+        "werkzeug": "2.3.7",
+        "yt-dlp": "2022.7.18"
+      }
+    },
+    "after": {
+      "python": "3.11.18",
+      "resolution": "fresh resolution",
+      "profile": "--no-dev",
+      "lock_sha256": "a50f86842bfd77e0c10fdede6e9a64490fa68de53f93752705f1f401ac7ce88d",
+      "check": {
+        "exit": 1,
+        "error": "ImportError: cannot import name 'url_quote' from 'werkzeug.urls' (/env/lib/python3.11/site-packages/werkzeug/urls.py)",
+        "passed": null,
+        "summary": "ImportError: cannot import name 'url_quote' from 'werkzeug.urls' (/env/lib/python3.11/site-packages/werkzeug/urls.py)"
+      },
+      "pins": {
+        "boto3": "1.28.1",
+        "botocore": "1.31.85",
+        "brotli": "1.2.1",
+        "certifi": "2026.11.20",
+        "charset-normalizer": "3.5.3",
+        "click": "8.5.1",
+        "dnspython": "2.9.2",
+        "flask": "2.2.3",
+        "flask-cors": "4.0.0",
+        "idna": "3.22",
+        "itsdangerous": "2.2.0",
+        "jinja2": "3.1.6",
+        "jmespath": "1.1.0",
+        "markupsafe": "3.0.4",
+        "mutagen": "1.48.1",
+        "pillow": "10.0.0",
+        "pycryptodomex": "3.24.2",
+        "pymongo": "4.4.0",
+        "python-dateutil": "2.9.0.post0",
+        "requests": "2.31.0",
+        "s3transfer": "0.6.2",
+        "six": "1.17.0",
+        "urllib3": "2.0.7",
+        "websockets": "17.4",
+        "werkzeug": "3.0.0",
+        "yt-dlp": "2022.7.18"
+      }
+    },
+    "changes": [
+      {
+        "name": "werkzeug",
+        "before": "2.3.7",
+        "after": "3.0.0",
+        "kind": "direct"
+      }
+    ],
+    "patch": "--- a/requirements.txt\n+++ b/requirements.txt\n@@ -2,7 +2,7 @@\n boto3==1.28.1\r\n requests==2.31.0\r\n Pillow==10.0.0\r\n-Flask==2.2.3\r\n+Flask==2.2.4\r\n Flask-Cors==4.0.0\r\n yt-dlp==2022.7.18\r\n Werkzeug==3.0.0\n\\ No newline at end of file\n",
+    "seconds": 84.94,
+    "repo": "dylanpdx/BetterTwitFix",
+    "number": 158,
+    "base": "7c7d1c20c77fc259351b9c1df760fa7c52b9ef39",
+    "head": "9c4d3f227e5d7cd83e2c1cb0a4b449cbf7c3077c",
+    "operation": "Flask application routes"
+  },
+  {
+    "command": [
+      "python",
+      "-c",
+      "import main\nimport numpy as np\nfrom pathlib import Path\nclass Capture:\n    frames=iter([(True,np.full((30,40,3),128,dtype=np.uint8)),(False,None)])\n    def read(self):return next(self.frames)\nmain.extract_images({'qualified_name':'example'},Capture())\nimage,=Path('.tmp/example').glob('*.jpg')\nframe=main.cv2.imread(str(image))\nassert frame.shape==(30,40,3) and abs(float(frame.mean())-128)<2\nprint('Decoded one 40 x 30 JPEG')"
+    ],
+    "protected": [
+      "numpy"
+    ],
+    "trials": [
+      {
+        "steps": [
+          "Upgrade opencv-python to 4.10.0.82"
+        ],
+        "distance": 1,
+        "changes": [
+          {
+            "name": "opencv-python",
+            "before": "4.9.0.80",
+            "after": "4.10.0.82",
+            "kind": "direct"
+          }
+        ],
+        "check": {
+          "exit": 1,
+          "error": "ImportError: numpy.core.multiarray failed to import",
+          "passed": null,
+          "summary": "ImportError: numpy.core.multiarray failed to import"
+        }
+      },
+      {
+        "steps": [
+          "Upgrade opencv-python to 4.10.0.84"
+        ],
+        "distance": 2,
+        "changes": [
+          {
+            "name": "opencv-python",
+            "before": "4.9.0.80",
+            "after": "4.10.0.84",
+            "kind": "direct"
+          }
+        ],
+        "check": {
+          "exit": 0,
+          "error": "",
+          "passed": null,
+          "summary": "Decoded one 40 x 30 JPEG"
+        }
+      }
+    ],
+    "forward": true,
+    "excluded": [],
+    "verdict": "Repair verified for this check",
+    "trigger": "numpy",
+    "limit": 6,
+    "timeout": 60,
+    "profile": "requirements.txt",
+    "location": {
+      "file": "main.py",
+      "line": 3,
+      "call_line": 3,
+      "source": "import cv2",
+      "chain": [
+        "opencv-python"
+      ],
+      "changed": [
+        "numpy"
+      ],
+      "versions": {
+        "opencv-python": "4.9.0.80"
+      },
+      "trigger": "numpy",
+      "detail": "ImportError: numpy.core.multiarray failed to import"
+    },
+    "before": {
+      "python": "3.11.18",
+      "resolution": "fresh resolution",
+      "profile": "--no-dev",
+      "lock_sha256": "cd4c2efbb83b364d2f1e4e5a06966dca07ae5d637ff1bf70bd40bea154942e77",
+      "check": {
+        "exit": 0,
+        "error": "",
+        "passed": null,
+        "summary": "Decoded one 40 x 30 JPEG"
+      },
+      "pins": {
+        "numpy": "1.26.4",
+        "opencv-python": "4.9.0.80"
+      }
+    },
+    "after": {
+      "python": "3.11.18",
+      "resolution": "fresh resolution",
+      "profile": "--no-dev",
+      "lock_sha256": "7a429b3f3895569ddad8f86006c9840b3677eff176e90e0fe0ef89968f19724d",
+      "check": {
+        "exit": 1,
+        "error": "ImportError: numpy.core.multiarray failed to import",
+        "passed": null,
+        "summary": "ImportError: numpy.core.multiarray failed to import"
+      },
+      "pins": {
+        "numpy": "2.0.0",
+        "opencv-python": "4.9.0.80"
+      }
+    },
+    "changes": [
+      {
+        "name": "numpy",
+        "before": "1.26.4",
+        "after": "2.0.0",
+        "kind": "direct"
+      }
+    ],
+    "patch": "--- a/requirements.txt\n+++ b/requirements.txt\n@@ -1,2 +1,2 @@\n numpy==2.0.0\n-opencv-python==4.9.0.80\n+opencv-python==4.10.0.84\n",
+    "seconds": 160.66,
+    "repo": "Lxcasx/video-image-extractor",
+    "number": 3,
+    "base": "33605347faaf312ce5b3e02d06e4facb69bd6bcb",
+    "head": "0da2c5d191f54a66319780eed81c2d27e42e6636",
+    "operation": "Extract one JPEG from a generated frame"
+  },
+  {
+    "command": [
+      "python",
+      "-c",
+      "import os\nos.environ.update(DB_TYPE='mysql',DB_HOST='localhost',DB_NAME='offline',DB_PORT='3306',NO_FLASK='1')\nfrom simoc_server import app,db\nwith app.app_context():\n    assert db.engine.dialect.name=='mysql'\nprint('Initialized MySQL engine without a live connection')"
+    ],
+    "protected": [
+      "sqlalchemy"
+    ],
+    "trials": [
+      {
+        "steps": [
+          "Upgrade flask-sqlalchemy to 3.0.0"
+        ],
+        "distance": 1,
+        "changes": [
+          {
+            "name": "flask-sqlalchemy",
+            "before": "2.5.1",
+            "after": "3.0.0",
+            "kind": "direct"
+          }
+        ],
+        "check": {
+          "exit": 0,
+          "error": "",
+          "passed": null,
+          "summary": "Initialized MySQL engine without a live connection"
+        }
+      }
+    ],
+    "forward": true,
+    "excluded": [
+      "celery",
+      "flask-login",
+      "flask-socketio",
+      "gevent",
+      "gunicorn",
+      "mesa",
+      "msgpack-python",
+      "nose",
+      "numpy",
+      "pytest",
+      "pytimeparse",
+      "quantities",
+      "scikit-learn",
+      "scipy",
+      "setuptools"
+    ],
+    "verdict": "Repair verified for this check",
+    "trigger": "sqlalchemy",
+    "limit": 6,
+    "timeout": 60,
+    "profile": "requirements.txt",
+    "location": {
+      "file": "simoc_server/__init__.py",
+      "line": 67,
+      "call_line": 67,
+      "source": "db = SQLAlchemy(app, session_options={'expire_on_commit': False})",
+      "chain": [
+        "flask-sqlalchemy"
+      ],
+      "changed": [
+        "sqlalchemy"
+      ],
+      "versions": {
+        "flask-sqlalchemy": "2.5.1"
+      },
+      "trigger": "sqlalchemy",
+      "detail": "AttributeError: module 'sqlalchemy' has no attribute '__all__'. Did you mean: '__file__'?"
+    },
+    "before": {
+      "python": "3.11.18",
+      "resolution": "fresh resolution",
+      "profile": "--no-dev",
+      "lock_sha256": "9b3a56b548b210fd83c0334e933ad92ad409e225a8047d0ac5bb99c0abad66b0",
+      "check": {
+        "exit": 0,
+        "error": "",
+        "passed": null,
+        "summary": "Initialized MySQL engine without a live connection"
+      },
+      "pins": {
+        "async-timeout": "5.0.1",
+        "click": "8.5.1",
+        "deprecated": "1.3.1",
+        "flask": "2.2.2",
+        "flask-sqlalchemy": "2.5.1",
+        "greenlet": "3.5.6",
+        "itsdangerous": "2.2.0",
+        "jinja2": "3.1.2",
+        "markupsafe": "3.0.4",
+        "mysql-connector-python": "8.0.32",
+        "packaging": "26.4",
+        "protobuf": "3.20.3",
+        "redis": "4.3.4",
+        "sqlalchemy": "1.4.46",
+        "werkzeug": "2.2.2",
+        "wrapt": "2.5.2"
+      }
+    },
+    "after": {
+      "python": "3.11.18",
+      "resolution": "fresh resolution",
+      "profile": "--no-dev",
+      "lock_sha256": "58f1783770d0cda3e6e97f7579b5f6f19ab4158d1a51869f00bdc7731039f5f0",
+      "check": {
+        "exit": 1,
+        "error": "AttributeError: module 'sqlalchemy' has no attribute '__all__'. Did you mean: '__file__'?",
+        "passed": null,
+        "summary": "AttributeError: module 'sqlalchemy' has no attribute '__all__'. Did you mean: '__file__'?"
+      },
+      "pins": {
+        "async-timeout": "5.0.1",
+        "click": "8.5.1",
+        "deprecated": "1.3.1",
+        "flask": "2.2.2",
+        "flask-sqlalchemy": "2.5.1",
+        "greenlet": "3.5.6",
+        "itsdangerous": "2.2.0",
+        "jinja2": "3.1.2",
+        "markupsafe": "3.0.4",
+        "mysql-connector-python": "8.0.32",
+        "packaging": "26.4",
+        "protobuf": "3.20.3",
+        "redis": "4.3.4",
+        "sqlalchemy": "2.0.0",
+        "typing-extensions": "4.16.0",
+        "werkzeug": "2.2.2",
+        "wrapt": "2.5.2"
+      }
+    },
+    "changes": [
+      {
+        "name": "sqlalchemy",
+        "before": "1.4.46",
+        "after": "2.0.0",
+        "kind": "direct"
+      },
+      {
+        "name": "typing-extensions",
+        "before": null,
+        "after": "4.16.0",
+        "kind": "transitive"
+      }
+    ],
+    "patch": "--- a/requirements.txt\n+++ b/requirements.txt\n@@ -2,7 +2,7 @@\n flask==2.2.2\n flask-login==0.6.2\n flask_socketio==5.3.2\n-flask-sqlalchemy==2.5.1\n+flask-sqlalchemy==3.0.0\n gevent==22.10.2\n gunicorn==20.1.0\n jinja2==3.1.2\n",
+    "seconds": 75.16,
+    "repo": "overthesun/simoc",
+    "number": 280,
+    "base": "0c06ca4648499742b3fc693f090ce6a453027ca2",
+    "head": "349d00049445f033aeccc314ddbd4cd797e4cedd",
+    "operation": "Server database initialization"
+  },
+  {
+    "command": [
+      "python",
+      "-c",
+      "import os\nos.environ['GROQ_API_KEY']='offline-placeholder'\nimport app\nassert app.client.chat.completions\nprint('Constructed the chat client without contacting the service')"
+    ],
+    "protected": [
+      "httpx"
+    ],
+    "trials": [
+      {
+        "steps": [
+          "Upgrade groq to 0.13.0"
+        ],
+        "distance": 1,
+        "changes": [
+          {
+            "name": "groq",
+            "before": "0.12.0",
+            "after": "0.13.0",
+            "kind": "direct"
+          }
+        ],
+        "check": {
+          "exit": 0,
+          "error": "",
+          "passed": null,
+          "summary": "Constructed the chat client without contacting the service"
+        }
+      }
+    ],
+    "forward": true,
+    "excluded": [],
+    "verdict": "Repair verified for this check",
+    "trigger": "httpx",
+    "limit": 6,
+    "timeout": 60,
+    "profile": "requirements.txt",
+    "location": {
+      "file": "app.py",
+      "line": 22,
+      "call_line": 22,
+      "source": "client = Groq(",
+      "chain": [
+        "groq"
+      ],
+      "changed": [
+        "httpx"
+      ],
+      "versions": {
+        "groq": "0.12.0"
+      },
+      "trigger": "httpx",
+      "detail": "TypeError: Client.__init__() got an unexpected keyword argument 'proxies'"
+    },
+    "before": {
+      "python": "3.11.18",
+      "resolution": "fresh resolution",
+      "profile": "--no-dev",
+      "lock_sha256": "cc8139e76b8c99dadf904240c7844a89cf48951b3395b8237a195cd96bf93499",
+      "check": {
+        "exit": 0,
+        "error": "",
+        "passed": null,
+        "summary": "Constructed the chat client without contacting the service"
+      },
+      "pins": {
+        "altair": "5.5.0",
+        "annotated-types": "0.7.0",
+        "anyio": "4.6.2.post1",
+        "attrs": "24.2.0",
+        "blinker": "1.9.0",
+        "cachetools": "5.5.0",
+        "certifi": "2024.8.30",
+        "charset-normalizer": "3.4.0",
+        "click": "8.1.7",
+        "colorama": "0.4.6",
+        "distro": "1.9.0",
+        "exceptiongroup": "1.2.2",
+        "gitdb": "4.0.11",
+        "gitpython": "3.1.43",
+        "groq": "0.12.0",
+        "h11": "0.14.0",
+        "httpcore": "1.0.7",
+        "httpx": "0.27.2",
+        "idna": "3.10",
+        "jinja2": "3.1.4",
+        "jsonschema": "4.23.0",
+        "jsonschema-specifications": "2024.10.1",
+        "markdown-it-py": "3.0.0",
+        "markupsafe": "3.0.2",
+        "mdurl": "0.1.2",
+        "narwhals": "2.31.0",
+        "numpy": "2.1.3",
+        "packaging": "24.2",
+        "pandas": "2.2.3",
+        "pillow": "11.0.0",
+        "protobuf": "5.28.3",
+        "pyarrow": "18.0.0",
+        "pydantic": "2.10.1",
+        "pydantic-core": "2.27.1",
+        "pydeck": "0.9.1",
+        "pygments": "2.18.0",
+        "python-dateutil": "2.9.0.post0",
+        "python-dotenv": "1.0.1",
+        "pytz": "2024.2",
+        "referencing": "0.35.1",
+        "requests": "2.32.3",
+        "rich": "13.9.4",
+        "rpds-py": "0.21.0",
+        "six": "1.16.0",
+        "smmap": "5.0.1",
+        "sniffio": "1.3.1",
+        "streamlit": "1.40.1",
+        "tenacity": "9.0.0",
+        "toml": "0.10.2",
+        "toolz": "1.0.0",
+        "tornado": "6.4.2",
+        "typing-extensions": "4.12.2",
+        "tzdata": "2024.2",
+        "urllib3": "2.2.3",
+        "watchdog": "6.0.0"
+      }
+    },
+    "after": {
+      "python": "3.11.18",
+      "resolution": "fresh resolution",
+      "profile": "--no-dev",
+      "lock_sha256": "6d8ea9923237c1eb549c49307f19ea2e3ec7e0ea21eaa10ecd5870664f8ba88d",
+      "check": {
+        "exit": 1,
+        "error": "TypeError: Client.__init__() got an unexpected keyword argument 'proxies'",
+        "passed": null,
+        "summary": "TypeError: Client.__init__() got an unexpected keyword argument 'proxies'"
+      },
+      "pins": {
+        "altair": "5.5.0",
+        "annotated-types": "0.7.0",
+        "anyio": "4.6.2.post1",
+        "attrs": "24.2.0",
+        "blinker": "1.9.0",
+        "cachetools": "5.5.0",
+        "certifi": "2024.8.30",
+        "charset-normalizer": "3.4.0",
+        "click": "8.1.7",
+        "colorama": "0.4.6",
+        "distro": "1.9.0",
+        "exceptiongroup": "1.2.2",
+        "gitdb": "4.0.11",
+        "gitpython": "3.1.43",
+        "groq": "0.12.0",
+        "h11": "0.14.0",
+        "httpcore": "1.0.7",
+        "httpx": "0.28.0",
+        "idna": "3.10",
+        "jinja2": "3.1.4",
+        "jsonschema": "4.23.0",
+        "jsonschema-specifications": "2024.10.1",
+        "markdown-it-py": "3.0.0",
+        "markupsafe": "3.0.2",
+        "mdurl": "0.1.2",
+        "narwhals": "2.31.0",
+        "numpy": "2.1.3",
+        "packaging": "24.2",
+        "pandas": "2.2.3",
+        "pillow": "11.0.0",
+        "protobuf": "5.28.3",
+        "pyarrow": "18.0.0",
+        "pydantic": "2.10.1",
+        "pydantic-core": "2.27.1",
+        "pydeck": "0.9.1",
+        "pygments": "2.18.0",
+        "python-dateutil": "2.9.0.post0",
+        "python-dotenv": "1.0.1",
+        "pytz": "2024.2",
+        "referencing": "0.35.1",
+        "requests": "2.32.3",
+        "rich": "13.9.4",
+        "rpds-py": "0.21.0",
+        "six": "1.16.0",
+        "smmap": "5.0.1",
+        "sniffio": "1.3.1",
+        "streamlit": "1.40.1",
+        "tenacity": "9.0.0",
+        "toml": "0.10.2",
+        "toolz": "1.0.0",
+        "tornado": "6.4.2",
+        "typing-extensions": "4.12.2",
+        "tzdata": "2024.2",
+        "urllib3": "2.2.3",
+        "watchdog": "6.0.0"
+      }
+    },
+    "changes": [
+      {
+        "name": "httpx",
+        "before": "0.27.2",
+        "after": "0.28.0",
+        "kind": "direct"
+      }
+    ],
+    "patch": "--- a/requirements.txt\n+++ b/requirements.txt\n@@ -12,7 +12,7 @@\n exceptiongroup==1.2.2\n gitdb==4.0.11\n GitPython==3.1.43\n-groq==0.12.0\n+groq==0.13.0\n h11==0.14.0\n httpcore==1.0.7\n httpx==0.28.0\n",
+    "seconds": 181.38,
+    "repo": "mmuyakwa/groq-chatbot",
+    "number": 139,
+    "base": "15768f6a3bd3ef3c45f95a57609e322742f58f9e",
+    "head": "705b6b0375074ab83acb5b85840f3200cc5277be",
+    "operation": "Chat application client initialization"
+  },
+  {
+    "base": "fe353dc9e4f8690571e016ec64242ec12dd72f76",
+    "head": "a04d2792cc1504e02d724bc1e092db99ce98eb22",
+    "repo": "narumiruna/exchange-changelog",
+    "command": [
+      "python",
+      "-c",
+      "from exchange_changelog.cli import main; raise SystemExit(main())",
+      "--help"
+    ],
+    "uv": "0.8.22",
+    "protected": [
+      "click"
+    ],
+    "blocking": false,
+    "trials": [
+      {
+        "steps": [
+          "Try typer==0.15.4"
+        ],
+        "unavailable": "Using CPython 3.12.16 interpreter at: /usr/local/bin/python3\n  \u00d7 No solution found when resolving dependencies for split (markers:\n  \u2502 python_full_version >= '3.13'):\n  \u2570\u2500\u25b6 Because typer==0.15.4 depends on click>=8.0.0,<8.2 and your project\n      depends on click==8.2.1, we can conclude that your project and\n      typer==0.15.4 are incompatible.\n      And because your project depends on typer==0.15.4, we can conclude that\n      your project's requirements are unsatisfiable."
+      },
+      {
+        "steps": [
+          "Try typer==0.16.0"
+        ],
+        "diff": "--- a/uv.lock\n+++ b/uv.lock\n@@ -3758,7 +3758,7 @@\n \n [[package]]\n name = \"typer\"\n-version = \"0.15.3\"\n+version = \"0.16.0\"\n source = { registry = \"https://pypi.org/simple\" }\n dependencies = [\n     { name = \"click\" },\n@@ -3766,9 +3766,9 @@\n     { name = \"shellingham\" },\n     { name = \"typing-extensions\" },\n ]\n-sdist = { url = \"https://files.pythonhosted.org/packages/98/1a/5f36851f439884bcfe8539f6a20ff7516e7b60f319bbaf69a90dc35cc2eb/typer-0.15.3.tar.gz\", hash = \"sha256:818873625d0569653438316567861899f7e9972f2e6e0c16dab608345ced713c\", size = 101641, upload-time = \"2025-04-28T21:40:59.204Z\" }\n-wheels = [\n-    { url = \"https://files.pythonhosted.org/packages/48/20/9d953de6f4367163d23ec823200eb3ecb0050a2609691e512c8b95827a9b/typer-0.15.3-py3-none-any.whl\", hash = \"sha256:c86a65ad77ca531f03de08d1b9cb67cd09ad02ddddf4b34745b5008f43b239bd\", size = 45253, upload-time = \"2025-04-28T21:40:56.269Z\" },\n+sdist = { url = \"https://files.pythonhosted.org/packages/c5/8c/7d682431efca5fd290017663ea4588bf6f2c6aad085c7f108c5dbc316e70/typer-0.16.0.tar.gz\", hash = \"sha256:af377ffaee1dbe37ae9440cb4e8f11686ea5ce4e9bae01b84ae7c63b87f1dd3b\", size = 102625, upload-time = \"2025-05-26T14:30:31.824Z\" }\n+wheels = [\n+    { url = \"https://files.pythonhosted.org/packages/76/42/3efaf858001d2c2913de7f354563e3a3a2f0decae3efe98427125a8f441e/typer-0.16.0-py3-none-any.whl\", hash = \"sha256:1f79bed11d4d02d4310e3c1b7ba594183bcedb0ac73b27a9e5f28f6fb5b98855\", size = 46317, upload-time = \"2025-05-26T14:30:30.523Z\" },\n ]\n \n [[package]]\n",
+        "changes": [
+          {
+            "name": "typer",
+            "before": "0.15.3",
+            "after": "0.16.0",
+            "kind": "direct"
+          }
+        ],
+        "lock_sha256": "413fbb8d133960e9aafcd0d198a31a1cbbd970a4ebc3640357f2b22af15fda61",
+        "check": {
+          "exit": 0,
+          "error": "",
+          "passed": null,
+          "summary": "Usage: -c [OPTIONS]"
+        }
+      }
+    ],
+    "verdict": "Repair verified for this check",
+    "limit": 6,
+    "no_dev": true,
+    "forward": true,
+    "nearest": false,
+    "changes": [
+      {
+        "name": "click",
+        "before": "8.1.8",
+        "after": "8.2.1",
+        "kind": "direct"
+      },
+      {
+        "name": "typer",
+        "before": "0.15.4",
+        "after": "0.15.3",
+        "kind": "direct"
+      }
+    ],
+    "before": {
+      "python": "3.12.16",
+      "resolution": "checked-in uv.lock",
+      "profile": "--no-dev",
+      "lock_sha256": "78a2930d21a4e662f8410e099774c4a12f45ebb3dc6524c0c0a449828863f7e5",
+      "check": {
+        "exit": 0,
+        "error": "",
+        "passed": null,
+        "summary": "Usage: -c [OPTIONS]"
+      }
+    },
+    "after": {
+      "python": "3.12.16",
+      "resolution": "checked-in uv.lock",
+      "profile": "--no-dev",
+      "lock_sha256": "d378cd54f1aed4e61a432344ff06f94726e4a84e15198a76970b96299d4a67fa",
+      "check": {
+        "exit": 1,
+        "error": "TypeError: Parameter.make_metavar() missing 1 required positional argument: 'ctx'",
+        "passed": null,
+        "summary": "'ctx'"
+      }
+    },
+    "location": {
+      "file": "src/exchange_changelog/cli.py",
+      "line": 25,
+      "call_line": 25,
+      "detail": "TypeError: Parameter.make_metavar() missing 1 required positional argument: 'ctx'",
+      "keyword": null,
+      "chain": [
+        "typer",
+        "click"
+      ],
+      "versions": {
+        "typer": "0.15.3",
+        "click": "8.2.1"
+      },
+      "changed": [
+        "typer",
+        "click"
+      ],
+      "dependency_frame": "typer/rich_utils.py:373",
+      "source": "typer.run(run)"
+    },
+    "patch": "--- a/uv.lock\n+++ b/uv.lock\n@@ -3758,7 +3758,7 @@\n \n [[package]]\n name = \"typer\"\n-version = \"0.15.3\"\n+version = \"0.16.0\"\n source = { registry = \"https://pypi.org/simple\" }\n dependencies = [\n     { name = \"click\" },\n@@ -3766,9 +3766,9 @@\n     { name = \"shellingham\" },\n     { name = \"typing-extensions\" },\n ]\n-sdist = { url = \"https://files.pythonhosted.org/packages/98/1a/5f36851f439884bcfe8539f6a20ff7516e7b60f319bbaf69a90dc35cc2eb/typer-0.15.3.tar.gz\", hash = \"sha256:818873625d0569653438316567861899f7e9972f2e6e0c16dab608345ced713c\", size = 101641, upload-time = \"2025-04-28T21:40:59.204Z\" }\n-wheels = [\n-    { url = \"https://files.pythonhosted.org/packages/48/20/9d953de6f4367163d23ec823200eb3ecb0050a2609691e512c8b95827a9b/typer-0.15.3-py3-none-any.whl\", hash = \"sha256:c86a65ad77ca531f03de08d1b9cb67cd09ad02ddddf4b34745b5008f43b239bd\", size = 45253, upload-time = \"2025-04-28T21:40:56.269Z\" },\n+sdist = { url = \"https://files.pythonhosted.org/packages/c5/8c/7d682431efca5fd290017663ea4588bf6f2c6aad085c7f108c5dbc316e70/typer-0.16.0.tar.gz\", hash = \"sha256:af377ffaee1dbe37ae9440cb4e8f11686ea5ce4e9bae01b84ae7c63b87f1dd3b\", size = 102625, upload-time = \"2025-05-26T14:30:31.824Z\" }\n+wheels = [\n+    { url = \"https://files.pythonhosted.org/packages/76/42/3efaf858001d2c2913de7f354563e3a3a2f0decae3efe98427125a8f441e/typer-0.16.0-py3-none-any.whl\", hash = \"sha256:1f79bed11d4d02d4310e3c1b7ba594183bcedb0ac73b27a9e5f28f6fb5b98855\", size = 46317, upload-time = \"2025-05-26T14:30:30.523Z\" },\n ]\n \n [[package]]\n",
+    "seconds": 133.88,
+    "number": 104,
+    "operation": "Project CLI help"
+  }
+]

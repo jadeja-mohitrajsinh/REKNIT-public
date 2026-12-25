@@ -57,4 +57,4 @@
 
 .dashboard .pr-hero .nearby{display:flex;align-items:center;gap:9px;font-size:13px;color:#51556c;margin:12px 0}
 .dashboard .pr-hero .nearby input{width:17px;height:17px;min-width:17px;accent-color:#5344bf}
-.dashboard .experiment-link{display:inline-flex;align-items:center;gap:8px;color:#4d40af;font-size:14px;margin:15px 0;font-weight:600}
+.dashboard .experiment-link{display:inline-flex;align-items:center;gap:8px;color:#4d40af;font-size:14px;margin:15px 22px 15px 0;font-weight:600}

@@ -1,0 +1,331 @@
+{
+  "state": "done",
+  "stage": "PR review complete",
+  "revision": {
+    "full_name": "Lxcasx/video-image-extractor",
+    "sha": "0da2c5d191f54a66319780eed81c2d27e42e6636",
+    "folder": "",
+    "keep": "",
+    "test": false,
+    "pr": {
+      "number": 3,
+      "base": "33605347faaf312ce5b3e02d06e4facb69bd6bcb",
+      "target": "33605347faaf312ce5b3e02d06e4facb69bd6bcb",
+      "check": "forward"
+    },
+    "public": true
+  },
+  "error": null,
+  "report": {
+    "command": [
+      "python",
+      "-c",
+      "import main; from pathlib import Path; assert Path(main.__file__).resolve()==Path('main.py').resolve(); print('Imported main.py')"
+    ],
+    "protected": [
+      "numpy"
+    ],
+    "trials": [
+      {
+        "steps": [
+          "Upgrade opencv-python to 4.10.0.82"
+        ],
+        "distance": 1,
+        "changes": [
+          {
+            "name": "opencv-python",
+            "before": "4.9.0.80",
+            "after": "4.10.0.82",
+            "kind": "direct"
+          }
+        ],
+        "check": {
+          "exit": 1,
+          "error": "ImportError: numpy.core.multiarray failed to import",
+          "passed": null,
+          "summary": "ImportError: numpy.core.multiarray failed to import"
+        }
+      },
+      {
+        "steps": [
+          "Upgrade opencv-python to 4.10.0.84"
+        ],
+        "distance": 2,
+        "changes": [
+          {
+            "name": "opencv-python",
+            "before": "4.9.0.80",
+            "after": "4.10.0.84",
+            "kind": "direct"
+          }
+        ],
+        "check": {
+          "exit": 0,
+          "error": "",
+          "passed": null,
+          "summary": "Imported main.py"
+        }
+      }
+    ],
+    "forward": true,
+    "excluded": [],
+    "verdict": "Repair verified for this check",
+    "trigger": "numpy",
+    "limit": 5,
+    "timeout": 80,
+    "profile": "requirements.txt",
+    "location": {
+      "file": "main.py",
+      "line": 3,
+      "call_line": 3,
+      "source": "import cv2",
+      "chain": [
+        "opencv-python"
+      ],
+      "changed": [
+        "numpy"
+      ],
+      "versions": {
+        "opencv-python": "4.9.0.80"
+      },
+      "trigger": "numpy",
+      "detail": "ImportError: numpy.core.multiarray failed to import"
+    },
+    "before": {
+      "python": "3.11.18",
+      "resolution": "fresh resolution",
+      "profile": "--no-dev",
+      "lock_sha256": "cd4c2efbb83b364d2f1e4e5a06966dca07ae5d637ff1bf70bd40bea154942e77",
+      "check": {
+        "exit": 0,
+        "error": "",
+        "passed": null,
+        "summary": "Imported main.py"
+      },
+      "pins": {
+        "numpy": "1.26.4",
+        "opencv-python": "4.9.0.80"
+      }
+    },
+    "after": {
+      "python": "3.11.18",
+      "resolution": "fresh resolution",
+      "profile": "--no-dev",
+      "lock_sha256": "7a429b3f3895569ddad8f86006c9840b3677eff176e90e0fe0ef89968f19724d",
+      "check": {
+        "exit": 1,
+        "error": "ImportError: numpy.core.multiarray failed to import",
+        "passed": null,
+        "summary": "ImportError: numpy.core.multiarray failed to import"
+      },
+      "pins": {
+        "numpy": "2.0.0",
+        "opencv-python": "4.9.0.80"
+      }
+    },
+    "changes": [
+      {
+        "name": "numpy",
+        "before": "1.26.4",
+        "after": "2.0.0",
+        "kind": "direct"
+      }
+    ],
+    "patch": "--- a/requirements.txt\n+++ b/requirements.txt\n@@ -1,2 +1,2 @@\n numpy==2.0.0\n-opencv-python==4.9.0.80\n+opencv-python==4.10.0.84\n",
+    "seconds": 26.44,
+    "base": "33605347faaf312ce5b3e02d06e4facb69bd6bcb",
+    "head": "0da2c5d191f54a66319780eed81c2d27e42e6636",
+    "repo": "Lxcasx/video-image-extractor",
+    "blocking": false,
+    "no_dev": false,
+    "graphics": true,
+    "architecture": "x86_64"
+  },
+  "impact": {
+    "version": 1,
+    "revision": "1c076fcc9507091167533c0751fa2c20d14c68b20db2be8396658400cfb0694b",
+    "files": [
+      "main.py",
+      "path.py"
+    ],
+    "tests": [],
+    "totals": {
+      "files": 2,
+      "definitions": 5,
+      "links": 12,
+      "warnings": 0
+    },
+    "links": [
+      [
+        "main.py",
+        "external:shutil",
+        "imports",
+        1,
+        "shutil",
+        "",
+        "",
+        0,
+        "syntax"
+      ],
+      [
+        "main.py",
+        "external:uuid",
+        "imports",
+        2,
+        "uuid",
+        "",
+        "",
+        0,
+        "syntax"
+      ],
+      [
+        "main.py",
+        "external:cv2",
+        "imports",
+        3,
+        "cv2",
+        "",
+        "",
+        0,
+        "syntax"
+      ],
+      [
+        "main.py",
+        "external:json",
+        "imports",
+        4,
+        "json",
+        "",
+        "",
+        0,
+        "syntax"
+      ],
+      [
+        "main.py",
+        "external:os",
+        "imports",
+        5,
+        "os",
+        "",
+        "",
+        0,
+        "syntax"
+      ],
+      [
+        "main.py",
+        "path.py",
+        "imports",
+        6,
+        "path",
+        "",
+        "",
+        0,
+        "inferred"
+      ],
+      [
+        "path.py",
+        "external:os",
+        "imports",
+        1,
+        "os",
+        "",
+        "",
+        0,
+        "syntax"
+      ],
+      [
+        "main.py",
+        "main.py",
+        "calls",
+        60,
+        "run",
+        "",
+        "run",
+        48,
+        "resolved"
+      ],
+      [
+        "main.py",
+        "path.py",
+        "calls",
+        12,
+        "ensure_tmp_path",
+        "extract_images",
+        "ensure_tmp_path",
+        6,
+        "inferred"
+      ],
+      [
+        "main.py",
+        "path.py",
+        "calls",
+        28,
+        "ensure_out_path",
+        "filter_images",
+        "ensure_out_path",
+        17,
+        "inferred"
+      ],
+      [
+        "main.py",
+        "main.py",
+        "calls",
+        56,
+        "extract_images",
+        "run",
+        "extract_images",
+        8,
+        "resolved"
+      ],
+      [
+        "main.py",
+        "main.py",
+        "calls",
+        57,
+        "filter_images",
+        "run",
+        "filter_images",
+        27,
+        "resolved"
+      ]
+    ],
+    "symbols": [
+      [
+        "main.py",
+        "extract_images",
+        8,
+        "function",
+        25
+      ],
+      [
+        "main.py",
+        "filter_images",
+        27,
+        "function",
+        46
+      ],
+      [
+        "main.py",
+        "run",
+        48,
+        "function",
+        57
+      ],
+      [
+        "path.py",
+        "ensure_tmp_path",
+        6,
+        "function",
+        15
+      ],
+      [
+        "path.py",
+        "ensure_out_path",
+        17,
+        "function",
+        26
+      ]
+    ],
+    "partial": false
+  }
+}

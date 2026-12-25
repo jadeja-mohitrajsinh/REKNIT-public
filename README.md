@@ -6,6 +6,14 @@ A Python maintainer reviewing a dependency PR needs to know which call failed, w
 
 ![REKNIT MAP](docs/images/impact.png)
 
+## Keep the requested upgrade
+
+[See five public PR repairs](https://reknit.amplify.app/forward.html) | [Download the evidence](https://reknit.amplify.app/forward-results.json) | [Run the checks](docs/OPERATION-CHECKS.md)
+
+On video-image-extractor #3, upgrading NumPy to 2.0.0 broke the OpenCV import at main.py line 3. REKNIT identified the installed package behind cv2. OpenCV 4.10.0.82 still failed. Version 4.10.0.84 preserved NumPy 2.0.0 and passed a local JPEG extraction and decode check.
+
+Run `python tools/verify_forward.py` with Docker and Git to reproduce the five selected public PRs. The repository checks are supplied. Search chooses the candidate versions. Each patch must pass the same operation without downgrading a package. SIMOC uses a focused database dependency profile. Hosted requirements reviews use pytest or a narrower module startup check.
+
 ## Try without an account
 
 Open [exchange-changelog #104](https://reknit.amplify.app/?example=104). Follow the traceback from the CLI into Typer, switch from PR head to verified repair and inspect the patch. Open MAP, search for typer and follow a caller. Static connections suggest tests. They do not establish that a test passed.

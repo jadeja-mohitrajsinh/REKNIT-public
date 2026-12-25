@@ -77,7 +77,7 @@ export default function ImpactGraph({job,saved=false}){
   const [snapshot,setSnapshot]=useState(null)
   const sha=job.revision?.sha
   useEffect(()=>{
-    if(!saved||!sha)return
+    if(!saved||!sha||job.impact)return
     const ctl=new AbortController()
     fetch('/maps/'+sha+'.json',{signal:ctl.signal}).then(r=>r.json()).then(m=>{
       if(m.sha!==sha||m.repo!==job.revision.full_name)throw Error()

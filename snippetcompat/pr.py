@@ -285,8 +285,15 @@ def search(report, runner, work, base, head, project, command, timeout, limit):
                         candidates.append(dict(row, restore=True))
         if site and site.get("keyword"):
             candidates.append(None)
+        pool = list(remaining)
+        if report.get("forward"):
+            # An unchanged direct caller may need to move with a protected upgrade.
+            touched_names = {r["name"] for r in remaining}
+            for name in dict.fromkeys((site or {}).get("chain", [])):
+                if name in env["direct"] and name in env["pins"] and name not in touched_names:
+                    pool.append(dict(name=name,before=env["pins"][name],after=env["pins"][name],caller=True))
         for row in sorted(
-            remaining, key=lambda r: r["name"] not in (site or {}).get("changed", [])
+            pool, key=lambda r: r["name"] not in (site or {}).get("changed", [])
         ):
             if (
                 row["before"]
@@ -295,7 +302,7 @@ def search(report, runner, work, base, head, project, command, timeout, limit):
             ):
                 if report.get("forward") or report.get("nearest"):
                     isolated = report.get("nearest") and len(remaining)==1 and site and site.get("file")
-                    if not isolated and row["name"] not in (site or {}).get("changed", []):
+                    if not row.get("caller") and not isolated and row["name"] not in (site or {}).get("changed", []):
                         continue
                     from .discovery import pypi_releases, release_steps
 
@@ -447,6 +454,16 @@ def review(args, *, snapshots=None, progress=lambda message: None):
         ):
             raise ValueError("Expected a check command")
         version = args.python or config.get("python")
+        if (args.forward and not getattr(args,"api_changes",False)
+                and (dst/"requirements.txt").is_file()
+                and (getattr(args,"requirements_mode",False) or not (dst/"pyproject.toml").exists())):
+            from .forward import forward_review
+            result=forward_review(src,dst,command,python=version or "3.11",keep=args.keep,
+                                  limit=args.limit,timeout=args.timeout,progress=progress,
+                                  graphics=getattr(args,"graphics",False))
+            result.update(base=base_sha,head=head_sha,repo=args.github_repo,blocking=args.blocking,
+                          no_dev=False,graphics=getattr(args,"graphics",False))
+            return result
         if not version:
             pinned = (src/".python-version").exists() or toml(src/"pyproject.toml").get("project",{}).get("requires-python")
             version = "3.11" if getattr(args,"api_changes",False) and not pinned else project_python(src)
@@ -653,7 +670,7 @@ def summary(report):
         "--head",
         report["head"],
         "--python",
-        report["before"]["python"],
+        ".".join(report["before"]["python"].split(".")[:2]) if report.get("trigger") else report["before"]["python"],
         "--check",
         shlex.join(report["command"]),
         "--limit",
@@ -671,6 +688,8 @@ def summary(report):
         cmd.append("--nearest")
     elif report.get("forward"):
         cmd.append("--forward")
+    if report.get("graphics"):
+        cmd.append("--graphics")
     if report.get("no_dev"):
         cmd.append("--no-dev")
     for pkg in report["protected"]:
