@@ -1,0 +1,19 @@
+{
+  "observed": "break",
+  "verified": true,
+  "runs": [
+    {
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 11.669
+    },
+    {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/plots_break-eonwlgi6/app.py\", line 1, in <module>\n    import seaborn as sns\n  File \"/data/plots/3.9.0/lib/python3.11/site-packages/seaborn/__init__.py\", line 9, in <module>\n    from .matrix import *  # noqa: F401,F403\n    ^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/plots/3.9.0/lib/python3.11/site-packages/seaborn/matrix.py\", line 12, in <module>\n    from . import cm\n  File \"/data/plots/3.9.0/lib/python3.11/site-packages/seaborn/cm.py\", line 1582, in <module>\n    mpl_cm.register_cmap(_name, _cmap)\n    ^^^^^^^^^^^^^^^^^^^^\nAttributeError: module 'matplotlib.cm' has no attribute 'register_cmap'\n",
+      "seconds": 11.238
+    }
+  ],
+  "elapsed": 22.926
+}

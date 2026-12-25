@@ -1,0 +1,80 @@
+{
+  "0.25.2": {
+    "pins": {
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "diffusers": "0.28.2",
+      "filelock": "4.7.0",
+      "fsspec": "2026.9.0",
+      "huggingface-hub": "0.25.2",
+      "idna": "3.22",
+      "importlib-metadata": "10.2.0",
+      "lazy-importer": "0.1.0",
+      "numpy": "1.26.4",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "pyyaml": "6.0.5",
+      "regex": "2026.12.19",
+      "requests": "2.32.3",
+      "safetensors": "0.4.5",
+      "tqdm": "4.70.2",
+      "typing-extensions": "4.16.0",
+      "urllib3": "2.8.1",
+      "zipp": "4.1.2"
+    },
+    "metadata": "passed",
+    "seconds": 8.237
+  },
+  "0.26.0": {
+    "pins": {
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "diffusers": "0.28.2",
+      "filelock": "4.7.0",
+      "fsspec": "2026.9.0",
+      "huggingface-hub": "0.26.0",
+      "idna": "3.22",
+      "importlib-metadata": "10.2.0",
+      "lazy-importer": "0.1.0",
+      "numpy": "1.26.4",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "pyyaml": "6.0.5",
+      "regex": "2026.12.19",
+      "requests": "2.32.3",
+      "safetensors": "0.4.5",
+      "tqdm": "4.70.2",
+      "typing-extensions": "4.16.0",
+      "urllib3": "2.8.1",
+      "zipp": "4.1.2"
+    },
+    "metadata": "passed",
+    "seconds": 2.931
+  },
+  "0.25.1": {
+    "pins": {
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "diffusers": "0.28.2",
+      "filelock": "4.7.0",
+      "fsspec": "2026.9.0",
+      "huggingface-hub": "0.25.1",
+      "idna": "3.22",
+      "importlib-metadata": "10.2.0",
+      "lazy-importer": "0.1.0",
+      "numpy": "1.26.4",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "pyyaml": "6.0.5",
+      "regex": "2026.12.19",
+      "requests": "2.32.3",
+      "safetensors": "0.4.5",
+      "tqdm": "4.70.2",
+      "typing-extensions": "4.16.0",
+      "urllib3": "2.8.1",
+      "zipp": "4.1.2"
+    },
+    "metadata": "passed",
+    "seconds": 3.1
+  }
+}

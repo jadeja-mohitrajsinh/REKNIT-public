@@ -1,0 +1,200 @@
+{
+  "import": {
+    "runs": [
+      {
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 5.035
+      },
+      {
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 4.475
+      }
+    ],
+    "seconds": 9.51
+  },
+  "reknit": {
+    "coverage": {
+      "baseline": {
+        "unparsed_files": 0,
+        "calls": {
+          "found": 2,
+          "checked": 1,
+          "unknown": 0,
+          "outside_scope": 1
+        },
+        "imports": {
+          "found": 1,
+          "checked": 1,
+          "unknown": 0,
+          "outside_scope": 0
+        },
+        "origins": {
+          "dependency": 1,
+          "stdlib": 0,
+          "builtin": 1,
+          "local": 0,
+          "unresolved": 0
+        },
+        "dependency_calls": {
+          "found": 1,
+          "checked": 1,
+          "unknown": 0,
+          "outside_scope": 0
+        },
+        "changed_dependency_calls": {
+          "found": 1,
+          "checked": 1,
+          "unknown": 0,
+          "outside_scope": 0
+        }
+      },
+      "candidate": {
+        "unparsed_files": 0,
+        "calls": {
+          "found": 2,
+          "checked": 1,
+          "unknown": 0,
+          "outside_scope": 1
+        },
+        "imports": {
+          "found": 1,
+          "checked": 1,
+          "unknown": 0,
+          "outside_scope": 0
+        },
+        "origins": {
+          "dependency": 1,
+          "stdlib": 0,
+          "builtin": 1,
+          "local": 0,
+          "unresolved": 0
+        },
+        "dependency_calls": {
+          "found": 1,
+          "checked": 1,
+          "unknown": 0,
+          "outside_scope": 0
+        },
+        "changed_dependency_calls": {
+          "found": 1,
+          "checked": 1,
+          "unknown": 0,
+          "outside_scope": 0
+        }
+      }
+    },
+    "summary": {
+      "baseline": {
+        "issues": 0,
+        "unknown": 0,
+        "matched": 2
+      },
+      "candidate": {
+        "issues": 0,
+        "unknown": 0,
+        "matched": 2
+      }
+    },
+    "changes": {
+      "cleared": 0,
+      "introduced": 0,
+      "persistent": 0,
+      "inconclusive": 0
+    },
+    "checks": [
+      {
+        "file": "app.py",
+        "line": 1,
+        "column": 28,
+        "kind": "import",
+        "symbol": "gensim.corpora.Dictionary",
+        "baseline": {
+          "status": "Import present",
+          "detail": "Static binding found.",
+          "reason": "binding_found",
+          "evidence": [
+            {
+              "package": "gensim",
+              "version": "4.3.2",
+              "path": "gensim/corpora/dictionary.py",
+              "line": 21
+            }
+          ],
+          "source": "static"
+        },
+        "candidate": {
+          "status": "Import present",
+          "detail": "Static binding found.",
+          "reason": "binding_found",
+          "evidence": [
+            {
+              "package": "gensim",
+              "version": "4.3.2",
+              "path": "gensim/corpora/dictionary.py",
+              "line": 21
+            }
+          ],
+          "source": "static"
+        }
+      },
+      {
+        "file": "app.py",
+        "line": 2,
+        "column": 12,
+        "kind": "call",
+        "symbol": "gensim.corpora.Dictionary",
+        "baseline": {
+          "status": "Signature accepts",
+          "detail": "Explicit arguments bind to this signature.",
+          "reason": "arguments_bound",
+          "evidence": [
+            {
+              "package": "gensim",
+              "version": "4.3.2",
+              "path": "gensim/corpora/dictionary.py",
+              "line": 43
+            }
+          ],
+          "source": "static"
+        },
+        "candidate": {
+          "status": "Signature accepts",
+          "detail": "Explicit arguments bind to this signature.",
+          "reason": "arguments_bound",
+          "evidence": [
+            {
+              "package": "gensim",
+              "version": "4.3.2",
+              "path": "gensim/corpora/dictionary.py",
+              "line": 43
+            }
+          ],
+          "source": "static"
+        }
+      }
+    ],
+    "seconds": 0.36
+  },
+  "mypy": {
+    "runs": [
+      {
+        "exit": 1,
+        "stdout": "app.py:1: error: Skipping analyzing \"gensim.corpora\": module is installed, but missing library stubs or py.typed marker  [import-untyped]\napp.py:1: note: See https://mypy.readthedocs.io/en/stable/running_mypy.html#missing-imports\n",
+        "stderr": "",
+        "seconds": 2.45
+      },
+      {
+        "exit": 1,
+        "stdout": "app.py:1: error: Skipping analyzing \"gensim.corpora\": module is installed, but missing library stubs or py.typed marker  [import-untyped]\napp.py:1: note: See https://mypy.readthedocs.io/en/stable/running_mypy.html#missing-imports\n",
+        "stderr": "",
+        "seconds": 2.54
+      }
+    ],
+    "seconds": 4.99
+  },
+  "elapsed": 14.874
+}

@@ -1,0 +1,165 @@
+{
+  "import": {
+    "runs": [
+      {
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 4.817
+      },
+      {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/data/models/0.26.0/lib/python3.11/site-packages/diffusers/__init__.py\", line 5, in <module>\n    from .utils import (\n  File \"/data/models/0.26.0/lib/python3.11/site-packages/diffusers/utils/__init__.py\", line 38, in <module>\n    from .dynamic_modules_utils import get_class_from_dynamic_module\n  File \"/data/models/0.26.0/lib/python3.11/site-packages/diffusers/utils/dynamic_modules_utils.py\", line 28, in <module>\n    from huggingface_hub import cached_download, hf_hub_download, model_info\nImportError: cannot import name 'cached_download' from 'huggingface_hub' (/data/models/0.26.0/lib/python3.11/site-packages/huggingface_hub/__init__.py)\n",
+        "seconds": 3.079
+      }
+    ],
+    "seconds": 7.896000000000001
+  },
+  "reknit": {
+    "coverage": {
+      "baseline": {
+        "unparsed_files": 0,
+        "calls": {
+          "found": 1,
+          "checked": 0,
+          "unknown": 0,
+          "outside_scope": 1
+        },
+        "imports": {
+          "found": 1,
+          "checked": 1,
+          "unknown": 0,
+          "outside_scope": 0
+        },
+        "origins": {
+          "dependency": 0,
+          "stdlib": 0,
+          "builtin": 1,
+          "local": 0,
+          "unresolved": 0
+        },
+        "dependency_calls": {
+          "found": 0,
+          "checked": 0,
+          "unknown": 0,
+          "outside_scope": 0
+        },
+        "changed_dependency_calls": {
+          "found": 0,
+          "checked": 0,
+          "unknown": 0,
+          "outside_scope": 0
+        }
+      },
+      "candidate": {
+        "unparsed_files": 0,
+        "calls": {
+          "found": 1,
+          "checked": 0,
+          "unknown": 0,
+          "outside_scope": 1
+        },
+        "imports": {
+          "found": 1,
+          "checked": 1,
+          "unknown": 0,
+          "outside_scope": 0
+        },
+        "origins": {
+          "dependency": 0,
+          "stdlib": 0,
+          "builtin": 1,
+          "local": 0,
+          "unresolved": 0
+        },
+        "dependency_calls": {
+          "found": 0,
+          "checked": 0,
+          "unknown": 0,
+          "outside_scope": 0
+        },
+        "changed_dependency_calls": {
+          "found": 0,
+          "checked": 0,
+          "unknown": 0,
+          "outside_scope": 0
+        }
+      }
+    },
+    "summary": {
+      "baseline": {
+        "issues": 0,
+        "unknown": 0,
+        "matched": 1
+      },
+      "candidate": {
+        "issues": 0,
+        "unknown": 0,
+        "matched": 1
+      }
+    },
+    "changes": {
+      "cleared": 0,
+      "introduced": 0,
+      "persistent": 0,
+      "inconclusive": 0
+    },
+    "checks": [
+      {
+        "file": "app.py",
+        "line": 1,
+        "column": 51,
+        "kind": "import",
+        "symbol": "diffusers.utils.dynamic_modules_utils.get_class_from_dynamic_module",
+        "baseline": {
+          "status": "Import present",
+          "detail": "Static binding found.",
+          "reason": "binding_found",
+          "evidence": [
+            {
+              "package": "diffusers",
+              "version": "0.28.2",
+              "path": "diffusers/utils/dynamic_modules_utils.py",
+              "line": 377
+            }
+          ],
+          "source": "static"
+        },
+        "candidate": {
+          "status": "Import present",
+          "detail": "Static binding found.",
+          "reason": "binding_found",
+          "evidence": [
+            {
+              "package": "diffusers",
+              "version": "0.28.2",
+              "path": "diffusers/utils/dynamic_modules_utils.py",
+              "line": 377
+            }
+          ],
+          "source": "static"
+        }
+      }
+    ],
+    "seconds": 0.649
+  },
+  "mypy": {
+    "runs": [
+      {
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 21.473
+      },
+      {
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 20.601
+      }
+    ],
+    "seconds": 42.074
+  },
+  "elapsed": 50.638
+}

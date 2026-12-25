@@ -1,0 +1,5 @@
+{
+  "available": true,
+  "error": "No container sandbox (Docker) is available; static analysis only.",
+  "seconds": 11.45
+}

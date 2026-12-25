@@ -75,6 +75,38 @@ test("line-based agent transport isolates malformed input and emits valid JSON",
   assert.equal(rows[1].id, 42);
   assert.match(rows[1].result.content, /scale/);
 });
+test("CLI retrieval returns a verified, traceable use-case packet", (t) => {
+  const { root } = fixture(t);
+  const response = JSON.parse(
+    execFileSync(
+      process.execPath,
+      [
+        cli,
+        "retrieve",
+        "--query",
+        "who calls scale?",
+        "--tokens",
+        "1200",
+        "--root",
+        root,
+      ],
+      { encoding: "utf8" },
+    ),
+  );
+  const result = response.result;
+  assert.equal(response.version, 1);
+  assert.ok(response.revision);
+  assert.equal(result.query, "who calls scale?");
+  assert.ok(result.snippets.some((snippet) => snippet.symbol === "scale"));
+  assert.ok(result.edges.some((edge) => edge.kind === "calls"));
+  assert.ok(result.tests.includes("test_service.py"));
+  assert.ok(result.snippets.every((snippet) =>
+    snippet.path && snippet.start_line >= 1 && snippet.end_line >= snippet.start_line &&
+    snippet.content_hash.length === 64 && snippet.index_commit,
+  ));
+  assert.ok(result.used_tokens <= 1200);
+  assert.ok(result.latency_ms >= 0);
+});
 test(
   "LSP connects via generated config, navigates and defers unsaved files",
   { timeout: 18000 },

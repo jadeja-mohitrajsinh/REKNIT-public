@@ -1,0 +1,129 @@
+{
+  "import": {
+    "runs": [
+      {
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 1.476
+      },
+      {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/data/images/2.0.0/lib/python3.11/site-packages/skimage/__init__.py\", line 122, in <module>\n    from ._shared import geometry\n  File \"geometry.pyx\", line 1, in init skimage._shared.geometry\nValueError: numpy.dtype size changed, may indicate binary incompatibility. Expected 96 from C header, got 88 from PyObject\n",
+        "seconds": 1.052
+      }
+    ],
+    "seconds": 2.528
+  },
+  "reknit": {
+    "coverage": {
+      "baseline": {
+        "unparsed_files": 0,
+        "calls": {
+          "found": 0,
+          "checked": 0,
+          "unknown": 0,
+          "outside_scope": 0
+        },
+        "imports": {
+          "found": 1,
+          "checked": 0,
+          "unknown": 0,
+          "outside_scope": 1
+        },
+        "origins": {
+          "dependency": 0,
+          "stdlib": 0,
+          "builtin": 0,
+          "local": 0,
+          "unresolved": 0
+        },
+        "dependency_calls": {
+          "found": 0,
+          "checked": 0,
+          "unknown": 0,
+          "outside_scope": 0
+        },
+        "changed_dependency_calls": {
+          "found": 0,
+          "checked": 0,
+          "unknown": 0,
+          "outside_scope": 0
+        }
+      },
+      "candidate": {
+        "unparsed_files": 0,
+        "calls": {
+          "found": 0,
+          "checked": 0,
+          "unknown": 0,
+          "outside_scope": 0
+        },
+        "imports": {
+          "found": 1,
+          "checked": 0,
+          "unknown": 0,
+          "outside_scope": 1
+        },
+        "origins": {
+          "dependency": 0,
+          "stdlib": 0,
+          "builtin": 0,
+          "local": 0,
+          "unresolved": 0
+        },
+        "dependency_calls": {
+          "found": 0,
+          "checked": 0,
+          "unknown": 0,
+          "outside_scope": 0
+        },
+        "changed_dependency_calls": {
+          "found": 0,
+          "checked": 0,
+          "unknown": 0,
+          "outside_scope": 0
+        }
+      }
+    },
+    "summary": {
+      "baseline": {
+        "issues": 0,
+        "unknown": 0,
+        "matched": 0
+      },
+      "candidate": {
+        "issues": 0,
+        "unknown": 0,
+        "matched": 0
+      }
+    },
+    "changes": {
+      "cleared": 0,
+      "introduced": 0,
+      "persistent": 0,
+      "inconclusive": 0
+    },
+    "checks": [],
+    "seconds": 0.424
+  },
+  "mypy": {
+    "runs": [
+      {
+        "exit": 1,
+        "stdout": "app.py:2: error: Module has no attribute \"__version__\"  [attr-defined]\n",
+        "stderr": "",
+        "seconds": 7.92
+      },
+      {
+        "exit": 1,
+        "stdout": "app.py:2: error: Module has no attribute \"__version__\"  [attr-defined]\n",
+        "stderr": "",
+        "seconds": 7.728
+      }
+    ],
+    "seconds": 15.648
+  },
+  "elapsed": 18.616
+}

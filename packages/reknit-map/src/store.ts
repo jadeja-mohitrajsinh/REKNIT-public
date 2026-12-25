@@ -122,13 +122,34 @@ function inventory(root: string) {
   };
 }
 export function storage(root: string) {
-  const dir = path.join(os.homedir(), ".reknit-map");
-  fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
-  const db = new DatabaseSync(path.join(dir, "v1-" + hash(root) + ".sqlite"));
-  db.exec(
-    "PRAGMA busy_timeout=5000;CREATE TABLE IF NOT EXISTS units_v1(file TEXT PRIMARY KEY,digest TEXT,data TEXT); CREATE TABLE IF NOT EXISTS snapshot_v1(rev TEXT PRIMARY KEY,data TEXT)",
-  );
-  return db;
+  const preferred = process.env.REKNIT_MAP_HOME
+    ? path.resolve(process.env.REKNIT_MAP_HOME)
+    : path.join(os.homedir(), ".reknit-map");
+  const fallback = path.join(os.tmpdir(), "reknit-map");
+  const filename = "v1-" + hash(root) + ".sqlite";
+  let lastError: unknown;
+  for (const dir of [...new Set([preferred, fallback])]) {
+    let db: DatabaseSync | undefined;
+    try {
+      fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
+      db = new DatabaseSync(path.join(dir, filename));
+      db.exec(
+        "BEGIN IMMEDIATE;CREATE TABLE IF NOT EXISTS __reknit_write_probe(x INTEGER);DROP TABLE __reknit_write_probe;COMMIT",
+      );
+      db.exec(
+        "PRAGMA busy_timeout=5000;CREATE TABLE IF NOT EXISTS units_v1(file TEXT PRIMARY KEY,digest TEXT,data TEXT); CREATE TABLE IF NOT EXISTS snapshot_v1(rev TEXT PRIMARY KEY,data TEXT)",
+      );
+      return db;
+    } catch (error) {
+      lastError = error;
+      try {
+        db?.close();
+      } catch {}
+    }
+  }
+  throw lastError instanceof Error
+    ? lastError
+    : Error("Unable to create the REKNIT MAP cache.");
 }
 export function previous(root: string, revision: string): Graph | undefined {
   const db = storage(root);

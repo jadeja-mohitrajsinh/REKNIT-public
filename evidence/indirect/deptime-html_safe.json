@@ -1,0 +1,25 @@
+{
+  "exit": 0,
+  "stderr": "",
+  "seconds": 3.268,
+  "parsed": {
+    "project": "/tmp/html_safe-f0gr4k3n",
+    "checked": [],
+    "not_covered": [
+      {
+        "package": "lxml",
+        "from_version": "5.1.0",
+        "to_version": "5.1.1"
+      }
+    ],
+    "skipped": [],
+    "not_indexed": [],
+    "pins_unread": [],
+    "unresolved": [],
+    "breaks": 0,
+    "files_read": 1,
+    "files_unreadable": [],
+    "suppressed": 0
+  },
+  "elapsed": 3.289
+}

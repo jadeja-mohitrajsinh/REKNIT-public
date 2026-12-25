@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reknit.dev/schemas/reknit.retrieval.v1.json",
+  "title": "REKNIT retrieval result v1",
+  "type": "object",
+  "required": ["version", "query", "token_count", "budget", "snippets", "edges", "warnings"],
+  "properties": {
+    "version": {"const": 1},
+    "query": {"type": "string"},
+    "token_count": {"type": "integer", "minimum": 0},
+    "budget": {"type": "integer", "minimum": 192},
+    "snippets": {"type": "array"},
+    "edges": {"type": "array"},
+    "warnings": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": true
+}

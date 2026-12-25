@@ -1,0 +1,135 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 30B 0.0s
+#1 transferring dockerfile: 254B 0.1s done
+#1 DONE 0.3s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B 0.0s done
+#3 DONE 0.1s
+
+#4 [1/3] FROM docker.io/library/python:3.11-slim@sha256:d53230baf257e695b3d3096b8bfe47bb24ebde171eb74b9d3c5164cf017849cf
+#4 resolve docker.io/library/python:3.11-slim@sha256:d53230baf257e695b3d3096b8bfe47bb24ebde171eb74b9d3c5164cf017849cf 0.1s done
+#4 DONE 0.1s
+
+#4 [1/3] FROM docker.io/library/python:3.11-slim@sha256:d53230baf257e695b3d3096b8bfe47bb24ebde171eb74b9d3c5164cf017849cf
+#4 DONE 0.3s
+
+#4 [1/3] FROM docker.io/library/python:3.11-slim@sha256:d53230baf257e695b3d3096b8bfe47bb24ebde171eb74b9d3c5164cf017849cf
+#4 extracting sha256:86423b4976c1c001619261c55b7618b3d35c8b12f45c03e758396a8621a20c9a
+#4 extracting sha256:86423b4976c1c001619261c55b7618b3d35c8b12f45c03e758396a8621a20c9a 0.8s done
+#4 extracting sha256:7185a4d195e361e7f1d5acf50b3d8d71fb67acae068306c9451bcf83bf0070b9
+#4 extracting sha256:7185a4d195e361e7f1d5acf50b3d8d71fb67acae068306c9451bcf83bf0070b9 5.2s done
+#4 extracting sha256:7a9bf31d92e4e884b31aaca3ee393a5834749402763a21e6ed0c800942078362
+#4 extracting sha256:7a9bf31d92e4e884b31aaca3ee393a5834749402763a21e6ed0c800942078362 0.1s done
+#4 DONE 6.4s
+
+#5 [2/3] RUN python -m pip install --no-cache-dir --only-binary=:all: packaging==26.0 mypy==2.5.0 pyupcheck==0.30.1 uv==0.8.22
+#5 8.370 Collecting packaging==26.0
+#5 8.572   Downloading packaging-26.0-py3-none-any.whl.metadata (3.3 kB)
+#5 9.493 Collecting mypy==2.5.0
+#5 9.531   Downloading mypy-2.5.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+#5 9.702 Collecting pyupcheck==0.30.1
+#5 9.749   Downloading pyupcheck-0.30.1-py3-none-any.whl.metadata (42 kB)
+#5 9.787      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 42.6/42.6 kB 2.4 MB/s eta 0:00:00
+#5 11.97 Collecting uv==0.8.22
+#5 12.00   Downloading uv-0.8.22-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (11 kB)
+#5 12.13 Collecting typing_extensions>=4.6.0 (from mypy==2.5.0)
+#5 12.16   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#5 12.21 Collecting mypy_extensions>=1.2.0 (from mypy==2.5.0)
+#5 12.25   Downloading mypy_extensions-1.2.0-py3-none-any.whl.metadata (1.1 kB)
+#5 12.32 Collecting pathspec>=1.0.0 (from mypy==2.5.0)
+#5 12.35   Downloading pathspec-1.1.1-py3-none-any.whl.metadata (14 kB)
+#5 12.97 Collecting librt>=0.17.0 (from mypy==2.5.0)
+#5 13.00   Downloading librt-0.17.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (1.3 kB)
+#5 13.26 Collecting ast-serialize<1.0.0,>=0.13.1 (from mypy==2.5.0)
+#5 13.29   Downloading ast_serialize-0.13.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (1.4 kB)
+#5 13.43 Collecting httpx>=0.27.0 (from pyupcheck==0.30.1)
+#5 13.46   Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+#5 13.54 Collecting h11>=0.16.0 (from pyupcheck==0.30.1)
+#5 13.57   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#5 13.82 Collecting rich>=13.0.0 (from pyupcheck==0.30.1)
+#5 13.86   Downloading rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+#5 14.12 Collecting click>=8.0.0 (from pyupcheck==0.30.1)
+#5 14.15   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#5 14.29 Collecting anyio (from httpx>=0.27.0->pyupcheck==0.30.1)
+#5 14.32   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#5 14.41 Collecting certifi (from httpx>=0.27.0->pyupcheck==0.30.1)
+#5 14.44   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#5 14.55 Collecting httpcore==1.* (from httpx>=0.27.0->pyupcheck==0.30.1)
+#5 14.59   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#5 14.69 Collecting idna (from httpx>=0.27.0->pyupcheck==0.30.1)
+#5 14.72   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+#5 14.89 Collecting markdown-it-py>=2.2.0 (from rich>=13.0.0->pyupcheck==0.30.1)
+#5 14.92   Downloading markdown_it_py-4.4.0-py3-none-any.whl.metadata (8.1 kB)
+#5 15.03 Collecting pygments<3.0.0,>=2.13.0 (from rich>=13.0.0->pyupcheck==0.30.1)
+#5 15.06   Downloading pygments-2.21.1-py3-none-any.whl.metadata (2.5 kB)
+#5 15.24 Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich>=13.0.0->pyupcheck==0.30.1)
+#5 15.27   Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+#5 15.43 Downloading packaging-26.0-py3-none-any.whl (74 kB)
+#5 15.46    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 74.4/74.4 kB 4.6 MB/s eta 0:00:00
+#5 15.49 Downloading mypy-2.5.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (15.2 MB)
+#5 18.48    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.2/15.2 MB 4.6 MB/s eta 0:00:00
+#5 18.52 Downloading pyupcheck-0.30.1-py3-none-any.whl (257 kB)
+#5 18.59    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 257.7/257.7 kB 4.0 MB/s eta 0:00:00
+#5 18.63 Downloading uv-0.8.22-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (21.3 MB)
+#5 23.67    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 21.3/21.3 MB 4.2 MB/s eta 0:00:00
+#5 23.71 Downloading ast_serialize-0.13.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (1.3 MB)
+#5 24.22    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 2.6 MB/s eta 0:00:00
+#5 24.25 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#5 24.30    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 3.3 MB/s eta 0:00:00
+#5 24.33 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#5 24.37 Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+#5 24.40    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.5/73.5 kB 3.8 MB/s eta 0:00:00
+#5 24.43 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#5 24.46    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.8/78.8 kB 5.8 MB/s eta 0:00:00
+#5 24.50 Downloading librt-0.17.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (604 kB)
+#5 24.68    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 604.6/604.6 kB 3.7 MB/s eta 0:00:00
+#5 24.71 Downloading mypy_extensions-1.2.0-py3-none-any.whl (5.1 kB)
+#5 24.75 Downloading pathspec-1.1.1-py3-none-any.whl (57 kB)
+#5 24.77    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 57.3/57.3 kB 5.2 MB/s eta 0:00:00
+#5 24.80 Downloading rich-15.0.0-py3-none-any.whl (310 kB)
+#5 24.89    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 310.7/310.7 kB 3.7 MB/s eta 0:00:00
+#5 24.93 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#5 24.95    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 3.2 MB/s eta 0:00:00
+#5 24.98 Downloading markdown_it_py-4.4.0-py3-none-any.whl (100 kB)
+#5 25.01    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100.2/100.2 kB 4.1 MB/s eta 0:00:00
+#5 25.05 Downloading pygments-2.21.1-py3-none-any.whl (1.3 MB)
+#5 25.36    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 4.1 MB/s eta 0:00:00
+#5 25.40 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#5 25.44    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 4.1 MB/s eta 0:00:00
+#5 25.47 Downloading idna-3.22-py3-none-any.whl (70 kB)
+#5 25.50    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 70.7/70.7 kB 3.8 MB/s eta 0:00:00
+#5 25.54 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#5 25.58    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 4.0 MB/s eta 0:00:00
+#5 25.61 Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+#5 26.34 Installing collected packages: uv, typing_extensions, pygments, pathspec, packaging, mypy_extensions, mdurl, idna, h11, click, certifi, ast-serialize, markdown-it-py, librt, httpcore, anyio, rich, mypy, httpx, pyupcheck
+#5 30.20   Attempting uninstall: packaging
+#5 30.21     Found existing installation: packaging 26.4
+#5 30.23     Uninstalling packaging-26.4:
+#5 30.28       Successfully uninstalled packaging-26.4
+#5 40.27 Successfully installed anyio-4.16.0 ast-serialize-0.13.1 certifi-2026.11.20 click-8.5.1 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 idna-3.22 librt-0.17.0 markdown-it-py-4.4.0 mdurl-0.1.2 mypy-2.5.0 mypy_extensions-1.2.0 packaging-26.0 pathspec-1.1.1 pygments-2.21.1 pyupcheck-0.30.1 rich-15.0.0 typing_extensions-4.16.0 uv-0.8.22
+#5 40.27 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#5 DONE 41.7s
+
+#6 [3/3] WORKDIR /tmp
+#6 DONE 0.3s
+
+#7 exporting to image
+#7 exporting layers
+#7 exporting layers 21.6s done
+#7 exporting manifest sha256:0115cccb49b43087357451c695891d8f781b0b162f7d4cdd4b8fd1e3066eaf00 0.0s done
+#7 exporting config sha256:7fb3b0355bdacfdf0957faef32d4f4fc092b16ab5598ddf2a108c9b6cd5db67d 0.0s done
+#7 exporting attestation manifest sha256:ce68471cbcd72415390c3ddda7b97cf6fb5ed4e12d631b6536fa0512c33e45b1
+#7 exporting attestation manifest sha256:ce68471cbcd72415390c3ddda7b97cf6fb5ed4e12d631b6536fa0512c33e45b1 0.0s done
+#7 exporting manifest list sha256:e0ee81798bf8f0ca65a0a07113986bb08883b6f3b431017f662037aaabb34bf3 0.1s done
+#7 naming to docker.io/library/reknit-indirect:local 0.0s done
+#7 unpacking to docker.io/library/reknit-indirect:local
+#7 unpacking to docker.io/library/reknit-indirect:local 5.6s done
+#7 DONE 27.6s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/ov0qcp0l8o6uocq9yz8uz8b8m

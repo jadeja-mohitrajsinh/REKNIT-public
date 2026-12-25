@@ -1,0 +1,129 @@
+{
+  "import": {
+    "runs": [
+      {
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 8.227
+      },
+      {
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 5.63
+      }
+    ],
+    "seconds": 13.857
+  },
+  "reknit": {
+    "coverage": {
+      "baseline": {
+        "unparsed_files": 0,
+        "calls": {
+          "found": 1,
+          "checked": 0,
+          "unknown": 0,
+          "outside_scope": 1
+        },
+        "imports": {
+          "found": 1,
+          "checked": 0,
+          "unknown": 0,
+          "outside_scope": 1
+        },
+        "origins": {
+          "dependency": 1,
+          "stdlib": 0,
+          "builtin": 0,
+          "local": 0,
+          "unresolved": 0
+        },
+        "dependency_calls": {
+          "found": 1,
+          "checked": 0,
+          "unknown": 0,
+          "outside_scope": 1
+        },
+        "changed_dependency_calls": {
+          "found": 0,
+          "checked": 0,
+          "unknown": 0,
+          "outside_scope": 0
+        }
+      },
+      "candidate": {
+        "unparsed_files": 0,
+        "calls": {
+          "found": 1,
+          "checked": 0,
+          "unknown": 0,
+          "outside_scope": 1
+        },
+        "imports": {
+          "found": 1,
+          "checked": 0,
+          "unknown": 0,
+          "outside_scope": 1
+        },
+        "origins": {
+          "dependency": 1,
+          "stdlib": 0,
+          "builtin": 0,
+          "local": 0,
+          "unresolved": 0
+        },
+        "dependency_calls": {
+          "found": 1,
+          "checked": 0,
+          "unknown": 0,
+          "outside_scope": 1
+        },
+        "changed_dependency_calls": {
+          "found": 0,
+          "checked": 0,
+          "unknown": 0,
+          "outside_scope": 0
+        }
+      }
+    },
+    "summary": {
+      "baseline": {
+        "issues": 0,
+        "unknown": 0,
+        "matched": 0
+      },
+      "candidate": {
+        "issues": 0,
+        "unknown": 0,
+        "matched": 0
+      }
+    },
+    "changes": {
+      "cleared": 0,
+      "introduced": 0,
+      "persistent": 0,
+      "inconclusive": 0
+    },
+    "checks": [],
+    "seconds": 0.581
+  },
+  "mypy": {
+    "runs": [
+      {
+        "exit": 1,
+        "stdout": "app.py:1: error: Library stubs not installed for \"pandas\"  [import-untyped]\napp.py:1: note: Hint: \"python3 -m pip install pandas-stubs\"\napp.py:1: note: (or run \"mypy --install-types\" to install all missing stub packages)\napp.py:1: note: See https://mypy.readthedocs.io/en/stable/running_mypy.html#missing-imports\n",
+        "stderr": "",
+        "seconds": 4.426
+      },
+      {
+        "exit": 1,
+        "stdout": "app.py:1: error: Library stubs not installed for \"pandas\"  [import-untyped]\napp.py:1: note: Hint: \"python3 -m pip install pandas-stubs\"\napp.py:1: note: (or run \"mypy --install-types\" to install all missing stub packages)\napp.py:1: note: See https://mypy.readthedocs.io/en/stable/running_mypy.html#missing-imports\n",
+        "stderr": "",
+        "seconds": 3.735
+      }
+    ],
+    "seconds": 8.161
+  },
+  "elapsed": 22.623
+}

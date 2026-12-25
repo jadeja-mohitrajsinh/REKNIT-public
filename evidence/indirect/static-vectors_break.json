@@ -1,0 +1,200 @@
+{
+  "import": {
+    "runs": [
+      {
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 6.812
+      },
+      {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/data/vectors/1.13.0/lib/python3.11/site-packages/gensim/__init__.py\", line 11, in <module>\n    from gensim import parsing, corpora, matutils, interfaces, models, similarities, utils  # noqa:F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/vectors/1.13.0/lib/python3.11/site-packages/gensim/corpora/__init__.py\", line 6, in <module>\n    from .indexedcorpus import IndexedCorpus  # noqa:F401 must appear before the other classes\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/vectors/1.13.0/lib/python3.11/site-packages/gensim/corpora/indexedcorpus.py\", line 14, in <module>\n    from gensim import interfaces, utils\n  File \"/data/vectors/1.13.0/lib/python3.11/site-packages/gensim/interfaces.py\", line 19, in <module>\n    from gensim import utils, matutils\n  File \"/data/vectors/1.13.0/lib/python3.11/site-packages/gensim/matutils.py\", line 20, in <module>\n    from scipy.linalg import get_blas_funcs, triu\nImportError: cannot import name 'triu' from 'scipy.linalg' (/data/vectors/1.13.0/lib/python3.11/site-packages/scipy/linalg/__init__.py)\n",
+        "seconds": 5.62
+      }
+    ],
+    "seconds": 12.432
+  },
+  "reknit": {
+    "coverage": {
+      "baseline": {
+        "unparsed_files": 0,
+        "calls": {
+          "found": 2,
+          "checked": 1,
+          "unknown": 0,
+          "outside_scope": 1
+        },
+        "imports": {
+          "found": 1,
+          "checked": 1,
+          "unknown": 0,
+          "outside_scope": 0
+        },
+        "origins": {
+          "dependency": 1,
+          "stdlib": 0,
+          "builtin": 1,
+          "local": 0,
+          "unresolved": 0
+        },
+        "dependency_calls": {
+          "found": 1,
+          "checked": 1,
+          "unknown": 0,
+          "outside_scope": 0
+        },
+        "changed_dependency_calls": {
+          "found": 1,
+          "checked": 1,
+          "unknown": 0,
+          "outside_scope": 0
+        }
+      },
+      "candidate": {
+        "unparsed_files": 0,
+        "calls": {
+          "found": 2,
+          "checked": 1,
+          "unknown": 0,
+          "outside_scope": 1
+        },
+        "imports": {
+          "found": 1,
+          "checked": 1,
+          "unknown": 0,
+          "outside_scope": 0
+        },
+        "origins": {
+          "dependency": 1,
+          "stdlib": 0,
+          "builtin": 1,
+          "local": 0,
+          "unresolved": 0
+        },
+        "dependency_calls": {
+          "found": 1,
+          "checked": 1,
+          "unknown": 0,
+          "outside_scope": 0
+        },
+        "changed_dependency_calls": {
+          "found": 1,
+          "checked": 1,
+          "unknown": 0,
+          "outside_scope": 0
+        }
+      }
+    },
+    "summary": {
+      "baseline": {
+        "issues": 0,
+        "unknown": 0,
+        "matched": 2
+      },
+      "candidate": {
+        "issues": 0,
+        "unknown": 0,
+        "matched": 2
+      }
+    },
+    "changes": {
+      "cleared": 0,
+      "introduced": 0,
+      "persistent": 0,
+      "inconclusive": 0
+    },
+    "checks": [
+      {
+        "file": "app.py",
+        "line": 1,
+        "column": 28,
+        "kind": "import",
+        "symbol": "gensim.corpora.Dictionary",
+        "baseline": {
+          "status": "Import present",
+          "detail": "Static binding found.",
+          "reason": "binding_found",
+          "evidence": [
+            {
+              "package": "gensim",
+              "version": "4.3.2",
+              "path": "gensim/corpora/dictionary.py",
+              "line": 21
+            }
+          ],
+          "source": "static"
+        },
+        "candidate": {
+          "status": "Import present",
+          "detail": "Static binding found.",
+          "reason": "binding_found",
+          "evidence": [
+            {
+              "package": "gensim",
+              "version": "4.3.2",
+              "path": "gensim/corpora/dictionary.py",
+              "line": 21
+            }
+          ],
+          "source": "static"
+        }
+      },
+      {
+        "file": "app.py",
+        "line": 2,
+        "column": 12,
+        "kind": "call",
+        "symbol": "gensim.corpora.Dictionary",
+        "baseline": {
+          "status": "Signature accepts",
+          "detail": "Explicit arguments bind to this signature.",
+          "reason": "arguments_bound",
+          "evidence": [
+            {
+              "package": "gensim",
+              "version": "4.3.2",
+              "path": "gensim/corpora/dictionary.py",
+              "line": 43
+            }
+          ],
+          "source": "static"
+        },
+        "candidate": {
+          "status": "Signature accepts",
+          "detail": "Explicit arguments bind to this signature.",
+          "reason": "arguments_bound",
+          "evidence": [
+            {
+              "package": "gensim",
+              "version": "4.3.2",
+              "path": "gensim/corpora/dictionary.py",
+              "line": 43
+            }
+          ],
+          "source": "static"
+        }
+      }
+    ],
+    "seconds": 0.393
+  },
+  "mypy": {
+    "runs": [
+      {
+        "exit": 1,
+        "stdout": "app.py:1: error: Skipping analyzing \"gensim.corpora\": module is installed, but missing library stubs or py.typed marker  [import-untyped]\napp.py:1: note: See https://mypy.readthedocs.io/en/stable/running_mypy.html#missing-imports\n",
+        "stderr": "",
+        "seconds": 3.262
+      },
+      {
+        "exit": 1,
+        "stdout": "app.py:1: error: Skipping analyzing \"gensim.corpora\": module is installed, but missing library stubs or py.typed marker  [import-untyped]\napp.py:1: note: See https://mypy.readthedocs.io/en/stable/running_mypy.html#missing-imports\n",
+        "stderr": "",
+        "seconds": 2.952
+      }
+    ],
+    "seconds": 6.214
+  },
+  "elapsed": 19.055
+}

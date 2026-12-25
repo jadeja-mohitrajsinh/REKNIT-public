@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reknit.dev/schemas/reknit.report.v1.json",
+  "title": "REKNIT report envelope v1",
+  "type": "object",
+  "required": ["schema", "generated_at", "package_version", "result"],
+  "properties": {
+    "schema": {"const": "reknit.report.v1"},
+    "generated_at": {"type": "string"},
+    "package_version": {"type": "string"},
+    "result": {"type": "object"}
+  },
+  "additionalProperties": true
+}

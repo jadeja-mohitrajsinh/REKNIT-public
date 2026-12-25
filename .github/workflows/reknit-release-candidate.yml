@@ -1,0 +1,90 @@
+name: REKNIT Python release candidate
+
+on:
+  push:
+    paths:
+      - 'src/**'
+      - 'snippetcompat/**'
+      - 'tests/**'
+      - 'tools/check_release_candidate.py'
+      - 'tools/local_api.py'
+      - 'pyproject.toml'
+      - '.github/workflows/reknit-release-candidate.yml'
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'snippetcompat/**'
+      - 'tests/**'
+      - 'tools/check_release_candidate.py'
+      - 'tools/local_api.py'
+      - 'pyproject.toml'
+      - '.github/workflows/reknit-release-candidate.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Python tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --upgrade pip build
+      - run: python -m unittest discover -s tests
+
+  package:
+    name: Build and install distributions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --upgrade pip build
+      - run: python -m build --wheel --sdist --outdir dist
+      - run: python tools/check_release_candidate.py "$(echo dist/*.whl)"
+      - run: python tools/check_release_candidate.py "$(echo dist/*.tar.gz)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reknit-python-distributions
+          path: dist/*
+
+  docker:
+    name: Docker runtime integration
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --upgrade pip build
+      - run: docker version
+      - run: docker pull python:3.12-slim
+      - run: python -c "import sys; sys.path.insert(0, 'src'); from reknit.execution import docker_available; assert docker_available(), 'Docker engine is unavailable'"
+      - run: python -m unittest tests.test_runtime_intelligence.RuntimeIntelligenceTests.test_docker_backend_executes_and_cleans_when_docker_is_available -v
+
+  benchmark-integrity:
+    name: Historical benchmark integrity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python test_score.py -v
+        working-directory: tools/indirect

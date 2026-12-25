@@ -1,0 +1,165 @@
+{
+  "import": {
+    "runs": [
+      {
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 9.496
+      },
+      {
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 11.53
+      }
+    ],
+    "seconds": 21.026
+  },
+  "reknit": {
+    "coverage": {
+      "baseline": {
+        "unparsed_files": 0,
+        "calls": {
+          "found": 2,
+          "checked": 1,
+          "unknown": 0,
+          "outside_scope": 1
+        },
+        "imports": {
+          "found": 1,
+          "checked": 0,
+          "unknown": 0,
+          "outside_scope": 1
+        },
+        "origins": {
+          "dependency": 1,
+          "stdlib": 0,
+          "builtin": 1,
+          "local": 0,
+          "unresolved": 0
+        },
+        "dependency_calls": {
+          "found": 1,
+          "checked": 1,
+          "unknown": 0,
+          "outside_scope": 0
+        },
+        "changed_dependency_calls": {
+          "found": 1,
+          "checked": 1,
+          "unknown": 0,
+          "outside_scope": 0
+        }
+      },
+      "candidate": {
+        "unparsed_files": 0,
+        "calls": {
+          "found": 2,
+          "checked": 1,
+          "unknown": 0,
+          "outside_scope": 1
+        },
+        "imports": {
+          "found": 1,
+          "checked": 0,
+          "unknown": 0,
+          "outside_scope": 1
+        },
+        "origins": {
+          "dependency": 1,
+          "stdlib": 0,
+          "builtin": 1,
+          "local": 0,
+          "unresolved": 0
+        },
+        "dependency_calls": {
+          "found": 1,
+          "checked": 1,
+          "unknown": 0,
+          "outside_scope": 0
+        },
+        "changed_dependency_calls": {
+          "found": 1,
+          "checked": 1,
+          "unknown": 0,
+          "outside_scope": 0
+        }
+      }
+    },
+    "summary": {
+      "baseline": {
+        "issues": 0,
+        "unknown": 0,
+        "matched": 1
+      },
+      "candidate": {
+        "issues": 0,
+        "unknown": 0,
+        "matched": 1
+      }
+    },
+    "changes": {
+      "cleared": 0,
+      "introduced": 0,
+      "persistent": 0,
+      "inconclusive": 0
+    },
+    "checks": [
+      {
+        "file": "app.py",
+        "line": 2,
+        "column": 12,
+        "kind": "call",
+        "symbol": "seaborn.color_palette",
+        "baseline": {
+          "status": "Signature accepts",
+          "detail": "Explicit arguments bind to this signature.",
+          "reason": "arguments_bound",
+          "evidence": [
+            {
+              "package": "seaborn",
+              "version": "0.11.2",
+              "path": "seaborn/palettes.py",
+              "line": 93
+            }
+          ],
+          "source": "static"
+        },
+        "candidate": {
+          "status": "Signature accepts",
+          "detail": "Explicit arguments bind to this signature.",
+          "reason": "arguments_bound",
+          "evidence": [
+            {
+              "package": "seaborn",
+              "version": "0.11.2",
+              "path": "seaborn/palettes.py",
+              "line": 93
+            }
+          ],
+          "source": "static"
+        }
+      }
+    ],
+    "seconds": 1.803
+  },
+  "mypy": {
+    "runs": [
+      {
+        "exit": 1,
+        "stdout": "app.py:1: error: Library stubs not installed for \"seaborn\"  [import-untyped]\napp.py:1: note: Hint: \"python3 -m pip install types-seaborn\"\napp.py:1: note: (or run \"mypy --install-types\" to install all missing stub packages)\napp.py:1: note: See https://mypy.readthedocs.io/en/stable/running_mypy.html#missing-imports\n",
+        "stderr": "",
+        "seconds": 3.443
+      },
+      {
+        "exit": 1,
+        "stdout": "app.py:1: error: Library stubs not installed for \"seaborn\"  [import-untyped]\napp.py:1: note: Hint: \"python3 -m pip install types-seaborn\"\napp.py:1: note: (or run \"mypy --install-types\" to install all missing stub packages)\napp.py:1: note: See https://mypy.readthedocs.io/en/stable/running_mypy.html#missing-imports\n",
+        "stderr": "",
+        "seconds": 3.219
+      }
+    ],
+    "seconds": 6.662
+  },
+  "elapsed": 29.506
+}

@@ -1,0 +1,47 @@
+{
+  "1.26.4": {
+    "pins": {
+      "imageio": "2.34.1",
+      "lazy-loader": "0.6",
+      "networkx": "3.6.1",
+      "numpy": "1.26.4",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "scikit-image": "0.22.0",
+      "scipy": "1.13.1",
+      "tifffile": "2024.5.22"
+    },
+    "metadata": "passed",
+    "seconds": 8.881
+  },
+  "2.0.0": {
+    "pins": {
+      "imageio": "2.34.1",
+      "lazy-loader": "0.6",
+      "networkx": "3.6.1",
+      "numpy": "2.0.0",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "scikit-image": "0.22.0",
+      "scipy": "1.13.1",
+      "tifffile": "2024.5.22"
+    },
+    "metadata": "passed",
+    "seconds": 8.297
+  },
+  "1.26.3": {
+    "pins": {
+      "imageio": "2.34.1",
+      "lazy-loader": "0.6",
+      "networkx": "3.6.1",
+      "numpy": "1.26.3",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "scikit-image": "0.22.0",
+      "scipy": "1.13.1",
+      "tifffile": "2024.5.22"
+    },
+    "metadata": "passed",
+    "seconds": 5.91
+  }
+}

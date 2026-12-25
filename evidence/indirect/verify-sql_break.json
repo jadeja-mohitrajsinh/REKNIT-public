@@ -1,0 +1,19 @@
+{
+  "observed": "break",
+  "verified": true,
+  "runs": [
+    {
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 7.769
+    },
+    {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/sql_break-hwgcw11b/app.py\", line 2, in <module>\n    assert pd.read_sql_query(\"SELECT 1 AS n\", \"sqlite://\").iloc[0, 0] == 1\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/sql/2.0.0/lib/python3.11/site-packages/pandas/io/sql.py\", line 397, in read_sql_query\n    return pandas_sql.read_query(\n           ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/sql/2.0.0/lib/python3.11/site-packages/pandas/io/sql.py\", line 1560, in read_query\n    result = self.execute(*args)\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/data/sql/2.0.0/lib/python3.11/site-packages/pandas/io/sql.py\", line 1405, in execute\n    return self.connectable.execution_options().execute(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'OptionEngine' object has no attribute 'execute'\n",
+      "seconds": 7.357
+    }
+  ],
+  "elapsed": 15.145
+}

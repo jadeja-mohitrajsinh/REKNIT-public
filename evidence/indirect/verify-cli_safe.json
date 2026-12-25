@@ -1,0 +1,19 @@
+{
+  "observed": "safe",
+  "verified": true,
+  "runs": [
+    {
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 1.664
+    },
+    {
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 1.63
+    }
+  ],
+  "elapsed": 3.307
+}

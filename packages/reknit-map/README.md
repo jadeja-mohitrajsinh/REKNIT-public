@@ -66,6 +66,16 @@ The intended registry install is `npm install -D reknit-map` after publication. 
 5. Run `docs` to review proposed AGENTS.md and ARCHITECTURE.md patches. Apply only after checking them. Existing prose outside the managed markers is retained. A subsequent call returns current, missing, drift or ambiguous markers.
 6. Run `context --task "transform" --budget 800`. The budget covers compact response JSON, excluding transport framing, using the bundled tokenizer. Use at least 192 tokens and at most 32,000. Inspect partial or insufficient responses before drawing conclusions. Specific symbol names work better than broad intent.
 
+## Traceable retrieval
+
+Use `retrieve_context` when an agent needs a small, evidence-carrying context packet rather than a single legacy query:
+
+```sh
+npx reknit-map retrieve --query "who calls transform?" --tokens 1200 --root /path/to/project
+```
+
+The response combines exact symbol resolution, one-hop graph relationships and lexical fallback. Each snippet contains its relative path, symbol when known, line range, source hash, index commit and evidence label. It also reports likely tests, omitted context, warnings, confidence, token usage, latency, cache status and staleness. Use `--depth 2` only when one-hop context is insufficient; use `--full-file` for an explicit whole-file request. Semantic embeddings are intentionally not required and never replace deterministic source evidence.
+
 ## TypeScript SDK
 
 ```ts
@@ -105,6 +115,7 @@ Configure your client to launch the trusted installed executable over stdio. Use
 | detect_architecture_violations | none |
 | generate_documentation | none, returns patches |
 | get_token_optimized_context | task and optional budget |
+| retrieve_context | query, optional budget, depth and full-file mode |
 
 Use the same names as CLI commands or SDK query keys. Output includes a version and snapshot revision. MCP clients can send tool output to third parties. Review client settings before using private repositories.
 

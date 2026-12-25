@@ -23,10 +23,20 @@ class NoTests(Incomplete):
 
 
 def python_path(venv):
-    path = venv / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
-    if not path.is_file():
-        raise ValueError(f"Python executable missing from {venv}")
-    return path
+    venv = Path(venv)
+    # A host-created venv uses Scripts on Windows and bin on POSIX. A Docker
+    # venv mounted into a Windows workspace still has the Linux bin layout, so
+    # do not use the host OS as the only discriminator.
+    candidates = (
+        venv / "Scripts" / "python.exe",
+        venv / "Scripts" / "python",
+        venv / "bin" / "python",
+        venv / "bin" / "python3",
+    )
+    for path in candidates:
+        if path.is_file():
+            return path
+    raise ValueError(f"Python executable missing from {venv}; checked Scripts and bin layouts")
 
 
 def snapshot(venv):

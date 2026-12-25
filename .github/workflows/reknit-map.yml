@@ -1,0 +1,33 @@
+name: REKNIT MAP
+on:
+  push:
+    paths: ['packages/reknit-map/**', '.github/workflows/reknit-map.yml']
+  pull_request:
+    paths: ['packages/reknit-map/**', '.github/workflows/reknit-map.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: packages/reknit-map
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: packages/reknit-map/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm pack
+      - run: npm install --prefix ./dist/smoke --ignore-scripts ./reknit-map-0.2.0.tgz
+      - run: node ./dist/smoke/node_modules/reknit-map/dist/cli.js context --task trace --budget 512
+      - run: npm audit --omit=dev --audit-level=high

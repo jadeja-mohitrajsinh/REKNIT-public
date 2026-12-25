@@ -26,6 +26,8 @@ Use Node 24, Python 3.12 and Docker with Linux containers. From the repository r
 
 ```sh
 python -m pip install .
+python -m unittest discover -s tests -v
+python tools/indirect/test_score.py -v
 python tools/check_boundary.py
 python tools/check_pr.py
 npm ci
@@ -39,9 +41,14 @@ For an independent Docker replay run `python tools/verify_families.py`. See [ope
 
 ## Architecture
 
-- [Python core](snippetcompat) powers PR comparison, traceback location, dependency search and application checks.
+- [REKNIT v1.3.1 Python package](src/reknit) and [tests](tests) provide standalone indexing, retrieval, dependency review, runtime orchestration and release-candidate verification.
+- [REKNIT compatibility core](snippetcompat) powers PR comparison, traceback location, dependency search and application checks.
 - [REKNIT MAP](packages/reknit-map) provides source indexing, MCP and editor tools. Run `npm --prefix packages/reknit-map ci` and `npm --prefix packages/reknit-map test` to compile and test it.
 - [Web dashboard](web) runs on AWS Amplify. [API broker and CodeBuild worker](cloud) handle temporary reviews. GitHub source is pinned by commit. The index and test operations run without network access. Dependency resolution uses the network.
-- [Amplify workflow evidence](evidence/amplify-skill.md) and [study protocol](docs/MAINTAINER-PILOT.md).
+- [Amplify workflow evidence](evidence/amplify-skill.md), [release candidate report](RELEASE-CANDIDATE-REPORT.md), [project structure](docs/PROJECT-STRUCTURE.md) and [study protocol](docs/MAINTAINER-PILOT.md).
+
+## License
+
+Released under the [MIT License](LICENSE).
 
 This is a source-only release with its own Git history. Credentials, developer environments, generated npm archives and account-specific infrastructure provisioning are excluded.

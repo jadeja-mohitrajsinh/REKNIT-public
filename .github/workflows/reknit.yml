@@ -1,0 +1,55 @@
+name: Dependency review
+on:
+  pull_request:
+    paths:
+      - uv.lock
+      - pyproject.toml
+      - 'requirements*.txt'
+      - 'requirements/*.txt'
+      - poetry.lock
+      - Pipfile.lock
+permissions:
+  contents: read
+jobs:
+  review:
+    name: REKNIT
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/pull/${{ github.event.pull_request.number }}/head
+          path: project
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install the reviewer from the trusted base
+        run: |
+          set -eu
+          git -C project cat-file -e "$BASE_SHA^{commit}"
+          git -C project cat-file -e "$HEAD_SHA^{commit}"
+          python3 -I -m venv "$RUNNER_TEMP/review"
+          source_path="$RUNNER_TEMP/reviewer"
+          mkdir "$source_path"
+          git -C project archive "$BASE_SHA" src snippetcompat pyproject.toml README.md | tar -x -C "$source_path"
+          "$RUNNER_TEMP/review/bin/python" -I -m pip install "$source_path"
+      - name: Review the dependency change
+        run: |
+          set -eu
+          merge_base=$(git -C project merge-base "$BASE_SHA" "$HEAD_SHA")
+          "$RUNNER_TEMP/review/bin/reknit" review \
+            --root project --base "$merge_base" --head "$HEAD_SHA" \
+            --format json --output review.json > review.stdout
+          "$RUNNER_TEMP/review/bin/reknit" report review.json --format text > review.md
+          cat review.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reknit-review
+          path: |
+            review.md
+            review.json
+            review.stdout
+          retention-days: 7

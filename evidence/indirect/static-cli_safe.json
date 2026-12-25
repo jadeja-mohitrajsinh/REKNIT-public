@@ -1,0 +1,305 @@
+{
+  "import": {
+    "runs": [
+      {
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 1.819
+      },
+      {
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 1.798
+      }
+    ],
+    "seconds": 3.617
+  },
+  "reknit": {
+    "coverage": {
+      "baseline": {
+        "unparsed_files": 0,
+        "calls": {
+          "found": 5,
+          "checked": 4,
+          "unknown": 0,
+          "outside_scope": 1
+        },
+        "imports": {
+          "found": 2,
+          "checked": 1,
+          "unknown": 0,
+          "outside_scope": 1
+        },
+        "origins": {
+          "dependency": 5,
+          "stdlib": 0,
+          "builtin": 0,
+          "local": 0,
+          "unresolved": 0
+        },
+        "dependency_calls": {
+          "found": 5,
+          "checked": 4,
+          "unknown": 0,
+          "outside_scope": 1
+        },
+        "changed_dependency_calls": {
+          "found": 5,
+          "checked": 4,
+          "unknown": 0,
+          "outside_scope": 1
+        }
+      },
+      "candidate": {
+        "unparsed_files": 0,
+        "calls": {
+          "found": 5,
+          "checked": 4,
+          "unknown": 0,
+          "outside_scope": 1
+        },
+        "imports": {
+          "found": 2,
+          "checked": 1,
+          "unknown": 0,
+          "outside_scope": 1
+        },
+        "origins": {
+          "dependency": 5,
+          "stdlib": 0,
+          "builtin": 0,
+          "local": 0,
+          "unresolved": 0
+        },
+        "dependency_calls": {
+          "found": 5,
+          "checked": 4,
+          "unknown": 0,
+          "outside_scope": 1
+        },
+        "changed_dependency_calls": {
+          "found": 5,
+          "checked": 4,
+          "unknown": 0,
+          "outside_scope": 1
+        }
+      }
+    },
+    "summary": {
+      "baseline": {
+        "issues": 0,
+        "unknown": 0,
+        "matched": 5
+      },
+      "candidate": {
+        "issues": 0,
+        "unknown": 0,
+        "matched": 5
+      }
+    },
+    "changes": {
+      "cleared": 0,
+      "introduced": 0,
+      "persistent": 0,
+      "inconclusive": 0
+    },
+    "checks": [
+      {
+        "file": "app.py",
+        "line": 2,
+        "column": 27,
+        "kind": "import",
+        "symbol": "typer.testing.CliRunner",
+        "baseline": {
+          "status": "Import present",
+          "detail": "Static binding found.",
+          "reason": "binding_found",
+          "evidence": [
+            {
+              "package": "typer",
+              "version": "0.15.3",
+              "path": "typer/testing.py",
+              "line": 9
+            }
+          ],
+          "source": "static"
+        },
+        "candidate": {
+          "status": "Import present",
+          "detail": "Static binding found.",
+          "reason": "binding_found",
+          "evidence": [
+            {
+              "package": "typer",
+              "version": "0.15.3",
+              "path": "typer/testing.py",
+              "line": 9
+            }
+          ],
+          "source": "static"
+        }
+      },
+      {
+        "file": "app.py",
+        "line": 3,
+        "column": 7,
+        "kind": "call",
+        "symbol": "typer.Typer",
+        "baseline": {
+          "status": "Signature accepts",
+          "detail": "Explicit arguments bind to this signature.",
+          "reason": "arguments_bound",
+          "evidence": [
+            {
+              "package": "typer",
+              "version": "0.15.3",
+              "path": "typer/main.py",
+              "line": 129
+            }
+          ],
+          "source": "static"
+        },
+        "candidate": {
+          "status": "Signature accepts",
+          "detail": "Explicit arguments bind to this signature.",
+          "reason": "arguments_bound",
+          "evidence": [
+            {
+              "package": "typer",
+              "version": "0.15.3",
+              "path": "typer/main.py",
+              "line": 129
+            }
+          ],
+          "source": "static"
+        }
+      },
+      {
+        "file": "app.py",
+        "line": 4,
+        "column": 2,
+        "kind": "call",
+        "symbol": "typer.Typer().command",
+        "baseline": {
+          "status": "Signature accepts",
+          "detail": "Explicit arguments bind to this signature.",
+          "reason": "arguments_bound",
+          "evidence": [
+            {
+              "package": "typer",
+              "version": "0.15.3",
+              "path": "typer/main.py",
+              "line": 229
+            }
+          ],
+          "source": "static"
+        },
+        "candidate": {
+          "status": "Signature accepts",
+          "detail": "Explicit arguments bind to this signature.",
+          "reason": "arguments_bound",
+          "evidence": [
+            {
+              "package": "typer",
+              "version": "0.15.3",
+              "path": "typer/main.py",
+              "line": 229
+            }
+          ],
+          "source": "static"
+        }
+      },
+      {
+        "file": "app.py",
+        "line": 6,
+        "column": 5,
+        "kind": "call",
+        "symbol": "typer.echo",
+        "baseline": {
+          "status": "Signature accepts",
+          "detail": "Explicit arguments bind to this signature.",
+          "reason": "arguments_bound",
+          "evidence": [
+            {
+              "package": "click",
+              "version": "8.1.7",
+              "path": "click/utils.py",
+              "line": 219
+            }
+          ],
+          "source": "static"
+        },
+        "candidate": {
+          "status": "Signature accepts",
+          "detail": "Explicit arguments bind to this signature.",
+          "reason": "arguments_bound",
+          "evidence": [
+            {
+              "package": "click",
+              "version": "8.1.8",
+              "path": "click/utils.py",
+              "line": 219
+            }
+          ],
+          "source": "static"
+        }
+      },
+      {
+        "file": "app.py",
+        "line": 7,
+        "column": 10,
+        "kind": "call",
+        "symbol": "typer.testing.CliRunner",
+        "baseline": {
+          "status": "Signature accepts",
+          "detail": "Explicit arguments bind to this signature.",
+          "reason": "arguments_bound",
+          "evidence": [
+            {
+              "package": "click",
+              "version": "8.1.7",
+              "path": "click/testing.py",
+              "line": 178
+            }
+          ],
+          "source": "static"
+        },
+        "candidate": {
+          "status": "Signature accepts",
+          "detail": "Explicit arguments bind to this signature.",
+          "reason": "arguments_bound",
+          "evidence": [
+            {
+              "package": "click",
+              "version": "8.1.8",
+              "path": "click/testing.py",
+              "line": 179
+            }
+          ],
+          "source": "static"
+        }
+      }
+    ],
+    "seconds": 0.227
+  },
+  "mypy": {
+    "runs": [
+      {
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 4.832
+      },
+      {
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 4.719
+      }
+    ],
+    "seconds": 9.551
+  },
+  "elapsed": 13.409
+}

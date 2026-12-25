@@ -14,7 +14,7 @@ const print = (obj: unknown) => console.log(JSON.stringify(obj, null, 2));
 async function main() {
   if (["help", "--help", "-h"].includes(cmd)) {
     console.log(
-      "reknit-map index [--watch] | graph | visualize | analyze [--report FILE] | context --task TEXT [--budget N] | brief FILE:LINE | impact PATH | impact --diff FILE | docs | connect [--format json|servers|toml|lsp] | mcp | lsp | serve | TOOL [TARGET]  [--root PATH]\n" +
+      "reknit-map index [--watch] | graph | visualize | analyze [--report FILE] | context --query TEXT [--budget N] | retrieve --query TEXT [--budget N] | brief FILE:LINE | impact PATH | impact --diff FILE | docs | connect [--format json|servers|toml|lsp] | mcp | lsp | serve | TOOL [TARGET]  [--root PATH]\n" +
         tools.join(", "),
     );
     return;
@@ -76,18 +76,24 @@ async function main() {
     }
     return;
   }
-  if (cmd === "brief" || cmd === "context" || tools.includes(cmd as Tool)) {
+  if (cmd === "brief" || cmd === "context" || cmd === "retrieve" || tools.includes(cmd as Tool)) {
     const tool =
       cmd === "brief"
         ? "get_edit_context"
         : cmd === "context"
           ? "get_token_optimized_context"
+          : cmd === "retrieve"
+            ? "retrieve_context"
           : (cmd as Tool);
     const session = createSession(root);
     const value = await session.query(tool, {
       task: option("task"),
+      query: option("query"),
       target: args[0]?.startsWith("--") ? undefined : args[0],
-      budget: Number(option("budget") ?? 1200),
+      budget: Number(option("budget") ?? option("tokens") ?? (tool === "retrieve_context" ? 4000 : 1200)),
+      depth: Number(option("depth") ?? 1),
+      fullFile: args.includes("--full-file"),
+      commit: option("commit"),
     });
     console.log(JSON.stringify(value));
     return;
@@ -125,8 +131,12 @@ async function main() {
   const report = option("report");
   const query = map.query(tool, {
     task: option("task"),
+    query: option("query"),
     target: args[0]?.startsWith("--") ? undefined : args[0],
-    budget: Number(option("budget") ?? 1200),
+    budget: Number(option("budget") ?? option("tokens") ?? (tool === "retrieve_context" ? 4000 : 1200)),
+    depth: Number(option("depth") ?? 1),
+    fullFile: args.includes("--full-file"),
+    commit: option("commit"),
   });
   if (report) {
     const data = JSON.parse(fs.readFileSync(report, "utf8"));

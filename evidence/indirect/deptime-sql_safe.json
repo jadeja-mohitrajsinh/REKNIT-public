@@ -1,0 +1,34 @@
+{
+  "exit": 0,
+  "stderr": "",
+  "seconds": 4.476,
+  "parsed": {
+    "project": "/tmp/sql_safe-3l7wyy6_",
+    "checked": [
+      {
+        "change": {
+          "package": "sqlalchemy",
+          "from_version": "1.4.45",
+          "to_version": "1.4.46"
+        },
+        "resolved_version": "1.4.46",
+        "exact": true,
+        "uses": 0,
+        "files": 0,
+        "breaks": [],
+        "notices": [],
+        "newer_than_index": false
+      }
+    ],
+    "not_covered": [],
+    "skipped": [],
+    "not_indexed": [],
+    "pins_unread": [],
+    "unresolved": [],
+    "breaks": 0,
+    "files_read": 1,
+    "files_unreadable": [],
+    "suppressed": 0
+  },
+  "elapsed": 4.494
+}

@@ -1,0 +1,25 @@
+{
+  "exit": 0,
+  "stderr": "",
+  "seconds": 1.967,
+  "parsed": {
+    "schema_version": 1,
+    "pyupcheck_version": "0.30.1",
+    "results": [
+      {
+        "package": "huggingface-hub",
+        "current_version": "0.25.2",
+        "target_version": "0.26.0",
+        "risks": [],
+        "safe_count": 0,
+        "breaking_count": 0,
+        "deprecated_count": 0,
+        "no_usages": true,
+        "import_names": [
+          "huggingface_hub"
+        ]
+      }
+    ]
+  },
+  "elapsed": 2.0
+}

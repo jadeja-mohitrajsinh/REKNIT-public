@@ -1,0 +1,26 @@
+{
+  "available": true,
+  "materialized": true,
+  "mounted_env": {
+    "code": 0,
+    "value": "26.0",
+    "error": ""
+  },
+  "base": {
+    "code": 0,
+    "value": "missing",
+    "error": ""
+  },
+  "pip_check": "passed",
+  "suite": {
+    "status": "failed",
+    "tests": [
+      "test_wheel.Wheel.test_installed"
+    ],
+    "skipped": 0,
+    "failures": [
+      "test_wheel.Wheel.test_installed"
+    ]
+  },
+  "seconds": 166.279
+}

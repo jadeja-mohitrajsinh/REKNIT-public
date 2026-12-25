@@ -4,7 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { openMap, impact, tools, repairFindings } from "../dist/index.js";
+import { openMap, createSession, impact, tools, repairFindings } from "../dist/index.js";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { applyPatch } from "diff";
@@ -111,6 +111,38 @@ test("scoped symbols, references, flow, tests and inferred pipeline", async (t) 
     "insufficient",
   );
 });
+test("retrieval returns traceable structural context and lexical fallback under budget", async (t) => {
+  const { root, put } = fixture(t);
+  put("note.py", "raise ValueError('retrieval-only-marker')\n");
+  const m = await openMap(root);
+  const response = m.query("retrieve_context", {
+    query: "who calls transform?",
+    budget: 900,
+  });
+  const result = response.result;
+  assert.equal(result.cache, "miss");
+  assert.ok(result.snippets.some((snippet) => snippet.symbol === "transform"));
+  assert.ok(result.edges.some((edge) => edge.kind === "calls"));
+  assert.ok(result.tests.includes("tests/test_pipeline.py"));
+  assert.ok(result.snippets.every((snippet) =>
+    snippet.path && snippet.start_line >= 1 && snippet.end_line >= snippet.start_line &&
+    snippet.content_hash.length === 64 && snippet.index_commit,
+  ));
+  assert.ok(result.used_tokens <= 900);
+  const lexical = m.query("retrieve_context", {
+    query: "unknownzz retrieval-only-marker",
+    budget: 900,
+  }).result;
+  assert.ok(["high", "medium"].includes(lexical.confidence));
+  assert.ok(lexical.warnings.some((warning) => /lexical fallback/i.test(warning)));
+  const session = createSession(root);
+  const first = await session.query("retrieve_context", { query: "transform", budget: 900 });
+  const second = await session.query("retrieve_context", { query: "transform", budget: 900 });
+  assert.equal(first.result.cache, "miss");
+  assert.equal(second.result.cache, "hit");
+  const different = await session.query("retrieve_context", { query: "retrieval-only-marker", budget: 900 });
+  assert.equal(different.result.cache, "miss");
+});
 test("incremental changes, stale refusal, rename, git metadata and deletion", async (t) => {
   const { root, put } = fixture(t);
   put(".git/HEAD", "ref: refs/heads/main\n");
@@ -204,4 +236,17 @@ test("real MCP client enumerates and invokes every tool", async (t) => {
   } finally {
     await client.close();
   }
+});
+test("cache falls back when the configured map home is not writable", async (t) => {
+  const { root } = fixture(t);
+  const blocked = path.join(root, "cache-file");
+  fs.writeFileSync(blocked, "not a directory");
+  const previous = process.env.REKNIT_MAP_HOME;
+  process.env.REKNIT_MAP_HOME = blocked;
+  t.after(() => {
+    if (previous === undefined) delete process.env.REKNIT_MAP_HOME;
+    else process.env.REKNIT_MAP_HOME = previous;
+  });
+  const map = await openMap(root);
+  assert.equal(map.query("get_codebase_overview").version, 1);
 });

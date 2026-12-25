@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reknit.dev/schemas/reknit.benchmark.v1.json",
+  "title": "REKNIT benchmark evidence v1",
+  "type": "object",
+  "required": ["version", "status", "benchmark", "metrics", "cases"],
+  "properties": {
+    "version": {"const": 1},
+    "status": {"type": "string"},
+    "benchmark": {"type": "string"},
+    "metrics": {"type": ["object", "null"]},
+    "cases": {"type": "array"}
+  },
+  "additionalProperties": true
+}

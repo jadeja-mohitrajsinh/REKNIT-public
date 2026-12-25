@@ -1,0 +1,34 @@
+{
+  "exit": 0,
+  "stderr": "",
+  "seconds": 2.959,
+  "parsed": {
+    "project": "/tmp/models_break-ijq88r8j",
+    "checked": [
+      {
+        "change": {
+          "package": "huggingface-hub",
+          "from_version": "0.25.2",
+          "to_version": "0.26.0"
+        },
+        "resolved_version": "0.26.0",
+        "exact": true,
+        "uses": 0,
+        "files": 0,
+        "breaks": [],
+        "notices": [],
+        "newer_than_index": false
+      }
+    ],
+    "not_covered": [],
+    "skipped": [],
+    "not_indexed": [],
+    "pins_unread": [],
+    "unresolved": [],
+    "breaks": 0,
+    "files_read": 1,
+    "files_unreadable": [],
+    "suppressed": 0
+  },
+  "elapsed": 2.976
+}

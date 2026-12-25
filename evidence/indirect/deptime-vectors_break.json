@@ -1,0 +1,25 @@
+{
+  "exit": 0,
+  "stderr": "",
+  "seconds": 3.355,
+  "parsed": {
+    "project": "/tmp/vectors_break-rzsj93xd",
+    "checked": [],
+    "not_covered": [
+      {
+        "package": "scipy",
+        "from_version": "1.12.0",
+        "to_version": "1.13.0"
+      }
+    ],
+    "skipped": [],
+    "not_indexed": [],
+    "pins_unread": [],
+    "unresolved": [],
+    "breaks": 0,
+    "files_read": 1,
+    "files_unreadable": [],
+    "suppressed": 0
+  },
+  "elapsed": 3.373
+}

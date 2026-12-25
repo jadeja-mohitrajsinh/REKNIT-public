@@ -1,6 +1,7 @@
 {
   "name": "reknit",
   "version": "0.2.1",
+  "license": "MIT",
   "description": "Inspect Python dependencies, replay upgrades in Docker and discover repairs with REKNIT",
   "homepage": "https://reknit.amplify.app/",
   "keywords": [

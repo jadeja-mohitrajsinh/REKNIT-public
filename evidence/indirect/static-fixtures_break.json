@@ -1,0 +1,222 @@
+{
+  "import": {
+    "runs": [
+      {
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 1.865
+      },
+      {
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 1.609
+      }
+    ],
+    "seconds": 3.474
+  },
+  "reknit": {
+    "coverage": {
+      "baseline": {
+        "unparsed_files": 0,
+        "calls": {
+          "found": 2,
+          "checked": 1,
+          "unknown": 1,
+          "outside_scope": 0
+        },
+        "imports": {
+          "found": 2,
+          "checked": 1,
+          "unknown": 0,
+          "outside_scope": 1
+        },
+        "origins": {
+          "dependency": 2,
+          "stdlib": 0,
+          "builtin": 0,
+          "local": 0,
+          "unresolved": 0
+        },
+        "dependency_calls": {
+          "found": 2,
+          "checked": 1,
+          "unknown": 1,
+          "outside_scope": 0
+        },
+        "changed_dependency_calls": {
+          "found": 2,
+          "checked": 1,
+          "unknown": 1,
+          "outside_scope": 0
+        }
+      },
+      "candidate": {
+        "unparsed_files": 0,
+        "calls": {
+          "found": 2,
+          "checked": 1,
+          "unknown": 1,
+          "outside_scope": 0
+        },
+        "imports": {
+          "found": 2,
+          "checked": 1,
+          "unknown": 0,
+          "outside_scope": 1
+        },
+        "origins": {
+          "dependency": 2,
+          "stdlib": 0,
+          "builtin": 0,
+          "local": 0,
+          "unresolved": 0
+        },
+        "dependency_calls": {
+          "found": 2,
+          "checked": 1,
+          "unknown": 1,
+          "outside_scope": 0
+        },
+        "changed_dependency_calls": {
+          "found": 2,
+          "checked": 1,
+          "unknown": 1,
+          "outside_scope": 0
+        }
+      }
+    },
+    "summary": {
+      "baseline": {
+        "issues": 0,
+        "unknown": 1,
+        "matched": 2
+      },
+      "candidate": {
+        "issues": 0,
+        "unknown": 1,
+        "matched": 2
+      }
+    },
+    "changes": {
+      "cleared": 0,
+      "introduced": 0,
+      "persistent": 0,
+      "inconclusive": 1
+    },
+    "checks": [
+      {
+        "file": "app.py",
+        "line": 2,
+        "column": 32,
+        "kind": "import",
+        "symbol": "pytest_lazyfixture.lazy_fixture",
+        "baseline": {
+          "status": "Import present",
+          "detail": "Static binding found.",
+          "reason": "binding_found",
+          "evidence": [
+            {
+              "package": "pytest-lazy-fixture",
+              "version": "0.6.3",
+              "path": "pytest_lazyfixture.py",
+              "line": 178
+            }
+          ],
+          "source": "static"
+        },
+        "candidate": {
+          "status": "Import present",
+          "detail": "Static binding found.",
+          "reason": "binding_found",
+          "evidence": [
+            {
+              "package": "pytest-lazy-fixture",
+              "version": "0.6.3",
+              "path": "pytest_lazyfixture.py",
+              "line": 178
+            }
+          ],
+          "source": "static"
+        }
+      },
+      {
+        "file": "app.py",
+        "line": 6,
+        "column": 2,
+        "kind": "call",
+        "symbol": "pytest.mark.parametrize",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for pytest.mark. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        },
+        "candidate": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for pytest.mark. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        },
+        "change": "inconclusive"
+      },
+      {
+        "file": "app.py",
+        "line": 6,
+        "column": 36,
+        "kind": "call",
+        "symbol": "pytest_lazyfixture.lazy_fixture",
+        "baseline": {
+          "status": "Signature accepts",
+          "detail": "Explicit arguments bind to this signature.",
+          "reason": "arguments_bound",
+          "evidence": [
+            {
+              "package": "pytest-lazy-fixture",
+              "version": "0.6.3",
+              "path": "pytest_lazyfixture.py",
+              "line": 178
+            }
+          ],
+          "source": "static"
+        },
+        "candidate": {
+          "status": "Signature accepts",
+          "detail": "Explicit arguments bind to this signature.",
+          "reason": "arguments_bound",
+          "evidence": [
+            {
+              "package": "pytest-lazy-fixture",
+              "version": "0.6.3",
+              "path": "pytest_lazyfixture.py",
+              "line": 178
+            }
+          ],
+          "source": "static"
+        }
+      }
+    ],
+    "seconds": 0.06
+  },
+  "mypy": {
+    "runs": [
+      {
+        "exit": 1,
+        "stdout": "app.py:2: error: Library stubs not installed for \"pytest_lazyfixture\"  [import-untyped]\napp.py:2: note: Hint: \"python3 -m pip install types-pytest-lazy-fixture\"\napp.py:2: note: (or run \"mypy --install-types\" to install all missing stub packages)\napp.py:2: note: See https://mypy.readthedocs.io/en/stable/running_mypy.html#missing-imports\n",
+        "stderr": "",
+        "seconds": 5.065
+      },
+      {
+        "exit": 1,
+        "stdout": "app.py:2: error: Library stubs not installed for \"pytest_lazyfixture\"  [import-untyped]\napp.py:2: note: Hint: \"python3 -m pip install types-pytest-lazy-fixture\"\napp.py:2: note: (or run \"mypy --install-types\" to install all missing stub packages)\napp.py:2: note: See https://mypy.readthedocs.io/en/stable/running_mypy.html#missing-imports\n",
+        "stderr": "",
+        "seconds": 5.233
+      }
+    ],
+    "seconds": 10.298
+  },
+  "elapsed": 13.845
+}

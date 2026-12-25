@@ -1,0 +1,19 @@
+{
+  "observed": "break",
+  "verified": true,
+  "runs": [
+    {
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 5.928
+    },
+    {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/vectors_break-3n8tf3kv/app.py\", line 1, in <module>\n    from gensim.corpora import Dictionary\n  File \"/data/vectors/1.13.0/lib/python3.11/site-packages/gensim/__init__.py\", line 11, in <module>\n    from gensim import parsing, corpora, matutils, interfaces, models, similarities, utils  # noqa:F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/vectors/1.13.0/lib/python3.11/site-packages/gensim/corpora/__init__.py\", line 6, in <module>\n    from .indexedcorpus import IndexedCorpus  # noqa:F401 must appear before the other classes\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/vectors/1.13.0/lib/python3.11/site-packages/gensim/corpora/indexedcorpus.py\", line 14, in <module>\n    from gensim import interfaces, utils\n  File \"/data/vectors/1.13.0/lib/python3.11/site-packages/gensim/interfaces.py\", line 19, in <module>\n    from gensim import utils, matutils\n  File \"/data/vectors/1.13.0/lib/python3.11/site-packages/gensim/matutils.py\", line 20, in <module>\n    from scipy.linalg import get_blas_funcs, triu\nImportError: cannot import name 'triu' from 'scipy.linalg' (/data/vectors/1.13.0/lib/python3.11/site-packages/scipy/linalg/__init__.py)\n",
+      "seconds": 5.47
+    }
+  ],
+  "elapsed": 11.413
+}

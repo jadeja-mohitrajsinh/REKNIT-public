@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reknit.dev/schemas/reknit.runtime-review.v1.json",
+  "title": "REKNIT runtime review result v1",
+  "type": "object",
+  "required": ["version", "status", "backend", "base", "head", "static_review", "probe_selection", "environments", "operations", "repairs", "warnings"],
+  "properties": {
+    "version": {"const": 1},
+    "status": {"type": "string"},
+    "backend": {"type": "string"},
+    "base": {"type": "string"},
+    "head": {"type": "string"},
+    "static_review": {"type": "object"},
+    "probe_selection": {"type": "object"},
+    "environments": {"type": "array"},
+    "operations": {"type": "array"},
+    "repairs": {"type": "array"},
+    "warnings": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": true
+}

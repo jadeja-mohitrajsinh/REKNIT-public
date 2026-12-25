@@ -6,5 +6,6 @@ packages/reknit/python/
 __pycache__/
 *.pyc
 .aws-sam/
+.reknit/
 .env*
 *.zip

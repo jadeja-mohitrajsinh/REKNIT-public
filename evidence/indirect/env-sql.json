@@ -1,0 +1,44 @@
+{
+  "1.4.46": {
+    "pins": {
+      "greenlet": "3.1.1",
+      "numpy": "1.26.4",
+      "pandas": "1.5.3",
+      "python-dateutil": "4.0.0",
+      "pytz": "2026.6",
+      "sqlalchemy": "1.4.46",
+      "typing-extensions": "4.12.2",
+      "tzdata": "2026.6"
+    },
+    "metadata": "passed",
+    "seconds": 22.023
+  },
+  "2.0.0": {
+    "pins": {
+      "greenlet": "3.1.1",
+      "numpy": "1.26.4",
+      "pandas": "1.5.3",
+      "python-dateutil": "4.0.0",
+      "pytz": "2026.6",
+      "sqlalchemy": "2.0.0",
+      "typing-extensions": "4.12.2",
+      "tzdata": "2026.6"
+    },
+    "metadata": "passed",
+    "seconds": 5.348
+  },
+  "1.4.45": {
+    "pins": {
+      "greenlet": "3.1.1",
+      "numpy": "1.26.4",
+      "pandas": "1.5.3",
+      "python-dateutil": "4.0.0",
+      "pytz": "2026.6",
+      "sqlalchemy": "1.4.45",
+      "typing-extensions": "4.12.2",
+      "tzdata": "2026.6"
+    },
+    "metadata": "passed",
+    "seconds": 5.462
+  }
+}

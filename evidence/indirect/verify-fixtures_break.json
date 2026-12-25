@@ -1,0 +1,19 @@
+{
+  "observed": "break",
+  "verified": true,
+  "runs": [
+    {
+      "exit": 0,
+      "stdout": ".                                                                        [100%]\n1 passed in 0.01s\n",
+      "stderr": "",
+      "seconds": 2.261
+    },
+    {
+      "exit": 2,
+      "stdout": "\n==================================== ERRORS ====================================\n___________________________ ERROR collecting app.py ____________________________\n/data/fixtures/8.0.0/lib/python3.11/site-packages/pluggy/_hooks.py:501: in __call__\n    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)\n/data/fixtures/8.0.0/lib/python3.11/site-packages/pluggy/_manager.py:119: in _hookexec\n    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)\n/data/fixtures/8.0.0/lib/python3.11/site-packages/_pytest/python.py:277: in pytest_pycollect_makeitem\n    return list(collector._genfunctions(name, obj))\n/data/fixtures/8.0.0/lib/python3.11/site-packages/_pytest/python.py:506: in _genfunctions\n    self.ihook.pytest_generate_tests.call_extra(methods, dict(metafunc=metafunc))\n/data/fixtures/8.0.0/lib/python3.11/site-packages/pluggy/_hooks.py:562: in call_extra\n    return self._hookexec(self.name, hookimpls, kwargs, firstresult)\n/data/fixtures/8.0.0/lib/python3.11/site-packages/pluggy/_manager.py:119: in _hookexec\n    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)\n/data/fixtures/8.0.0/lib/python3.11/site-packages/pytest_lazyfixture.py:74: in pytest_generate_tests\n    normalize_metafunc_calls(metafunc, 'funcargs')\n/data/fixtures/8.0.0/lib/python3.11/site-packages/pytest_lazyfixture.py:81: in normalize_metafunc_calls\n    calls = normalize_call(callspec, metafunc, valtype, used_keys)\n/data/fixtures/8.0.0/lib/python3.11/site-packages/pytest_lazyfixture.py:105: in normalize_call\n    valtype_keys = set(getattr(callspec, valtype).keys()) - used_keys\nE   AttributeError: 'CallSpec2' object has no attribute 'funcargs'\n=============================== warnings summary ===============================\n../../data/fixtures/8.0.0/lib/python3.11/site-packages/_pytest/python.py:506\n  /data/fixtures/8.0.0/lib/python3.11/site-packages/_pytest/python.py:506: PluggyTeardownRaisedWarning: A plugin raised an exception during an old-style hookwrapper teardown.\n  Plugin: lazy-fixture, Hook: pytest_generate_tests\n  AttributeError: 'CallSpec2' object has no attribute 'funcargs'\n  For more information see https://pluggy.readthedocs.io/en/stable/api_reference.html#pluggy.PluggyTeardownRaisedWarning\n    self.ihook.pytest_generate_tests.call_extra(methods, dict(metafunc=metafunc))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nERROR app.py - AttributeError: 'CallSpec2' object has no attribute 'funcargs'\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 warning, 1 error in 0.48s\n",
+      "stderr": "",
+      "seconds": 2.527
+    }
+  ],
+  "elapsed": 4.805
+}

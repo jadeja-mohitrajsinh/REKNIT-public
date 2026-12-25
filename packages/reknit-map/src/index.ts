@@ -17,9 +17,11 @@ import {
   repairFindings,
   type RepairEvidence,
 } from "./analysis.js";
+import { retrieve, type RetrievalResponse } from "./retrieval.js";
 export * from "./model.js";
 export { repairFindings, impact, trace, pipeline };
-export type { RepairEvidence };
+export { retrieve };
+export type { RepairEvidence, RetrievalResponse };
 export const tools = [
   "get_codebase_overview",
   "find_symbol",
@@ -33,12 +35,17 @@ export const tools = [
   "generate_documentation",
   "get_token_optimized_context",
   "get_edit_context",
+  "retrieve_context",
 ] as const;
 export type Tool = (typeof tools)[number];
 export interface Query {
   target?: string;
   task?: string;
   budget?: number;
+  query?: string;
+  depth?: number;
+  fullFile?: boolean;
+  commit?: string;
 }
 export class CodeMap {
   /** Serialize requests per workspace and never reuse results across revisions. */
@@ -60,9 +67,23 @@ export class CodeMap {
     };
     const run = async (tool: Tool, q: Query, force: boolean) => {
       const current = await ready(force);
-      const key = JSON.stringify([tool, q.target, q.task, q.budget]);
+      const key = JSON.stringify([
+        tool,
+        q.target,
+        q.task,
+        q.query,
+        q.budget,
+        q.depth,
+        q.fullFile,
+        q.commit,
+      ]);
       const cached = cache.get(key);
-      if (cached) return structuredClone(cached);
+      if (cached) {
+        const value = structuredClone(cached);
+        if (tool === "retrieve_context" && value.result && typeof value.result === "object")
+          (value.result as RetrievalResponse).cache = "hit";
+        return value;
+      }
       const value = current.lookup(tool, q);
       if (
         tool !== "generate_documentation" &&
@@ -220,6 +241,15 @@ export class CodeMap {
             : { status: "insufficient" };
         case "get_token_optimized_context":
           return context(this.state, q.task ?? t, q.budget);
+        case "retrieve_context":
+          return retrieve(
+            this.state,
+            q.query ?? q.task ?? t,
+            q.budget ?? 4000,
+            q.depth ?? 1,
+            q.fullFile ?? false,
+            q.commit,
+          );
         case "get_dependencies":
           return g.edges
             .filter(

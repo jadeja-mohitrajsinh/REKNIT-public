@@ -1,0 +1,19 @@
+{
+  "observed": "break",
+  "verified": true,
+  "runs": [
+    {
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 1.818
+    },
+    {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/cli_break-a1ua6oiv/app.py\", line 9, in <module>\n    raise result.exception\n  File \"/data/cli/8.2.0/lib/python3.11/site-packages/click/testing.py\", line 487, in invoke\n    return_value = cli.main(args=args or (), prog_name=prog_name, **extra)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/cli/8.2.0/lib/python3.11/site-packages/typer/core.py\", line 677, in main\n    return _main(\n           ^^^^^^\n  File \"/data/cli/8.2.0/lib/python3.11/site-packages/typer/core.py\", line 194, in _main\n    with self.make_context(prog_name, args, **extra) as ctx:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/cli/8.2.0/lib/python3.11/site-packages/click/core.py\", line 1186, in make_context\n    self.parse_args(ctx, args)\n  File \"/data/cli/8.2.0/lib/python3.11/site-packages/click/core.py\", line 1197, in parse_args\n    value, args = param.handle_parse_result(ctx, opts, args)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/cli/8.2.0/lib/python3.11/site-packages/click/core.py\", line 2416, in handle_parse_result\n    value = self.process_value(ctx, value)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/cli/8.2.0/lib/python3.11/site-packages/click/core.py\", line 2355, in process_value\n    value = self.callback(ctx, self, value)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/cli/8.2.0/lib/python3.11/site-packages/click/decorators.py\", line 539, in show_help\n    echo(ctx.get_help(), color=ctx.color)\n         ^^^^^^^^^^^^^^\n  File \"/data/cli/8.2.0/lib/python3.11/site-packages/click/core.py\", line 730, in get_help\n    return self.command.get_help(self)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/cli/8.2.0/lib/python3.11/site-packages/click/core.py\", line 1064, in get_help\n    self.format_help(ctx, formatter)\n  File \"/data/cli/8.2.0/lib/python3.11/site-packages/typer/core.py\", line 691, in format_help\n    return rich_utils.rich_format_help(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/cli/8.2.0/lib/python3.11/site-packages/typer/rich_utils.py\", line 614, in rich_format_help\n    _print_options_panel(\n  File \"/data/cli/8.2.0/lib/python3.11/site-packages/typer/rich_utils.py\", line 373, in _print_options_panel\n    metavar_str = param.make_metavar()\n                  ^^^^^^^^^^^^^^^^^^^^\nTypeError: Parameter.make_metavar() missing 1 required positional argument: 'ctx'\n",
+      "seconds": 1.684
+    }
+  ],
+  "elapsed": 3.518
+}

@@ -1,0 +1,34 @@
+{
+  "exit": 0,
+  "stderr": "",
+  "seconds": 3.234,
+  "parsed": {
+    "project": "/tmp/plots_safe-nvpgq6j7",
+    "checked": [
+      {
+        "change": {
+          "package": "matplotlib",
+          "from_version": "3.8.3",
+          "to_version": "3.8.4"
+        },
+        "resolved_version": "3.8.4",
+        "exact": true,
+        "uses": 0,
+        "files": 0,
+        "breaks": [],
+        "notices": [],
+        "newer_than_index": false
+      }
+    ],
+    "not_covered": [],
+    "skipped": [],
+    "not_indexed": [],
+    "pins_unread": [],
+    "unresolved": [],
+    "breaks": 0,
+    "files_read": 1,
+    "files_unreadable": [],
+    "suppressed": 0
+  },
+  "elapsed": 3.252
+}

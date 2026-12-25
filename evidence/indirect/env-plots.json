@@ -1,0 +1,65 @@
+{
+  "3.8.4": {
+    "pins": {
+      "contourpy": "1.2.1",
+      "cycler": "0.12.1",
+      "fonttools": "4.69.1",
+      "kiwisolver": "1.5.1",
+      "matplotlib": "3.8.4",
+      "numpy": "1.26.4",
+      "packaging": "26.4",
+      "pandas": "2.2.2",
+      "pillow": "13.0.0",
+      "pyparsing": "3.3.4",
+      "python-dateutil": "4.0.0",
+      "pytz": "2026.6",
+      "scipy": "1.13.1",
+      "seaborn": "0.11.2",
+      "tzdata": "2026.6"
+    },
+    "metadata": "passed",
+    "seconds": 53.195
+  },
+  "3.9.0": {
+    "pins": {
+      "contourpy": "1.2.1",
+      "cycler": "0.12.1",
+      "fonttools": "4.69.1",
+      "kiwisolver": "1.5.1",
+      "matplotlib": "3.9.0",
+      "numpy": "1.26.4",
+      "packaging": "26.4",
+      "pandas": "2.2.2",
+      "pillow": "13.0.0",
+      "pyparsing": "3.3.4",
+      "python-dateutil": "4.0.0",
+      "pytz": "2026.6",
+      "scipy": "1.13.1",
+      "seaborn": "0.11.2",
+      "tzdata": "2026.6"
+    },
+    "metadata": "passed",
+    "seconds": 7.369
+  },
+  "3.8.3": {
+    "pins": {
+      "contourpy": "1.2.1",
+      "cycler": "0.12.1",
+      "fonttools": "4.69.1",
+      "kiwisolver": "1.5.1",
+      "matplotlib": "3.8.3",
+      "numpy": "1.26.4",
+      "packaging": "26.4",
+      "pandas": "2.2.2",
+      "pillow": "13.0.0",
+      "pyparsing": "3.3.4",
+      "python-dateutil": "4.0.0",
+      "pytz": "2026.6",
+      "scipy": "1.13.1",
+      "seaborn": "0.11.2",
+      "tzdata": "2026.6"
+    },
+    "metadata": "passed",
+    "seconds": 9.924
+  }
+}

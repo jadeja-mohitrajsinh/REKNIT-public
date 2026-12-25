@@ -1,0 +1,165 @@
+{
+  "import": {
+    "runs": [
+      {
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 4.475
+      },
+      {
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 4.164
+      }
+    ],
+    "seconds": 8.639
+  },
+  "reknit": {
+    "coverage": {
+      "baseline": {
+        "unparsed_files": 0,
+        "calls": {
+          "found": 1,
+          "checked": 0,
+          "unknown": 0,
+          "outside_scope": 1
+        },
+        "imports": {
+          "found": 1,
+          "checked": 1,
+          "unknown": 0,
+          "outside_scope": 0
+        },
+        "origins": {
+          "dependency": 0,
+          "stdlib": 0,
+          "builtin": 1,
+          "local": 0,
+          "unresolved": 0
+        },
+        "dependency_calls": {
+          "found": 0,
+          "checked": 0,
+          "unknown": 0,
+          "outside_scope": 0
+        },
+        "changed_dependency_calls": {
+          "found": 0,
+          "checked": 0,
+          "unknown": 0,
+          "outside_scope": 0
+        }
+      },
+      "candidate": {
+        "unparsed_files": 0,
+        "calls": {
+          "found": 1,
+          "checked": 0,
+          "unknown": 0,
+          "outside_scope": 1
+        },
+        "imports": {
+          "found": 1,
+          "checked": 1,
+          "unknown": 0,
+          "outside_scope": 0
+        },
+        "origins": {
+          "dependency": 0,
+          "stdlib": 0,
+          "builtin": 1,
+          "local": 0,
+          "unresolved": 0
+        },
+        "dependency_calls": {
+          "found": 0,
+          "checked": 0,
+          "unknown": 0,
+          "outside_scope": 0
+        },
+        "changed_dependency_calls": {
+          "found": 0,
+          "checked": 0,
+          "unknown": 0,
+          "outside_scope": 0
+        }
+      }
+    },
+    "summary": {
+      "baseline": {
+        "issues": 0,
+        "unknown": 0,
+        "matched": 1
+      },
+      "candidate": {
+        "issues": 0,
+        "unknown": 0,
+        "matched": 1
+      }
+    },
+    "changes": {
+      "cleared": 0,
+      "introduced": 0,
+      "persistent": 0,
+      "inconclusive": 0
+    },
+    "checks": [
+      {
+        "file": "app.py",
+        "line": 1,
+        "column": 51,
+        "kind": "import",
+        "symbol": "diffusers.utils.dynamic_modules_utils.get_class_from_dynamic_module",
+        "baseline": {
+          "status": "Import present",
+          "detail": "Static binding found.",
+          "reason": "binding_found",
+          "evidence": [
+            {
+              "package": "diffusers",
+              "version": "0.28.2",
+              "path": "diffusers/utils/dynamic_modules_utils.py",
+              "line": 377
+            }
+          ],
+          "source": "static"
+        },
+        "candidate": {
+          "status": "Import present",
+          "detail": "Static binding found.",
+          "reason": "binding_found",
+          "evidence": [
+            {
+              "package": "diffusers",
+              "version": "0.28.2",
+              "path": "diffusers/utils/dynamic_modules_utils.py",
+              "line": 377
+            }
+          ],
+          "source": "static"
+        }
+      }
+    ],
+    "seconds": 0.612
+  },
+  "mypy": {
+    "runs": [
+      {
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 18.082
+      },
+      {
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "seconds": 20.07
+      }
+    ],
+    "seconds": 38.152
+  },
+  "elapsed": 47.429
+}

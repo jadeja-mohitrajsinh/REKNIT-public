@@ -6,6 +6,7 @@ import { Workspace } from './workspace.jsx'
 import '@fontsource-variable/inter/index.css'
 import './dashboard.css'
 import Review from './review.jsx'
+import RuntimeLive from './runtime-live.jsx'
 
 const api = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
 const layers = [['declared', 'Declared version range'], ['call', 'Call or import result'],
@@ -94,7 +95,7 @@ function SharedReport() {
   </main>
 }
 
-const localReview = location.pathname === '/workspace' && !location.hash.includes('inventory=') &&
+const localReview = (location.pathname === '/workspace' || location.pathname === '/runtime') && !location.hash.includes('inventory=') &&
   document.querySelector('meta[name="reknit-local"]')?.content
 if (localReview) {
   document.body.classList.add('local-review')
@@ -106,5 +107,5 @@ createRoot(document.getElementById('root')).render(<>
     <span className="product-label">Python dependency review</span>
     <a className="guide" href="/project-report.md" download>Project report ↓</a>
   </div></header>
-  {localReview ? <Review token={localReview}/> : /^\/reports\/[^/]+$/.test(location.pathname) ? <SharedReport/> : <Workspace api={api}/>}
+  {localReview ? (location.pathname === '/runtime' ? <RuntimeLive token={localReview}/> : <Review token={localReview}/>) : /^\/reports\/[^/]+$/.test(location.pathname) ? <SharedReport/> : <Workspace api={api}/>}
 </>)

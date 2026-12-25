@@ -1,0 +1,33 @@
+{
+  "schema": "reknit.provenance.v1",
+  "package": "reknit",
+  "version": "1.3.1",
+  "source_revision": "098ab5a4bc8108acc3de29c4d126c2600ac1e795",
+  "source_revision_state": "hosted GitHub Actions build",
+  "build_platform": "ubuntu-latest",
+  "python": "3.12",
+  "build_command": "python -m build --wheel --sdist --outdir dist",
+  "workflow_run_id": 51807499750,
+  "workflow_run_url": "https://github.com/jadeja-mohitrajsinh/REKNIT/actions/runs/51807499750",
+  "artifact_id": 17857655292,
+  "artifacts": [
+    {
+      "file": "reknit-1.3.1-py3-none-any.whl",
+      "sha256": "C8EDFAC486E56942E7E5F4BA30889DA94657C335099CA59D855DBFBF176A442A"
+    },
+    {
+      "file": "reknit-1.3.1.tar.gz",
+      "sha256": "A23FFB3B2D3561BB16C659121A1925F9FDF06CE43DB4DF221228E513C57D655A"
+    }
+  ],
+  "verification": {
+    "full_test_suite": "38 passed",
+    "benchmark_integrity": "4 passed",
+    "clean_wheel_install": "passed",
+    "clean_sdist_install": "passed",
+    "docker_integration": "passed",
+    "linux_container_validation": "38 passed, 1 Docker-socket skip",
+    "linux_ci": "passed",
+    "hosted_artifact_hash_verification": "passed"
+  }
+}

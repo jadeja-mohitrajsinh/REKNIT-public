@@ -1,0 +1,19 @@
+{
+  "observed": "break",
+  "verified": true,
+  "runs": [
+    {
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 4.483
+    },
+    {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/models_break-tdpr31rq/app.py\", line 1, in <module>\n    from diffusers.utils.dynamic_modules_utils import get_class_from_dynamic_module\n  File \"/data/models/0.26.0/lib/python3.11/site-packages/diffusers/__init__.py\", line 5, in <module>\n    from .utils import (\n  File \"/data/models/0.26.0/lib/python3.11/site-packages/diffusers/utils/__init__.py\", line 38, in <module>\n    from .dynamic_modules_utils import get_class_from_dynamic_module\n  File \"/data/models/0.26.0/lib/python3.11/site-packages/diffusers/utils/dynamic_modules_utils.py\", line 28, in <module>\n    from huggingface_hub import cached_download, hf_hub_download, model_info\nImportError: cannot import name 'cached_download' from 'huggingface_hub' (/data/models/0.26.0/lib/python3.11/site-packages/huggingface_hub/__init__.py)\n",
+      "seconds": 3.442
+    }
+  ],
+  "elapsed": 7.941
+}

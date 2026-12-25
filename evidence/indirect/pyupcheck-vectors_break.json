@@ -1,0 +1,25 @@
+{
+  "exit": 0,
+  "stderr": "",
+  "seconds": 2.843,
+  "parsed": {
+    "schema_version": 1,
+    "pyupcheck_version": "0.30.1",
+    "results": [
+      {
+        "package": "scipy",
+        "current_version": "1.12.0",
+        "target_version": "1.13.0",
+        "risks": [],
+        "safe_count": 0,
+        "breaking_count": 0,
+        "deprecated_count": 0,
+        "no_usages": true,
+        "import_names": [
+          "scipy"
+        ]
+      }
+    ]
+  },
+  "elapsed": 2.87
+}

@@ -1,0 +1,19 @@
+{
+  "observed": "break",
+  "verified": true,
+  "runs": [
+    {
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 1.842
+    },
+    {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/images_break-dwnalcqz/app.py\", line 1, in <module>\n    import skimage\n  File \"/data/images/2.0.0/lib/python3.11/site-packages/skimage/__init__.py\", line 122, in <module>\n    from ._shared import geometry\n  File \"geometry.pyx\", line 1, in init skimage._shared.geometry\nValueError: numpy.dtype size changed, may indicate binary incompatibility. Expected 96 from C header, got 88 from PyObject\n",
+      "seconds": 1.353
+    }
+  ],
+  "elapsed": 3.213
+}

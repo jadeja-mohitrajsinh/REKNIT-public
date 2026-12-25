@@ -1,0 +1,47 @@
+{
+  "exit": 0,
+  "stderr": "",
+  "seconds": 4.431,
+  "parsed": {
+    "project": "/tmp/fixtures_break-v7813wai",
+    "checked": [
+      {
+        "change": {
+          "package": "pytest",
+          "from_version": "7.4.4",
+          "to_version": "8.0.0"
+        },
+        "resolved_version": "8.0.0",
+        "exact": true,
+        "uses": 3,
+        "files": 1,
+        "breaks": [],
+        "notices": [
+          {
+            "path": "pytest.mark.parametrize",
+            "status": "unknown",
+            "detail": "pytest.mark is an attribute (`_pytest.mark.structures.MARK_GEN`), not a module or class, so the index doesn't list its attributes (often made at runtime)",
+            "new": true,
+            "locations": [
+              {
+                "file": "app.py",
+                "line": 6
+              }
+            ]
+          }
+        ],
+        "newer_than_index": false
+      }
+    ],
+    "not_covered": [],
+    "skipped": [],
+    "not_indexed": [],
+    "pins_unread": [],
+    "unresolved": [],
+    "breaks": 0,
+    "files_read": 1,
+    "files_unreadable": [],
+    "suppressed": 0
+  },
+  "elapsed": 4.443
+}

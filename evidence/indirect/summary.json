@@ -1,0 +1,429 @@
+{
+  "decision": "STOP",
+  "unchanged": true,
+  "unique": [],
+  "verified_pairs": 16,
+  "setup_incomplete": false,
+  "times": {
+    "gross_from_readiness": 857.75,
+    "from_case_lock": 746.826,
+    "finish": "2026-12-22T17:10:51.048996+00:00"
+  },
+  "stages": {
+    "python-image": 14.2520309,
+    "build": 85.239347,
+    "index": 54.6916245,
+    "env-build": 110.9438476,
+    "verify": 154.2195481,
+    "static": 351.8090587,
+    "deptime": 60.9154606,
+    "pyupcheck": 59.3740047
+  },
+  "tool_seconds": {
+    "reknit": 8.939,
+    "mypy": 206.849,
+    "deptime": 56.886,
+    "pyupcheck": 55.193,
+    "import": 130.457
+  },
+  "totals": {
+    "reknit": {
+      "caught": 0,
+      "missed": 5,
+      "break_unknown": 3,
+      "correct_safe": 5,
+      "false_alarm": 0,
+      "safe_unknown": 3,
+      "unknown": 6,
+      "setup_failed": 0,
+      "break_setup_failed": 0,
+      "safe_setup_failed": 0
+    },
+    "mypy": {
+      "caught": 0,
+      "missed": 3,
+      "break_unknown": 5,
+      "correct_safe": 3,
+      "false_alarm": 0,
+      "safe_unknown": 5,
+      "unknown": 10,
+      "setup_failed": 0,
+      "break_setup_failed": 0,
+      "safe_setup_failed": 0
+    },
+    "deptime": {
+      "caught": 0,
+      "missed": 0,
+      "break_unknown": 8,
+      "correct_safe": 0,
+      "false_alarm": 0,
+      "safe_unknown": 8,
+      "unknown": 16,
+      "setup_failed": 0,
+      "break_setup_failed": 0,
+      "safe_setup_failed": 0
+    },
+    "pyupcheck": {
+      "caught": 0,
+      "missed": 1,
+      "break_unknown": 7,
+      "correct_safe": 1,
+      "false_alarm": 0,
+      "safe_unknown": 7,
+      "unknown": 14,
+      "setup_failed": 0,
+      "break_setup_failed": 0,
+      "safe_setup_failed": 0
+    },
+    "import": {
+      "caught": 5,
+      "missed": 3,
+      "break_unknown": 0,
+      "correct_safe": 8,
+      "false_alarm": 0,
+      "safe_unknown": 0,
+      "unknown": 0,
+      "setup_failed": 0,
+      "break_setup_failed": 0,
+      "safe_setup_failed": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "sql_break",
+      "expected": "break",
+      "observed": "break",
+      "verified": true,
+      "scores": {
+        "reknit": "unknown",
+        "mypy": "unknown",
+        "deptime": "unknown",
+        "pyupcheck": "unknown",
+        "import": "missed"
+      },
+      "details": {
+        "reknit": "No coverage or inconclusive dependency evidence",
+        "mypy": "Module missing or type checking skipped",
+        "deptime": "Zero direct usages",
+        "pyupcheck": "Zero direct usages",
+        "import": "All top-level imports succeeded"
+      },
+      "unique": false
+    },
+    {
+      "id": "sql_safe",
+      "expected": "safe",
+      "observed": "safe",
+      "verified": true,
+      "scores": {
+        "reknit": "unknown",
+        "mypy": "unknown",
+        "deptime": "unknown",
+        "pyupcheck": "unknown",
+        "import": "correct_safe"
+      },
+      "details": {
+        "reknit": "No coverage or inconclusive dependency evidence",
+        "mypy": "Module missing or type checking skipped",
+        "deptime": "Zero direct usages",
+        "pyupcheck": "Zero direct usages",
+        "import": "All top-level imports succeeded"
+      },
+      "unique": false
+    },
+    {
+      "id": "vectors_break",
+      "expected": "break",
+      "observed": "break",
+      "verified": true,
+      "scores": {
+        "reknit": "missed",
+        "mypy": "unknown",
+        "deptime": "unknown",
+        "pyupcheck": "unknown",
+        "import": "caught"
+      },
+      "details": {
+        "reknit": "No new static failure",
+        "mypy": "Module missing or type checking skipped",
+        "deptime": "not_covered",
+        "pyupcheck": "Zero direct usages",
+        "import": "New matching import failure"
+      },
+      "unique": false
+    },
+    {
+      "id": "vectors_safe",
+      "expected": "safe",
+      "observed": "safe",
+      "verified": true,
+      "scores": {
+        "reknit": "correct_safe",
+        "mypy": "unknown",
+        "deptime": "unknown",
+        "pyupcheck": "unknown",
+        "import": "correct_safe"
+      },
+      "details": {
+        "reknit": "No new static failure",
+        "mypy": "Module missing or type checking skipped",
+        "deptime": "not_covered",
+        "pyupcheck": "Zero direct usages",
+        "import": "All top-level imports succeeded"
+      },
+      "unique": false
+    },
+    {
+      "id": "plots_break",
+      "expected": "break",
+      "observed": "break",
+      "verified": true,
+      "scores": {
+        "reknit": "missed",
+        "mypy": "unknown",
+        "deptime": "unknown",
+        "pyupcheck": "unknown",
+        "import": "caught"
+      },
+      "details": {
+        "reknit": "No new static failure",
+        "mypy": "Module missing or type checking skipped",
+        "deptime": "Zero direct usages",
+        "pyupcheck": "Zero direct usages",
+        "import": "New matching import failure"
+      },
+      "unique": false
+    },
+    {
+      "id": "plots_safe",
+      "expected": "safe",
+      "observed": "safe",
+      "verified": true,
+      "scores": {
+        "reknit": "correct_safe",
+        "mypy": "unknown",
+        "deptime": "unknown",
+        "pyupcheck": "unknown",
+        "import": "correct_safe"
+      },
+      "details": {
+        "reknit": "No new static failure",
+        "mypy": "Module missing or type checking skipped",
+        "deptime": "Zero direct usages",
+        "pyupcheck": "Zero direct usages",
+        "import": "All top-level imports succeeded"
+      },
+      "unique": false
+    },
+    {
+      "id": "models_break",
+      "expected": "break",
+      "observed": "break",
+      "verified": true,
+      "scores": {
+        "reknit": "missed",
+        "mypy": "missed",
+        "deptime": "unknown",
+        "pyupcheck": "unknown",
+        "import": "caught"
+      },
+      "details": {
+        "reknit": "No new static failure",
+        "mypy": "No new diagnostic",
+        "deptime": "Zero direct usages",
+        "pyupcheck": "Zero direct usages",
+        "import": "New matching import failure"
+      },
+      "unique": false
+    },
+    {
+      "id": "models_safe",
+      "expected": "safe",
+      "observed": "safe",
+      "verified": true,
+      "scores": {
+        "reknit": "correct_safe",
+        "mypy": "correct_safe",
+        "deptime": "unknown",
+        "pyupcheck": "unknown",
+        "import": "correct_safe"
+      },
+      "details": {
+        "reknit": "No new static failure",
+        "mypy": "No new diagnostic",
+        "deptime": "Zero direct usages",
+        "pyupcheck": "Zero direct usages",
+        "import": "All top-level imports succeeded"
+      },
+      "unique": false
+    },
+    {
+      "id": "cli_break",
+      "expected": "break",
+      "observed": "break",
+      "verified": true,
+      "scores": {
+        "reknit": "missed",
+        "mypy": "missed",
+        "deptime": "unknown",
+        "pyupcheck": "unknown",
+        "import": "missed"
+      },
+      "details": {
+        "reknit": "No new static failure",
+        "mypy": "No new diagnostic",
+        "deptime": "Zero direct usages",
+        "pyupcheck": "Zero direct usages",
+        "import": "All top-level imports succeeded"
+      },
+      "unique": false
+    },
+    {
+      "id": "cli_safe",
+      "expected": "safe",
+      "observed": "safe",
+      "verified": true,
+      "scores": {
+        "reknit": "correct_safe",
+        "mypy": "correct_safe",
+        "deptime": "unknown",
+        "pyupcheck": "unknown",
+        "import": "correct_safe"
+      },
+      "details": {
+        "reknit": "No new static failure",
+        "mypy": "No new diagnostic",
+        "deptime": "Zero direct usages",
+        "pyupcheck": "Zero direct usages",
+        "import": "All top-level imports succeeded"
+      },
+      "unique": false
+    },
+    {
+      "id": "html_break",
+      "expected": "break",
+      "observed": "break",
+      "verified": true,
+      "scores": {
+        "reknit": "missed",
+        "mypy": "unknown",
+        "deptime": "unknown",
+        "pyupcheck": "unknown",
+        "import": "caught"
+      },
+      "details": {
+        "reknit": "No new static failure",
+        "mypy": "Module missing or type checking skipped",
+        "deptime": "not_covered",
+        "pyupcheck": "Zero direct usages",
+        "import": "New matching import failure"
+      },
+      "unique": false
+    },
+    {
+      "id": "html_safe",
+      "expected": "safe",
+      "observed": "safe",
+      "verified": true,
+      "scores": {
+        "reknit": "correct_safe",
+        "mypy": "unknown",
+        "deptime": "unknown",
+        "pyupcheck": "unknown",
+        "import": "correct_safe"
+      },
+      "details": {
+        "reknit": "No new static failure",
+        "mypy": "Module missing or type checking skipped",
+        "deptime": "not_covered",
+        "pyupcheck": "Zero direct usages",
+        "import": "All top-level imports succeeded"
+      },
+      "unique": false
+    },
+    {
+      "id": "fixtures_break",
+      "expected": "break",
+      "observed": "break",
+      "verified": true,
+      "scores": {
+        "reknit": "unknown",
+        "mypy": "unknown",
+        "deptime": "unknown",
+        "pyupcheck": "missed",
+        "import": "missed"
+      },
+      "details": {
+        "reknit": "No coverage or inconclusive dependency evidence",
+        "mypy": "Module missing or type checking skipped",
+        "deptime": "Unresolved usage in notices",
+        "pyupcheck": "No breaking finding",
+        "import": "All top-level imports succeeded"
+      },
+      "unique": false
+    },
+    {
+      "id": "fixtures_safe",
+      "expected": "safe",
+      "observed": "safe",
+      "verified": true,
+      "scores": {
+        "reknit": "unknown",
+        "mypy": "unknown",
+        "deptime": "unknown",
+        "pyupcheck": "correct_safe",
+        "import": "correct_safe"
+      },
+      "details": {
+        "reknit": "No coverage or inconclusive dependency evidence",
+        "mypy": "Module missing or type checking skipped",
+        "deptime": "Unresolved usage in notices",
+        "pyupcheck": "No breaking finding",
+        "import": "All top-level imports succeeded"
+      },
+      "unique": false
+    },
+    {
+      "id": "images_break",
+      "expected": "break",
+      "observed": "break",
+      "verified": true,
+      "scores": {
+        "reknit": "unknown",
+        "mypy": "missed",
+        "deptime": "unknown",
+        "pyupcheck": "unknown",
+        "import": "caught"
+      },
+      "details": {
+        "reknit": "No coverage or inconclusive dependency evidence",
+        "mypy": "No new diagnostic",
+        "deptime": "Zero direct usages",
+        "pyupcheck": "Zero direct usages",
+        "import": "New matching import failure"
+      },
+      "unique": false
+    },
+    {
+      "id": "images_safe",
+      "expected": "safe",
+      "observed": "safe",
+      "verified": true,
+      "scores": {
+        "reknit": "unknown",
+        "mypy": "correct_safe",
+        "deptime": "unknown",
+        "pyupcheck": "unknown",
+        "import": "correct_safe"
+      },
+      "details": {
+        "reknit": "No coverage or inconclusive dependency evidence",
+        "mypy": "No new diagnostic",
+        "deptime": "Zero direct usages",
+        "pyupcheck": "Zero direct usages",
+        "import": "All top-level imports succeeded"
+      },
+      "unique": false
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "observed": "break",
+  "verified": true,
+  "runs": [
+    {
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 3.053
+    },
+    {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/html_break-_enbw3jo/app.py\", line 1, in <module>\n    from requests_html import HTML\n  File \"/data/html/5.2.0/lib/python3.11/site-packages/requests_html.py\", line 14, in <module>\n    from lxml.html.clean import Cleaner\n  File \"/data/html/5.2.0/lib/python3.11/site-packages/lxml/html/clean.py\", line 18, in <module>\n    raise ImportError(\nImportError: lxml.html.clean module is now a separate project lxml_html_clean.\nInstall lxml[html_clean] or lxml_html_clean directly.\n",
+      "seconds": 2.276
+    }
+  ],
+  "elapsed": 5.35
+}

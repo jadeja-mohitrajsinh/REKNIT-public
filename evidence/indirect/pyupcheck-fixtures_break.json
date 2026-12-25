@@ -1,0 +1,26 @@
+{
+  "exit": 0,
+  "stderr": "",
+  "seconds": 16.276,
+  "parsed": {
+    "schema_version": 1,
+    "pyupcheck_version": "0.30.1",
+    "results": [
+      {
+        "package": "pytest",
+        "current_version": "7.4.4",
+        "target_version": "8.0.0",
+        "risks": [],
+        "safe_count": 4,
+        "usage_lines": 3,
+        "breaking_count": 0,
+        "deprecated_count": 0,
+        "deep": true,
+        "current_source": "pinned",
+        "warnings": [],
+        "unchecked": false
+      }
+    ]
+  },
+  "elapsed": 16.293
+}
