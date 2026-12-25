@@ -1,0 +1,128 @@
+{
+  "state": "done",
+  "revision": {
+    "full_name": "narumiruna/exchange-changelog",
+    "sha": "a04d2792cc1504e02d724bc1e092db99ce98eb22",
+    "folder": "",
+    "keep": "click",
+    "test": false,
+    "pr": {
+      "number": 104,
+      "base": "fe353dc9e4f8690571e016ec64242ec12dd72f76",
+      "target": "fe353dc9e4f8690571e016ec64242ec12dd72f76",
+      "check": "help"
+    },
+    "public": true
+  },
+  "stage": "PR review complete",
+  "error": null,
+  "report": {
+    "base": "fe353dc9e4f8690571e016ec64242ec12dd72f76",
+    "head": "a04d2792cc1504e02d724bc1e092db99ce98eb22",
+    "repo": "narumiruna/exchange-changelog",
+    "command": [
+      "python",
+      "-c",
+      "from exchange_changelog.cli import main; raise SystemExit(main())",
+      "--help"
+    ],
+    "uv": "0.8.22",
+    "protected": [
+      "click"
+    ],
+    "blocking": false,
+    "trials": [
+      {
+        "steps": [
+          "Try typer==0.15.4"
+        ],
+        "unavailable": "Using CPython 3.12.16 interpreter at: /usr/local/bin/python3\n  × No solution found when resolving dependencies for split (markers:\n  │ python_full_version >= '3.13'):\n  ╰─▶ Because typer==0.15.4 depends on click>=8.0.0,<8.2 and your project\n      depends on click==8.2.1, we can conclude that your project and\n      typer==0.15.4 are incompatible.\n      And because your project depends on typer==0.15.4, we can conclude that\n      your project's requirements are unsatisfiable."
+      },
+      {
+        "steps": [
+          "Try typer==0.16.0"
+        ],
+        "diff": "--- a/uv.lock\n+++ b/uv.lock\n@@ -3758,7 +3758,7 @@\n \n [[package]]\n name = \"typer\"\n-version = \"0.15.3\"\n+version = \"0.16.0\"\n source = { registry = \"https://pypi.org/simple\" }\n dependencies = [\n     { name = \"click\" },\n@@ -3766,9 +3766,9 @@\n     { name = \"shellingham\" },\n     { name = \"typing-extensions\" },\n ]\n-sdist = { url = \"https://files.pythonhosted.org/packages/98/1a/5f36851f439884bcfe8539f6a20ff7516e7b60f319bbaf69a90dc35cc2eb/typer-0.15.3.tar.gz\", hash = \"sha256:818873625d0569653438316567861899f7e9972f2e6e0c16dab608345ced713c\", size = 101641, upload-time = \"2025-04-28T21:40:59.204Z\" }\n-wheels = [\n-    { url = \"https://files.pythonhosted.org/packages/48/20/9d953de6f4367163d23ec823200eb3ecb0050a2609691e512c8b95827a9b/typer-0.15.3-py3-none-any.whl\", hash = \"sha256:c86a65ad77ca531f03de08d1b9cb67cd09ad02ddddf4b34745b5008f43b239bd\", size = 45253, upload-time = \"2025-04-28T21:40:56.269Z\" },\n+sdist = { url = \"https://files.pythonhosted.org/packages/c5/8c/7d682431efca5fd290017663ea4588bf6f2c6aad085c7f108c5dbc316e70/typer-0.16.0.tar.gz\", hash = \"sha256:af377ffaee1dbe37ae9440cb4e8f11686ea5ce4e9bae01b84ae7c63b87f1dd3b\", size = 102625, upload-time = \"2025-05-26T14:30:31.824Z\" }\n+wheels = [\n+    { url = \"https://files.pythonhosted.org/packages/76/42/3efaf858001d2c2913de7f354563e3a3a2f0decae3efe98427125a8f441e/typer-0.16.0-py3-none-any.whl\", hash = \"sha256:1f79bed11d4d02d4310e3c1b7ba594183bcedb0ac73b27a9e5f28f6fb5b98855\", size = 46317, upload-time = \"2025-05-26T14:30:30.523Z\" },\n ]\n \n [[package]]\n",
+        "changes": [
+          {
+            "name": "typer",
+            "before": "0.15.3",
+            "after": "0.16.0",
+            "kind": "direct"
+          }
+        ],
+        "lock_sha256": "413fbb8d133960e9aafcd0d198a31a1cbbd970a4ebc3640357f2b22af15fda61",
+        "check": {
+          "exit": 0,
+          "error": "",
+          "passed": null,
+          "summary": "Usage: -c [OPTIONS]"
+        }
+      }
+    ],
+    "verdict": "Repair verified for this check",
+    "limit": 3,
+    "no_dev": true,
+    "forward": true,
+    "changes": [
+      {
+        "name": "click",
+        "before": "8.1.8",
+        "after": "8.2.1",
+        "kind": "direct"
+      },
+      {
+        "name": "typer",
+        "before": "0.15.4",
+        "after": "0.15.3",
+        "kind": "direct"
+      }
+    ],
+    "before": {
+      "python": "3.12.16",
+      "resolution": "checked-in uv.lock",
+      "lock_sha256": "78a2930d21a4e662f8410e099774c4a12f45ebb3dc6524c0c0a449828863f7e5",
+      "check": {
+        "exit": 0,
+        "error": "",
+        "passed": null,
+        "summary": "Usage: -c [OPTIONS]"
+      }
+    },
+    "after": {
+      "python": "3.12.16",
+      "resolution": "checked-in uv.lock",
+      "lock_sha256": "d378cd54f1aed4e61a432344ff06f94726e4a84e15198a76970b96299d4a67fa",
+      "check": {
+        "exit": 1,
+        "error": "TypeError: Parameter.make_metavar() missing 1 required positional argument: 'ctx'",
+        "passed": null,
+        "summary": "'ctx'"
+      }
+    },
+    "location": {
+      "file": "src/exchange_changelog/cli.py",
+      "line": 25,
+      "call_line": 25,
+      "detail": "TypeError: Parameter.make_metavar() missing 1 required positional argument: 'ctx'",
+      "keyword": null,
+      "chain": [
+        "typer",
+        "click"
+      ],
+      "versions": {
+        "typer": "0.15.3",
+        "click": "8.2.1"
+      },
+      "changed": [
+        "typer",
+        "click"
+      ],
+      "dependency_frame": "typer/rich_utils.py:373",
+      "source": "typer.run(run)"
+    },
+    "patch": "--- a/uv.lock\n+++ b/uv.lock\n@@ -3758,7 +3758,7 @@\n \n [[package]]\n name = \"typer\"\n-version = \"0.15.3\"\n+version = \"0.16.0\"\n source = { registry = \"https://pypi.org/simple\" }\n dependencies = [\n     { name = \"click\" },\n@@ -3766,9 +3766,9 @@\n     { name = \"shellingham\" },\n     { name = \"typing-extensions\" },\n ]\n-sdist = { url = \"https://files.pythonhosted.org/packages/98/1a/5f36851f439884bcfe8539f6a20ff7516e7b60f319bbaf69a90dc35cc2eb/typer-0.15.3.tar.gz\", hash = \"sha256:818873625d0569653438316567861899f7e9972f2e6e0c16dab608345ced713c\", size = 101641, upload-time = \"2025-04-28T21:40:59.204Z\" }\n-wheels = [\n-    { url = \"https://files.pythonhosted.org/packages/48/20/9d953de6f4367163d23ec823200eb3ecb0050a2609691e512c8b95827a9b/typer-0.15.3-py3-none-any.whl\", hash = \"sha256:c86a65ad77ca531f03de08d1b9cb67cd09ad02ddddf4b34745b5008f43b239bd\", size = 45253, upload-time = \"2025-04-28T21:40:56.269Z\" },\n+sdist = { url = \"https://files.pythonhosted.org/packages/c5/8c/7d682431efca5fd290017663ea4588bf6f2c6aad085c7f108c5dbc316e70/typer-0.16.0.tar.gz\", hash = \"sha256:af377ffaee1dbe37ae9440cb4e8f11686ea5ce4e9bae01b84ae7c63b87f1dd3b\", size = 102625, upload-time = \"2025-05-26T14:30:31.824Z\" }\n+wheels = [\n+    { url = \"https://files.pythonhosted.org/packages/76/42/3efaf858001d2c2913de7f354563e3a3a2f0decae3efe98427125a8f441e/typer-0.16.0-py3-none-any.whl\", hash = \"sha256:1f79bed11d4d02d4310e3c1b7ba594183bcedb0ac73b27a9e5f28f6fb5b98855\", size = 46317, upload-time = \"2025-05-26T14:30:30.523Z\" },\n ]\n \n [[package]]\n",
+    "seconds": 28.1,
+    "timeout": 80
+  }
+}

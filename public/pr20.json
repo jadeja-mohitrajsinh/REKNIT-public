@@ -1,0 +1,2419 @@
+{
+  "baseline": {
+    "input_sha256": "11a31d8f0befd58103413aac902b12a9f5b15050376ee6fbf13fb6c90c1899f8",
+    "wall_seconds": 452.78,
+    "workers": 4,
+    "counts": {
+      "Repair verified": 1,
+      "Inconclusive": 4,
+      "Setup failed": 9,
+      "Both passed": 4,
+      "Timeout": 2
+    },
+    "revision": "7e9f1c9"
+  },
+  "updated": {
+    "input_sha256": "11a31d8f0befd58103413aac902b12a9f5b15050376ee6fbf13fb6c90c1899f8",
+    "wall_seconds": 538.48,
+    "workers": 4,
+    "counts": {
+      "Repair verified": 1,
+      "Both passed": 9,
+      "Inconclusive": 2,
+      "Setup failed": 5,
+      "Timeout": 2,
+      "Head failed": 1
+    },
+    "revision": "e69504b"
+  },
+  "latest": {
+    "input_sha256": "11a31d8f0befd58103413aac902b12a9f5b15050376ee6fbf13fb6c90c1899f8",
+    "wall_seconds": 626.78,
+    "workers": 4,
+    "counts": {
+      "Repair verified": 1,
+      "Both passed": 13,
+      "Inconclusive": 4,
+      "Head failed": 1,
+      "Timeout": 1
+    }
+  },
+  "cases": [
+    {
+      "repo": "narumiruna/exchange-changelog",
+      "number": 104,
+      "title": "Bump click from 8.1.8 to 8.2.1",
+      "base": "fe353dc9e4f8690571e016ec64242ec12dd72f76",
+      "head": "a04d2792cc1504e02d724bc1e092db99ce98eb22",
+      "package": "click",
+      "check": "help",
+      "control": true,
+      "baseline": {
+        "verdict": "Repair verified for this check",
+        "base_check": {
+          "exit": 0,
+          "passed": null
+        },
+        "head_check": {
+          "exit": 1,
+          "passed": null
+        },
+        "command": [
+          "python",
+          "-c",
+          "from exchange_changelog.cli import main; raise SystemExit(main())",
+          "--help"
+        ],
+        "python": "3.12.16",
+        "changes": [
+          {
+            "name": "click",
+            "before": "8.1.8",
+            "after": "8.2.1",
+            "kind": "direct"
+          },
+          {
+            "name": "typer",
+            "before": "0.15.4",
+            "after": "0.15.3",
+            "kind": "direct"
+          }
+        ],
+        "location": {
+          "file": "src/exchange_changelog/cli.py",
+          "line": 25,
+          "call_line": 25,
+          "detail": "TypeError: Parameter.make_metavar() missing 1 required positional argument: 'ctx'",
+          "keyword": null,
+          "chain": [
+            "typer",
+            "click"
+          ],
+          "changed": [
+            "typer",
+            "click"
+          ],
+          "dependency_frame": "typer/rich_utils.py:373",
+          "source": "typer.run(run)"
+        },
+        "trials": [
+          {
+            "steps": [
+              "Try typer==0.15.4"
+            ],
+            "unavailable": "Candidate unavailable"
+          },
+          {
+            "steps": [
+              "Try typer==0.16.0"
+            ],
+            "changes": [
+              {
+                "name": "typer",
+                "before": "0.15.3",
+                "after": "0.16.0",
+                "kind": "direct"
+              }
+            ],
+            "lock_sha256": "413fbb8d133960e9aafcd0d198a31a1cbbd970a4ebc3640357f2b22af15fda61",
+            "check": {
+              "exit": 0,
+              "error": "",
+              "passed": null,
+              "summary": "Usage: -c [OPTIONS]"
+            }
+          }
+        ],
+        "locks": [
+          "78a2930d21a4e662f8410e099774c4a12f45ebb3dc6524c0c0a449828863f7e5",
+          "d378cd54f1aed4e61a432344ff06f94726e4a84e15198a76970b96299d4a67fa"
+        ],
+        "patch_sha256": "57ab0c58a9ef09a337318f19c5a3750bd8d8791d74c8276adc1f61f9db4b32bd",
+        "seconds": 220.62,
+        "status": "Repair verified",
+        "reason": "Try typer==0.16.0"
+      },
+      "updated": {
+        "verdict": "Repair verified for this check",
+        "base_check": {
+          "exit": 0,
+          "passed": null
+        },
+        "head_check": {
+          "exit": 1,
+          "passed": null
+        },
+        "command": [
+          "python",
+          "-c",
+          "from exchange_changelog.cli import main; raise SystemExit(main())",
+          "--help"
+        ],
+        "python": "3.12.16",
+        "changes": [
+          {
+            "name": "click",
+            "before": "8.1.8",
+            "after": "8.2.1",
+            "kind": "direct"
+          },
+          {
+            "name": "typer",
+            "before": "0.15.4",
+            "after": "0.15.3",
+            "kind": "direct"
+          }
+        ],
+        "location": {
+          "file": "src/exchange_changelog/cli.py",
+          "line": 25,
+          "call_line": 25,
+          "detail": "TypeError: Parameter.make_metavar() missing 1 required positional argument: 'ctx'",
+          "keyword": null,
+          "chain": [
+            "typer",
+            "click"
+          ],
+          "versions": {
+            "typer": "0.15.3",
+            "click": "8.2.1"
+          },
+          "changed": [
+            "typer",
+            "click"
+          ],
+          "dependency_frame": "typer/rich_utils.py:373",
+          "source": "typer.run(run)"
+        },
+        "trials": [
+          {
+            "steps": [
+              "Try typer==0.15.4"
+            ],
+            "unavailable": "Candidate unavailable"
+          },
+          {
+            "steps": [
+              "Try typer==0.16.0"
+            ],
+            "changes": [
+              {
+                "name": "typer",
+                "before": "0.15.3",
+                "after": "0.16.0",
+                "kind": "direct"
+              }
+            ],
+            "lock_sha256": "413fbb8d133960e9aafcd0d198a31a1cbbd970a4ebc3640357f2b22af15fda61",
+            "check": {
+              "exit": 0,
+              "error": "",
+              "passed": null,
+              "summary": "Usage: -c [OPTIONS]"
+            }
+          }
+        ],
+        "locks": [
+          "78a2930d21a4e662f8410e099774c4a12f45ebb3dc6524c0c0a449828863f7e5",
+          "d378cd54f1aed4e61a432344ff06f94726e4a84e15198a76970b96299d4a67fa"
+        ],
+        "patch_sha256": "57ab0c58a9ef09a337318f19c5a3750bd8d8791d74c8276adc1f61f9db4b32bd",
+        "seconds": 250.44,
+        "status": "Repair verified",
+        "reason": "Try typer==0.16.0"
+      },
+      "latest": {
+        "platform": "linux/amd64",
+        "resolutions": [
+          "checked-in uv.lock",
+          "checked-in uv.lock"
+        ],
+        "verdict": "Repair verified for this check",
+        "base_check": {
+          "exit": 0,
+          "passed": null
+        },
+        "head_check": {
+          "exit": 1,
+          "passed": null
+        },
+        "command": [
+          "python",
+          "-c",
+          "from exchange_changelog.cli import main; raise SystemExit(main())",
+          "--help"
+        ],
+        "python": "3.12.16",
+        "changes": [
+          {
+            "name": "click",
+            "before": "8.1.8",
+            "after": "8.2.1",
+            "kind": "direct"
+          },
+          {
+            "name": "typer",
+            "before": "0.15.4",
+            "after": "0.15.3",
+            "kind": "direct"
+          }
+        ],
+        "location": {
+          "file": "src/exchange_changelog/cli.py",
+          "line": 25,
+          "call_line": 25,
+          "detail": "TypeError: Parameter.make_metavar() missing 1 required positional argument: 'ctx'",
+          "keyword": null,
+          "chain": [
+            "typer",
+            "click"
+          ],
+          "versions": {
+            "typer": "0.15.3",
+            "click": "8.2.1"
+          },
+          "changed": [
+            "typer",
+            "click"
+          ],
+          "dependency_frame": "typer/rich_utils.py:373",
+          "source": "typer.run(run)"
+        },
+        "trials": [
+          {
+            "steps": [
+              "Try typer==0.15.4"
+            ],
+            "unavailable": "Candidate unavailable"
+          },
+          {
+            "steps": [
+              "Try typer==0.16.0"
+            ],
+            "changes": [
+              {
+                "name": "typer",
+                "before": "0.15.3",
+                "after": "0.16.0",
+                "kind": "direct"
+              }
+            ],
+            "lock_sha256": "413fbb8d133960e9aafcd0d198a31a1cbbd970a4ebc3640357f2b22af15fda61",
+            "check": {
+              "exit": 0,
+              "error": "",
+              "passed": null,
+              "summary": "Usage: -c [OPTIONS]"
+            }
+          }
+        ],
+        "locks": [
+          "78a2930d21a4e662f8410e099774c4a12f45ebb3dc6524c0c0a449828863f7e5",
+          "d378cd54f1aed4e61a432344ff06f94726e4a84e15198a76970b96299d4a67fa"
+        ],
+        "patch_sha256": "57ab0c58a9ef09a337318f19c5a3750bd8d8791d74c8276adc1f61f9db4b32bd",
+        "seconds": 234.53,
+        "status": "Repair verified",
+        "reason": "Try typer==0.16.0"
+      }
+    },
+    {
+      "repo": "benmezger/daily-summary",
+      "number": 51,
+      "title": "Bump click from 8.1.8 to 8.2.0",
+      "base": "29a1943197a702716a3d6e7e1b5ac1e4fa9748e2",
+      "head": "94dd0b2feda6c42ddf2a1c17772ca195112e649f",
+      "package": "click",
+      "check": "pytest",
+      "control": true,
+      "baseline": {
+        "verdict": "Inconclusive: base check failed",
+        "base_check": {
+          "exit": 1,
+          "passed": null
+        },
+        "head_check": {
+          "exit": 1,
+          "passed": null
+        },
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "-q",
+          "--tb=short"
+        ],
+        "python": "3.12.16",
+        "changes": [
+          {
+            "name": "click",
+            "before": "8.1.8",
+            "after": "8.2.0",
+            "kind": "direct"
+          }
+        ],
+        "location": null,
+        "trials": [],
+        "locks": [
+          "fc42b07a37959738710c5e9677930140fc92825c1f2d708d32b0ddc50d5267ef",
+          "6fb379b3bbee69a6ff0cacafe320a4a60232ed5caaae6d762f84ed49e2ebf5c8"
+        ],
+        "seconds": 64.03,
+        "status": "Inconclusive",
+        "reason": "base check failed"
+      },
+      "updated": {
+        "verdict": "Check passed on both revisions",
+        "base_check": {
+          "exit": 0,
+          "passed": 7
+        },
+        "head_check": {
+          "exit": 0,
+          "passed": 7
+        },
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "-q",
+          "--tb=short"
+        ],
+        "python": "3.11.11",
+        "changes": [
+          {
+            "name": "click",
+            "before": "8.1.8",
+            "after": "8.2.0",
+            "kind": "direct"
+          }
+        ],
+        "location": null,
+        "trials": [],
+        "locks": [
+          "fc42b07a37959738710c5e9677930140fc92825c1f2d708d32b0ddc50d5267ef",
+          "6fb379b3bbee69a6ff0cacafe320a4a60232ed5caaae6d762f84ed49e2ebf5c8"
+        ],
+        "seconds": 86.02,
+        "status": "Both passed",
+        "reason": "Same command exited 0"
+      },
+      "latest": {
+        "platform": "linux/amd64",
+        "resolutions": [
+          "checked-in uv.lock",
+          "checked-in uv.lock"
+        ],
+        "verdict": "Check passed on both revisions",
+        "base_check": {
+          "exit": 0,
+          "passed": 7
+        },
+        "head_check": {
+          "exit": 0,
+          "passed": 7
+        },
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "-q",
+          "--tb=short"
+        ],
+        "python": "3.11.11",
+        "changes": [
+          {
+            "name": "click",
+            "before": "8.1.8",
+            "after": "8.2.0",
+            "kind": "direct"
+          }
+        ],
+        "location": null,
+        "trials": [],
+        "locks": [
+          "fc42b07a37959738710c5e9677930140fc92825c1f2d708d32b0ddc50d5267ef",
+          "6fb379b3bbee69a6ff0cacafe320a4a60232ed5caaae6d762f84ed49e2ebf5c8"
+        ],
+        "seconds": 111.34,
+        "status": "Both passed",
+        "reason": "Same command exited 0"
+      }
+    },
+    {
+      "repo": "jayluxferro/iot-data-integrity-protocol",
+      "number": 2,
+      "title": "chore(deps-dev): bump pytest from 9.0.2 to 9.0.3",
+      "base": "6ea2c3ab6f9dcc860895d14aaac918b88edb06b0",
+      "head": "3803fc051886fb448ca36abace71d62d3e7e5628",
+      "package": "pytest",
+      "check": "pytest",
+      "control": false,
+      "baseline": {
+        "verdict": "Inconclusive: base check failed",
+        "base_check": {
+          "exit": 2,
+          "passed": null
+        },
+        "head_check": {
+          "exit": 0,
+          "passed": 56
+        },
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "-q",
+          "--tb=short"
+        ],
+        "python": "3.12.16",
+        "changes": [
+          {
+            "name": "cffi",
+            "before": "2.1.1",
+            "after": null,
+            "kind": "transitive"
+          },
+          {
+            "name": "cryptography",
+            "before": "51.0.1",
+            "after": null,
+            "kind": "direct"
+          },
+          {
+            "name": "pycparser",
+            "before": "3.12",
+            "after": null,
+            "kind": "transitive"
+          },
+          {
+            "name": "pygments",
+            "before": "2.21.0",
+            "after": "2.19.2",
+            "kind": "transitive"
+          },
+          {
+            "name": "pytest",
+            "before": "9.2.0",
+            "after": "9.0.3",
+            "kind": "direct"
+          }
+        ],
+        "location": null,
+        "trials": [],
+        "locks": [
+          "ed518c2bc6a89f28595cdbe534470083fd023187e2a0534cfc821bb2a4ff306b",
+          "e0b96c185d8d740dad1a49f440afd4b1f94008e23b30f60a39d66d6d55a0f6d5"
+        ],
+        "seconds": 32.7,
+        "status": "Inconclusive",
+        "reason": "base check failed"
+      },
+      "updated": {
+        "verdict": "Inconclusive: base check failed",
+        "base_check": {
+          "exit": 2,
+          "passed": null
+        },
+        "head_check": {
+          "exit": 0,
+          "passed": 56
+        },
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "-q",
+          "--tb=short"
+        ],
+        "python": "3.12.16",
+        "changes": [
+          {
+            "name": "cffi",
+            "before": "2.1.1",
+            "after": null,
+            "kind": "transitive"
+          },
+          {
+            "name": "cryptography",
+            "before": "51.0.1",
+            "after": null,
+            "kind": "direct"
+          },
+          {
+            "name": "pycparser",
+            "before": "3.12",
+            "after": null,
+            "kind": "transitive"
+          },
+          {
+            "name": "pygments",
+            "before": "2.21.0",
+            "after": "2.19.2",
+            "kind": "transitive"
+          },
+          {
+            "name": "pytest",
+            "before": "9.2.0",
+            "after": "9.0.3",
+            "kind": "direct"
+          }
+        ],
+        "location": null,
+        "trials": [],
+        "locks": [
+          "ed518c2bc6a89f28595cdbe534470083fd023187e2a0534cfc821bb2a4ff306b",
+          "e0b96c185d8d740dad1a49f440afd4b1f94008e23b30f60a39d66d6d55a0f6d5"
+        ],
+        "seconds": 34.08,
+        "status": "Inconclusive",
+        "reason": "base check failed"
+      },
+      "latest": {
+        "platform": "linux/amd64",
+        "resolutions": [
+          "checked-in uv.lock",
+          "checked-in uv.lock"
+        ],
+        "verdict": "Inconclusive: base check failed",
+        "base_check": {
+          "exit": 2,
+          "passed": null
+        },
+        "head_check": {
+          "exit": 0,
+          "passed": 56
+        },
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "-q",
+          "--tb=short"
+        ],
+        "python": "3.12.16",
+        "changes": [
+          {
+            "name": "cffi",
+            "before": "2.1.1",
+            "after": null,
+            "kind": "transitive"
+          },
+          {
+            "name": "cryptography",
+            "before": "51.0.1",
+            "after": null,
+            "kind": "direct"
+          },
+          {
+            "name": "pycparser",
+            "before": "3.12",
+            "after": null,
+            "kind": "transitive"
+          },
+          {
+            "name": "pygments",
+            "before": "2.21.0",
+            "after": "2.19.2",
+            "kind": "transitive"
+          },
+          {
+            "name": "pytest",
+            "before": "9.2.0",
+            "after": "9.0.3",
+            "kind": "direct"
+          }
+        ],
+        "location": null,
+        "trials": [],
+        "locks": [
+          "ed518c2bc6a89f28595cdbe534470083fd023187e2a0534cfc821bb2a4ff306b",
+          "e0b96c185d8d740dad1a49f440afd4b1f94008e23b30f60a39d66d6d55a0f6d5"
+        ],
+        "seconds": 59.59,
+        "status": "Inconclusive",
+        "reason": "base check failed"
+      }
+    },
+    {
+      "repo": "dd-dockyard/dd-podman-build",
+      "number": 17,
+      "title": "Bump rich from 14.2.0 to 14.3.3",
+      "base": "5f56802fc6849034608b39bd675a6afbe13456e4",
+      "head": "1a265ccf5380c9d4e65fd34fffd50515848b22e1",
+      "package": "rich",
+      "check": "help",
+      "control": false,
+      "baseline": {
+        "verdict": "Incomplete",
+        "stage": "Building the base environment",
+        "seconds": 6.77,
+        "status": "Setup failed",
+        "reason": "Building the base environment"
+      },
+      "updated": {
+        "verdict": "Check passed on both revisions",
+        "base_check": {
+          "exit": 0,
+          "passed": null
+        },
+        "head_check": {
+          "exit": 0,
+          "passed": null
+        },
+        "command": [
+          "python",
+          "-c",
+          "from dd_podman_build.app import app; raise SystemExit(app())",
+          "--help"
+        ],
+        "python": "3.13.0",
+        "changes": [
+          {
+            "name": "rich",
+            "before": "14.2.0",
+            "after": "14.3.3",
+            "kind": "direct"
+          }
+        ],
+        "location": null,
+        "trials": [],
+        "locks": [
+          "833ae749d3a5740e83fbf4a0fc0f5f7670b57d8e3b67e8563ece24251c20e3d2",
+          "ffacd802f64024fca3f208a7467fb8cbb650b422d2b4098abc316796ee90ff18"
+        ],
+        "seconds": 86.55,
+        "status": "Both passed",
+        "reason": "Same command exited 0"
+      },
+      "latest": {
+        "platform": "linux/amd64",
+        "resolutions": [
+          "checked-in uv.lock",
+          "checked-in uv.lock"
+        ],
+        "verdict": "Check passed on both revisions",
+        "base_check": {
+          "exit": 0,
+          "passed": null
+        },
+        "head_check": {
+          "exit": 0,
+          "passed": null
+        },
+        "command": [
+          "python",
+          "-c",
+          "from dd_podman_build.app import app; raise SystemExit(app())",
+          "--help"
+        ],
+        "python": "3.13.0",
+        "changes": [
+          {
+            "name": "rich",
+            "before": "14.2.0",
+            "after": "14.3.3",
+            "kind": "direct"
+          }
+        ],
+        "location": null,
+        "trials": [],
+        "locks": [
+          "833ae749d3a5740e83fbf4a0fc0f5f7670b57d8e3b67e8563ece24251c20e3d2",
+          "ffacd802f64024fca3f208a7467fb8cbb650b422d2b4098abc316796ee90ff18"
+        ],
+        "seconds": 45.95,
+        "status": "Both passed",
+        "reason": "Same command exited 0"
+      }
+    },
+    {
+      "repo": "frodeanonsen/paperless-cli",
+      "number": 11,
+      "title": "Bump typer from 0.21.1 to 0.25.1",
+      "base": "26255ff0bfe0e174640d56e865eb02a8eae0584a",
+      "head": "4a6277a0fa648e19545387d4bf590b0236fdc014",
+      "package": "typer",
+      "check": "help",
+      "control": false,
+      "baseline": {
+        "verdict": "Check passed on both revisions",
+        "base_check": {
+          "exit": 0,
+          "passed": null
+        },
+        "head_check": {
+          "exit": 0,
+          "passed": null
+        },
+        "command": [
+          "python",
+          "-c",
+          "from paperless.cli.main import main; raise SystemExit(main())",
+          "--help"
+        ],
+        "python": "3.12.16",
+        "changes": [
+          {
+            "name": "annotated-doc",
+            "before": null,
+            "after": "0.0.4",
+            "kind": "transitive"
+          },
+          {
+            "name": "typer",
+            "before": "0.21.1",
+            "after": "0.25.1",
+            "kind": "direct"
+          },
+          {
+            "name": "typing-extensions",
+            "before": "4.15.0",
+            "after": null,
+            "kind": "transitive"
+          }
+        ],
+        "location": null,
+        "trials": [],
+        "locks": [
+          "cbcdc4814d42e1463f6e03996fd79386db51774f10cb38d1fa6e739aee5ff4c1",
+          "4bb35c06c97dab7f25bc7cd3b2eeaea40e802c3292e15d35cf5a7b4f7a20c752"
+        ],
+        "seconds": 24.73,
+        "status": "Both passed",
+        "reason": "Same command exited 0"
+      },
+      "updated": {
+        "verdict": "Check passed on both revisions",
+        "base_check": {
+          "exit": 0,
+          "passed": null
+        },
+        "head_check": {
+          "exit": 0,
+          "passed": null
+        },
+        "command": [
+          "python",
+          "-c",
+          "from paperless.cli.main import main; raise SystemExit(main())",
+          "--help"
+        ],
+        "python": "3.12.16",
+        "changes": [
+          {
+            "name": "annotated-doc",
+            "before": null,
+            "after": "0.0.4",
+            "kind": "transitive"
+          },
+          {
+            "name": "typer",
+            "before": "0.21.1",
+            "after": "0.25.1",
+            "kind": "direct"
+          },
+          {
+            "name": "typing-extensions",
+            "before": "4.15.0",
+            "after": null,
+            "kind": "transitive"
+          }
+        ],
+        "location": null,
+        "trials": [],
+        "locks": [
+          "cbcdc4814d42e1463f6e03996fd79386db51774f10cb38d1fa6e739aee5ff4c1",
+          "4bb35c06c97dab7f25bc7cd3b2eeaea40e802c3292e15d35cf5a7b4f7a20c752"
+        ],
+        "seconds": 33.5,
+        "status": "Both passed",
+        "reason": "Same command exited 0"
+      },
+      "latest": {
+        "platform": "linux/amd64",
+        "resolutions": [
+          "checked-in uv.lock",
+          "checked-in uv.lock"
+        ],
+        "verdict": "Check passed on both revisions",
+        "base_check": {
+          "exit": 0,
+          "passed": null
+        },
+        "head_check": {
+          "exit": 0,
+          "passed": null
+        },
+        "command": [
+          "python",
+          "-c",
+          "from paperless.cli.main import main; raise SystemExit(main())",
+          "--help"
+        ],
+        "python": "3.12.16",
+        "changes": [
+          {
+            "name": "annotated-doc",
+            "before": null,
+            "after": "0.0.4",
+            "kind": "transitive"
+          },
+          {
+            "name": "typer",
+            "before": "0.21.1",
+            "after": "0.25.1",
+            "kind": "direct"
+          },
+          {
+            "name": "typing-extensions",
+            "before": "4.15.0",
+            "after": null,
+            "kind": "transitive"
+          }
+        ],
+        "location": null,
+        "trials": [],
+        "locks": [
+          "cbcdc4814d42e1463f6e03996fd79386db51774f10cb38d1fa6e739aee5ff4c1",
+          "4bb35c06c97dab7f25bc7cd3b2eeaea40e802c3292e15d35cf5a7b4f7a20c752"
+        ],
+        "seconds": 37.2,
+        "status": "Both passed",
+        "reason": "Same command exited 0"
+      }
+    },
+    {
+      "repo": "freyda-hash/Secure_Delivery",
+      "number": 7,
+      "title": "chore(deps): bump jinja2 from 2.10 to 3.1.6",
+      "base": "1beeb03f75f01274184f748ac8d74ee386791020",
+      "head": "a219e4dded50ff9795e9433e2d49e91a901046b9",
+      "package": "jinja2",
+      "check": "pytest",
+      "control": false,
+      "baseline": {
+        "verdict": "Incomplete",
+        "stage": "Building the base environment",
+        "seconds": 6.55,
+        "status": "Setup failed",
+        "reason": "Building the base environment"
+      },
+      "updated": {
+        "verdict": "Incomplete",
+        "stage": "Building the base environment",
+        "seconds": 7.84,
+        "status": "Setup failed",
+        "reason": "No wheel for python-multipart==0.0.5"
+      },
+      "latest": {
+        "platform": "linux/amd64",
+        "resolutions": [
+          "checked-in uv.lock + offline builds of python-multipart",
+          "checked-in uv.lock + offline builds of python-multipart"
+        ],
+        "verdict": "Check passed on both revisions",
+        "base_check": {
+          "exit": 0,
+          "passed": 1
+        },
+        "head_check": {
+          "exit": 0,
+          "passed": 1
+        },
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "-q",
+          "--tb=short"
+        ],
+        "python": "3.12.16",
+        "changes": [
+          {
+            "name": "jinja2",
+            "before": "2.10",
+            "after": "3.1.6",
+            "kind": "direct"
+          }
+        ],
+        "location": null,
+        "trials": [],
+        "locks": [
+          "e71dbc815f797e199210725891567c2aa8f029f30dc73b69463e2ee14e594a2f",
+          "05ca09244c036d0975fad884274d8f400ed023523e8570e3373620642a30e927"
+        ],
+        "seconds": 48.66,
+        "status": "Both passed",
+        "reason": "Same command exited 0"
+      }
+    },
+    {
+      "repo": "Lumysia/mimo-openai-proxy",
+      "number": 13,
+      "title": "build(deps): bump fastapi from 0.136.3 to 0.138.1",
+      "base": "f2315245e304715229d0bbd77ec277ba333e301e",
+      "head": "df1425414c6043deb34a925a20f432bfea019576",
+      "package": "fastapi",
+      "check": "help",
+      "control": false,
+      "baseline": {
+        "verdict": "Incomplete",
+        "stage": "Running the same check on both commits",
+        "seconds": 98.61,
+        "status": "Timeout",
+        "reason": "Running the same check on both commits"
+      },
+      "updated": {
+        "verdict": "Incomplete",
+        "stage": "Running the same check on both commits",
+        "seconds": 108.98,
+        "status": "Timeout",
+        "reason": "Running the same check on both commits"
+      },
+      "latest": {
+        "platform": "linux/amd64",
+        "resolutions": [
+          "checked-in uv.lock",
+          "checked-in uv.lock"
+        ],
+        "verdict": "Check passed on both revisions",
+        "base_check": {
+          "exit": 0,
+          "passed": null
+        },
+        "head_check": {
+          "exit": 0,
+          "passed": null
+        },
+        "command": [
+          "python",
+          "-c",
+          "import json, subprocess, sys, time, urllib.request\np = subprocess.Popen([sys.executable,'-m','uvicorn',sys.argv[1],'--host','127.0.0.1','--port','8932'])\ntry:\n    for _ in range(60):\n        if p.poll() is not None:\n            sys.exit(p.returncode or 1)\n        try:\n            with urllib.request.urlopen('http://127.0.0.1:8932/openapi.json',timeout=2) as r:\n                if r.status == 200 and json.load(r).get('openapi'):\n                    print('GET /openapi.json 200')\n                    break\n        except OSError:\n            pass\n        time.sleep(.25)\n    else:\n        sys.exit('No OpenAPI response')\nfinally:\n    p.terminate()\n    p.wait(timeout=5)\n",
+          "mimo_openai_proxy.app:app"
+        ],
+        "python": "3.12.16",
+        "changes": [
+          {
+            "name": "fastapi",
+            "before": "0.136.3",
+            "after": "0.138.1",
+            "kind": "direct"
+          }
+        ],
+        "location": null,
+        "trials": [],
+        "locks": [
+          "0aeb7cc1792f386f9214b81c1513bf3caa4960f9263e34d4dff69533d3c6d3b2",
+          "5320affd758d84f9677fe28cec9618b0b66c9291d37d6f7290144dc9223c7ea3"
+        ],
+        "seconds": 44.36,
+        "status": "Both passed",
+        "reason": "Same command exited 0"
+      }
+    },
+    {
+      "repo": "KalleDK/py-quart-schema-typed",
+      "number": 9,
+      "title": "Bump pydantic from 2.12.5 to 2.13.4",
+      "base": "b17a6a9999dd309d8478ccb83dcf14abfb9a6f68",
+      "head": "5694d8c3dedd1a6bd9b84ca2e9a2479f0eb304b0",
+      "package": "pydantic",
+      "check": "pytest",
+      "control": false,
+      "baseline": {
+        "verdict": "Incomplete",
+        "stage": "Building the base environment",
+        "seconds": 3.36,
+        "status": "Setup failed",
+        "reason": "Unsupported uv settings"
+      },
+      "updated": {
+        "verdict": "Check passed on both revisions",
+        "base_check": {
+          "exit": 0,
+          "passed": 2
+        },
+        "head_check": {
+          "exit": 0,
+          "passed": 2
+        },
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "-q",
+          "--tb=short"
+        ],
+        "python": "3.13.18",
+        "changes": [],
+        "location": null,
+        "trials": [],
+        "locks": [
+          "9b73c8a3608c490e3f0a72ba1a12673e541490f34080903b68929d5a8e2e6106",
+          "932eb6d5a960a006225e79db432016cfd598814a87622c2d71940b3e5dfbee47"
+        ],
+        "seconds": 67.59,
+        "status": "Both passed",
+        "reason": "Same command exited 0"
+      },
+      "latest": {
+        "platform": "linux/amd64",
+        "resolutions": [
+          "checked-in uv.lock",
+          "checked-in uv.lock"
+        ],
+        "verdict": "Check passed on both revisions",
+        "base_check": {
+          "exit": 0,
+          "passed": 2
+        },
+        "head_check": {
+          "exit": 0,
+          "passed": 2
+        },
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "-q",
+          "--tb=short"
+        ],
+        "python": "3.13.18",
+        "changes": [],
+        "location": null,
+        "trials": [],
+        "locks": [
+          "9b73c8a3608c490e3f0a72ba1a12673e541490f34080903b68929d5a8e2e6106",
+          "932eb6d5a960a006225e79db432016cfd598814a87622c2d71940b3e5dfbee47"
+        ],
+        "seconds": 50.03,
+        "status": "Both passed",
+        "reason": "Same command exited 0"
+      }
+    },
+    {
+      "repo": "argovaerts/ics2dav",
+      "number": 10,
+      "title": "Bump requests from 2.32.5 to 2.34.2",
+      "base": "dfc5609d320730d9564cac7350cde4a6ebb18c64",
+      "head": "a63b98d62da1bdef66344d44919ce0961ae83800",
+      "package": "requests",
+      "check": "help",
+      "control": false,
+      "baseline": {
+        "verdict": "Incomplete",
+        "stage": "Building the base environment",
+        "seconds": 5.64,
+        "status": "Setup failed",
+        "reason": "Building the base environment"
+      },
+      "updated": {
+        "verdict": "Incomplete",
+        "stage": "Building the base environment",
+        "seconds": 8.78,
+        "status": "Setup failed",
+        "reason": "Could not validate the checked-in lock offline"
+      },
+      "latest": {
+        "platform": "linux/amd64",
+        "resolutions": [
+          "fresh resolution (lock failed offline validation)",
+          "checked-in uv.lock"
+        ],
+        "verdict": "Inconclusive: base check failed",
+        "base_check": {
+          "exit": 1,
+          "passed": null
+        },
+        "head_check": {
+          "exit": 1,
+          "passed": null
+        },
+        "command": [
+          "python",
+          "-c",
+          "from main import main; raise SystemExit(main())",
+          "--help"
+        ],
+        "python": "3.12.16",
+        "changes": [
+          {
+            "name": "requests",
+            "before": "2.32.5",
+            "after": "2.34.2",
+            "kind": "direct"
+          }
+        ],
+        "location": null,
+        "trials": [],
+        "locks": [
+          "2028e1fe0ce19e25d82dc18f54a2ab2bf75a6f6a8943c04019dac818cb60f143",
+          "47e6adcd905f868f65fd821a2673f8e10512dadb03ad5663a97f01c378c395bd"
+        ],
+        "seconds": 62.75,
+        "status": "Inconclusive",
+        "reason": "base check failed"
+      }
+    },
+    {
+      "repo": "ubie-oss/lightdash-pre-commit-hooks",
+      "number": 40,
+      "title": "Bump click from 8.2.1 to 8.4.2",
+      "base": "3efda4cd6e6f1bdd20f2863f8a6a6fc4d48f6935",
+      "head": "eee85fc03826e549d9dc1b59f4d584e70f03df0e",
+      "package": "click",
+      "check": "pytest",
+      "control": false,
+      "baseline": {
+        "verdict": "Inconclusive: base check failed",
+        "base_check": {
+          "exit": 1,
+          "passed": null
+        },
+        "head_check": {
+          "exit": 1,
+          "passed": null
+        },
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "-q",
+          "--tb=short"
+        ],
+        "python": "3.12.16",
+        "changes": [
+          {
+            "name": "click",
+            "before": "8.2.1",
+            "after": "8.4.2",
+            "kind": "direct"
+          }
+        ],
+        "location": null,
+        "trials": [],
+        "locks": [
+          "6577ce13cd90527104cd70ad68f7b90825249929718d29eb0dd176e8e4eb08b9",
+          "de32d7bc6a0c451a6f71b9d11133f9e656eb62bcadead2d37bae614cb853661d"
+        ],
+        "seconds": 20.95,
+        "status": "Inconclusive",
+        "reason": "base check failed"
+      },
+      "updated": {
+        "verdict": "Check passed on both revisions",
+        "base_check": {
+          "exit": 0,
+          "passed": 23
+        },
+        "head_check": {
+          "exit": 0,
+          "passed": 23
+        },
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "-q",
+          "--tb=short"
+        ],
+        "python": "3.12.16",
+        "changes": [
+          {
+            "name": "click",
+            "before": "8.2.1",
+            "after": "8.4.2",
+            "kind": "direct"
+          }
+        ],
+        "location": null,
+        "trials": [],
+        "locks": [
+          "6577ce13cd90527104cd70ad68f7b90825249929718d29eb0dd176e8e4eb08b9",
+          "de32d7bc6a0c451a6f71b9d11133f9e656eb62bcadead2d37bae614cb853661d"
+        ],
+        "seconds": 114.97,
+        "status": "Both passed",
+        "reason": "Same command exited 0"
+      },
+      "latest": {
+        "platform": "linux/amd64",
+        "resolutions": [
+          "checked-in uv.lock",
+          "checked-in uv.lock"
+        ],
+        "verdict": "Check passed on both revisions",
+        "base_check": {
+          "exit": 0,
+          "passed": 23
+        },
+        "head_check": {
+          "exit": 0,
+          "passed": 23
+        },
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "-q",
+          "--tb=short"
+        ],
+        "python": "3.12.16",
+        "changes": [
+          {
+            "name": "click",
+            "before": "8.2.1",
+            "after": "8.4.2",
+            "kind": "direct"
+          }
+        ],
+        "location": null,
+        "trials": [],
+        "locks": [
+          "6577ce13cd90527104cd70ad68f7b90825249929718d29eb0dd176e8e4eb08b9",
+          "de32d7bc6a0c451a6f71b9d11133f9e656eb62bcadead2d37bae614cb853661d"
+        ],
+        "seconds": 100.05,
+        "status": "Both passed",
+        "reason": "Same command exited 0"
+      }
+    },
+    {
+      "repo": "robvanderleek/inq",
+      "number": 13,
+      "title": "build: bump typer from 0.24.1 to 0.25.1",
+      "base": "0927d82b90a1d691dfc538266c9af877700163db",
+      "head": "74a24052a03de397f1e157a6c85e15049f7a9c2b",
+      "package": "typer",
+      "check": "help",
+      "control": false,
+      "baseline": {
+        "verdict": "Incomplete",
+        "stage": "Building the base environment",
+        "seconds": 6.91,
+        "status": "Setup failed",
+        "reason": "Building the base environment"
+      },
+      "updated": {
+        "verdict": "Check passed on both revisions",
+        "base_check": {
+          "exit": 0,
+          "passed": null
+        },
+        "head_check": {
+          "exit": 0,
+          "passed": null
+        },
+        "command": [
+          "python",
+          "-c",
+          "from inq.__main__ import cli; raise SystemExit(cli())",
+          "--help"
+        ],
+        "python": "3.13.18",
+        "changes": [
+          {
+            "name": "typer",
+            "before": "0.24.1",
+            "after": "0.25.1",
+            "kind": "direct"
+          }
+        ],
+        "location": null,
+        "trials": [],
+        "locks": [
+          "e04c4a3bb45590e82448e4aba299f1721c5ae0580645b7fdac7350f1a5e4794d",
+          "ed199f17de60c4847c76f93d969f65b8a50ac6dd59d8a6172fc8c7b592128c36"
+        ],
+        "seconds": 33.55,
+        "status": "Both passed",
+        "reason": "Same command exited 0"
+      },
+      "latest": {
+        "platform": "linux/amd64",
+        "resolutions": [
+          "checked-in uv.lock",
+          "checked-in uv.lock"
+        ],
+        "verdict": "Check passed on both revisions",
+        "base_check": {
+          "exit": 0,
+          "passed": null
+        },
+        "head_check": {
+          "exit": 0,
+          "passed": null
+        },
+        "command": [
+          "python",
+          "-c",
+          "from inq.__main__ import cli; raise SystemExit(cli())",
+          "--help"
+        ],
+        "python": "3.13.18",
+        "changes": [
+          {
+            "name": "typer",
+            "before": "0.24.1",
+            "after": "0.25.1",
+            "kind": "direct"
+          }
+        ],
+        "location": null,
+        "trials": [],
+        "locks": [
+          "e04c4a3bb45590e82448e4aba299f1721c5ae0580645b7fdac7350f1a5e4794d",
+          "ed199f17de60c4847c76f93d969f65b8a50ac6dd59d8a6172fc8c7b592128c36"
+        ],
+        "seconds": 42.12,
+        "status": "Both passed",
+        "reason": "Same command exited 0"
+      }
+    },
+    {
+      "repo": "mckernant1/leaguepedia-loader",
+      "number": 36,
+      "title": "Bump rich from 14.2.0 to 15.0.0",
+      "base": "5a21217636a2dc051deef3954d0b66aee2051e9a",
+      "head": "16c95fca892db062211318c6f44a050dffdeb643",
+      "package": "rich",
+      "check": "help",
+      "control": false,
+      "baseline": {
+        "verdict": "Incomplete",
+        "stage": "Building the base environment",
+        "seconds": 3.25,
+        "status": "Setup failed",
+        "reason": "Unsupported uv settings"
+      },
+      "updated": {
+        "verdict": "Incomplete",
+        "stage": "Building the base environment",
+        "seconds": 8.8,
+        "status": "Setup failed",
+        "reason": "No wheel for mwrogue==0.1.5"
+      },
+      "latest": {
+        "platform": "linux/amd64",
+        "resolutions": [
+          "checked-in uv.lock + offline builds of mwcleric, mwrogue",
+          "checked-in uv.lock + offline builds of mwcleric, mwrogue"
+        ],
+        "verdict": "Check passed on both revisions",
+        "base_check": {
+          "exit": 0,
+          "passed": null
+        },
+        "head_check": {
+          "exit": 0,
+          "passed": null
+        },
+        "command": [
+          "python",
+          "-c",
+          "from load_everything import main; raise SystemExit(main())",
+          "--help"
+        ],
+        "python": "3.13.18",
+        "changes": [
+          {
+            "name": "rich",
+            "before": "14.2.0",
+            "after": "15.0.0",
+            "kind": "direct"
+          }
+        ],
+        "location": null,
+        "trials": [],
+        "locks": [
+          "157d2c9b84e31deac9d3ff804207c721f4d44760c7dca574999cfe61e5cf222e",
+          "2627ef0e86f826b80166307d50fbfde5ae69773131e114f242d2f0109e4675cb"
+        ],
+        "seconds": 98.22,
+        "status": "Both passed",
+        "reason": "Same command exited 0"
+      }
+    },
+    {
+      "repo": "StreamOfRon/hermes-plugin-native-extract",
+      "number": 1,
+      "title": "Bump pytest from 9.0.2 to 9.0.3",
+      "base": "d5e073f05c4e4a07c74bc1a9e27d4c4d7d9cb42d",
+      "head": "e6b6347bc9e6a07ee72e8fd358c4d78967ed3072",
+      "package": "pytest",
+      "check": "pytest",
+      "control": false,
+      "baseline": {
+        "verdict": "Inconclusive: base check failed",
+        "base_check": {
+          "exit": 1,
+          "passed": null
+        },
+        "head_check": {
+          "exit": 1,
+          "passed": null
+        },
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "-q",
+          "--tb=short"
+        ],
+        "python": "3.12.16",
+        "changes": [
+          {
+            "name": "certifi",
+            "before": "2026.7.22",
+            "after": "2026.2.25",
+            "kind": "direct"
+          },
+          {
+            "name": "charset-normalizer",
+            "before": "3.5.2",
+            "after": "3.4.7",
+            "kind": "transitive"
+          },
+          {
+            "name": "html-to-markdown",
+            "before": "3.17.0",
+            "after": "3.1.0",
+            "kind": "direct"
+          },
+          {
+            "name": "idna",
+            "before": "3.20",
+            "after": "3.11",
+            "kind": "transitive"
+          },
+          {
+            "name": "requests",
+            "before": "2.34.2",
+            "after": "2.33.1",
+            "kind": "direct"
+          },
+          {
+            "name": "urllib3",
+            "before": "2.8.0",
+            "after": "2.6.3",
+            "kind": "transitive"
+          }
+        ],
+        "location": null,
+        "trials": [],
+        "locks": [
+          "81128d9a085d71a111cc4aa349d30de4bf3c8311687017c82501b0cb255ffe3d",
+          "f52f916d396cdce1d0773fc755b67b68de8bfeeac527e69cd29834b2c2041484"
+        ],
+        "seconds": 33.66,
+        "status": "Inconclusive",
+        "reason": "base check failed"
+      },
+      "updated": {
+        "verdict": "Head check failed",
+        "base_check": {
+          "exit": 0,
+          "passed": 41
+        },
+        "head_check": {
+          "exit": 1,
+          "passed": 31
+        },
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "-q",
+          "--tb=short"
+        ],
+        "python": "3.12.16",
+        "changes": [
+          {
+            "name": "certifi",
+            "before": "2026.7.22",
+            "after": "2026.2.25",
+            "kind": "direct"
+          },
+          {
+            "name": "charset-normalizer",
+            "before": "3.5.2",
+            "after": "3.4.7",
+            "kind": "transitive"
+          },
+          {
+            "name": "html-to-markdown",
+            "before": "3.17.0",
+            "after": "3.1.0",
+            "kind": "direct"
+          },
+          {
+            "name": "idna",
+            "before": "3.20",
+            "after": "3.11",
+            "kind": "transitive"
+          },
+          {
+            "name": "packaging",
+            "before": "26.3",
+            "after": "26.0",
+            "kind": "transitive"
+          },
+          {
+            "name": "pygments",
+            "before": "2.21.0",
+            "after": "2.20.0",
+            "kind": "transitive"
+          },
+          {
+            "name": "pytest",
+            "before": "9.1.1",
+            "after": "9.0.3",
+            "kind": "direct"
+          },
+          {
+            "name": "requests",
+            "before": "2.34.2",
+            "after": "2.33.1",
+            "kind": "direct"
+          },
+          {
+            "name": "urllib3",
+            "before": "2.8.0",
+            "after": "2.6.3",
+            "kind": "transitive"
+          }
+        ],
+        "location": {
+          "file": "__init__.py",
+          "line": 7,
+          "call_line": 7,
+          "detail": "ImportError: attempted relative import with no known parent package",
+          "keyword": null,
+          "chain": [],
+          "versions": {},
+          "changed": [],
+          "dependency_frame": null,
+          "source": "from .schemas import NATIVE_EXTRACT_SCHEMA"
+        },
+        "trials": [],
+        "locks": [
+          "81128d9a085d71a111cc4aa349d30de4bf3c8311687017c82501b0cb255ffe3d",
+          "f52f916d396cdce1d0773fc755b67b68de8bfeeac527e69cd29834b2c2041484"
+        ],
+        "seconds": 45.81,
+        "status": "Head failed",
+        "reason": "No verified patch"
+      },
+      "latest": {
+        "platform": "linux/amd64",
+        "resolutions": [
+          "checked-in uv.lock",
+          "checked-in uv.lock"
+        ],
+        "verdict": "Head check failed",
+        "base_check": {
+          "exit": 0,
+          "passed": 41
+        },
+        "head_check": {
+          "exit": 1,
+          "passed": 31
+        },
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "-q",
+          "--tb=short"
+        ],
+        "python": "3.12.16",
+        "changes": [
+          {
+            "name": "certifi",
+            "before": "2026.7.22",
+            "after": "2026.2.25",
+            "kind": "direct"
+          },
+          {
+            "name": "charset-normalizer",
+            "before": "3.5.2",
+            "after": "3.4.7",
+            "kind": "transitive"
+          },
+          {
+            "name": "html-to-markdown",
+            "before": "3.17.0",
+            "after": "3.1.0",
+            "kind": "direct"
+          },
+          {
+            "name": "idna",
+            "before": "3.20",
+            "after": "3.11",
+            "kind": "transitive"
+          },
+          {
+            "name": "packaging",
+            "before": "26.3",
+            "after": "26.0",
+            "kind": "transitive"
+          },
+          {
+            "name": "pygments",
+            "before": "2.21.0",
+            "after": "2.20.0",
+            "kind": "transitive"
+          },
+          {
+            "name": "pytest",
+            "before": "9.1.1",
+            "after": "9.0.3",
+            "kind": "direct"
+          },
+          {
+            "name": "requests",
+            "before": "2.34.2",
+            "after": "2.33.1",
+            "kind": "direct"
+          },
+          {
+            "name": "urllib3",
+            "before": "2.8.0",
+            "after": "2.6.3",
+            "kind": "transitive"
+          }
+        ],
+        "location": {
+          "file": "__init__.py",
+          "line": 7,
+          "call_line": 7,
+          "detail": "ImportError: attempted relative import with no known parent package",
+          "keyword": null,
+          "chain": [],
+          "versions": {},
+          "changed": [],
+          "dependency_frame": null,
+          "source": "from .schemas import NATIVE_EXTRACT_SCHEMA"
+        },
+        "trials": [],
+        "locks": [
+          "81128d9a085d71a111cc4aa349d30de4bf3c8311687017c82501b0cb255ffe3d",
+          "f52f916d396cdce1d0773fc755b67b68de8bfeeac527e69cd29834b2c2041484"
+        ],
+        "seconds": 51.41,
+        "status": "Head failed",
+        "reason": "No verified patch"
+      }
+    },
+    {
+      "repo": "Reddan/checkpointer",
+      "number": 2,
+      "title": "Bump jinja2 from 3.1.5 to 3.1.6",
+      "base": "348dbbd19a3330da137aadda66a13816ff6bd2b4",
+      "head": "77221a35ea9238ef9b803a5d012cda72a77e7d6b",
+      "package": "jinja2",
+      "check": "pytest",
+      "control": false,
+      "baseline": {
+        "verdict": "Incomplete",
+        "stage": "Building the base environment",
+        "seconds": 381.5,
+        "status": "Timeout",
+        "reason": "Building the base environment"
+      },
+      "updated": {
+        "verdict": "Incomplete",
+        "stage": "Building the base environment",
+        "seconds": 345.27,
+        "status": "Timeout",
+        "reason": "Building the base environment"
+      },
+      "latest": {
+        "platform": "linux/arm64",
+        "verdict": "Incomplete",
+        "stage": "Running the same check on both commits",
+        "seconds": 606.16,
+        "status": "Timeout",
+        "reason": "Running the same check on both commits"
+      }
+    },
+    {
+      "repo": "hoont-upside/upside-my-app-01",
+      "number": 10,
+      "title": "Bump pydantic from 2.13.0 to 2.13.4",
+      "base": "cfce1586d8b944d4b16e44b0b15f2d94c8bfa033",
+      "head": "35d9d853dc34c9035f1d718a789bfd855f96ae2c",
+      "package": "pydantic",
+      "check": "pytest",
+      "control": false,
+      "baseline": {
+        "verdict": "Incomplete",
+        "stage": "Building the PR environment",
+        "seconds": 18.52,
+        "status": "Setup failed",
+        "reason": "Building the PR environment"
+      },
+      "updated": {
+        "verdict": "Incomplete",
+        "stage": "Building the PR environment",
+        "seconds": 27.95,
+        "status": "Setup failed",
+        "reason": "Could not validate the checked-in lock offline"
+      },
+      "latest": {
+        "platform": "linux/amd64",
+        "resolutions": [
+          "checked-in uv.lock",
+          "fresh resolution (lock failed offline validation)"
+        ],
+        "verdict": "Check passed on both revisions",
+        "base_check": {
+          "exit": 0,
+          "passed": 4
+        },
+        "head_check": {
+          "exit": 0,
+          "passed": 4
+        },
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "-q",
+          "--tb=short"
+        ],
+        "python": "3.12.16",
+        "changes": [
+          {
+            "name": "pydantic",
+            "before": "2.13.0",
+            "after": "2.13.4",
+            "kind": "direct"
+          },
+          {
+            "name": "pydantic-core",
+            "before": "2.46.0",
+            "after": "2.46.4",
+            "kind": "transitive"
+          }
+        ],
+        "location": null,
+        "trials": [],
+        "locks": [
+          "267a17a061dd90eab22d64f076b165a464c0a57c9203c84c58ab502f08a67c2e",
+          "223100799c5dc9c2331b478cf97e4f1d8a35593a11efd1f7b78e8a327a176b3a"
+        ],
+        "seconds": 60.84,
+        "status": "Both passed",
+        "reason": "Same command exited 0"
+      }
+    },
+    {
+      "repo": "yizecoder/bilibili-competitor-monitor",
+      "number": 4,
+      "title": "Bump fastapi from 0.138.0 to 0.138.2",
+      "base": "bbe7eb3bd2b202afa72fb5ccb5f7cfb5b923f325",
+      "head": "beabd42fc3f74630608b078a4c02127f5cd68f6d",
+      "package": "fastapi",
+      "check": "pytest",
+      "control": false,
+      "baseline": {
+        "verdict": "Check passed on both revisions",
+        "base_check": {
+          "exit": 0,
+          "passed": 21
+        },
+        "head_check": {
+          "exit": 0,
+          "passed": 21
+        },
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "-q",
+          "--tb=short"
+        ],
+        "python": "3.12.16",
+        "changes": [
+          {
+            "name": "fastapi",
+            "before": "0.138.0",
+            "after": "0.138.2",
+            "kind": "direct"
+          }
+        ],
+        "location": null,
+        "trials": [],
+        "locks": [
+          "97b3208067865efe2aa2148f754942bfbc97e8196d03d13397c99a47d9e70e32",
+          "22bb8f7569f7f4e835649338b0ff0c1acdeb18e6f9d6caf673d79f97d686b5b5"
+        ],
+        "seconds": 96.44,
+        "status": "Both passed",
+        "reason": "Same command exited 0"
+      },
+      "updated": {
+        "verdict": "Check passed on both revisions",
+        "base_check": {
+          "exit": 0,
+          "passed": 21
+        },
+        "head_check": {
+          "exit": 0,
+          "passed": 21
+        },
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "-q",
+          "--tb=short"
+        ],
+        "python": "3.12.16",
+        "changes": [
+          {
+            "name": "fastapi",
+            "before": "0.138.0",
+            "after": "0.138.2",
+            "kind": "direct"
+          }
+        ],
+        "location": null,
+        "trials": [],
+        "locks": [
+          "97b3208067865efe2aa2148f754942bfbc97e8196d03d13397c99a47d9e70e32",
+          "22bb8f7569f7f4e835649338b0ff0c1acdeb18e6f9d6caf673d79f97d686b5b5"
+        ],
+        "seconds": 101.92,
+        "status": "Both passed",
+        "reason": "Same command exited 0"
+      },
+      "latest": {
+        "platform": "linux/amd64",
+        "resolutions": [
+          "checked-in uv.lock",
+          "checked-in uv.lock"
+        ],
+        "verdict": "Check passed on both revisions",
+        "base_check": {
+          "exit": 0,
+          "passed": 21
+        },
+        "head_check": {
+          "exit": 0,
+          "passed": 21
+        },
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "-q",
+          "--tb=short"
+        ],
+        "python": "3.12.16",
+        "changes": [
+          {
+            "name": "fastapi",
+            "before": "0.138.0",
+            "after": "0.138.2",
+            "kind": "direct"
+          }
+        ],
+        "location": null,
+        "trials": [],
+        "locks": [
+          "97b3208067865efe2aa2148f754942bfbc97e8196d03d13397c99a47d9e70e32",
+          "22bb8f7569f7f4e835649338b0ff0c1acdeb18e6f9d6caf673d79f97d686b5b5"
+        ],
+        "seconds": 125.94,
+        "status": "Both passed",
+        "reason": "Same command exited 0"
+      }
+    },
+    {
+      "repo": "dgrant/carlog",
+      "number": 431,
+      "title": "Bump requests from 2.32.5 to 2.33.0",
+      "base": "7f8c1c49ab4a40aba2064328a5fb81ca9bf220b5",
+      "head": "d63a2ce57824de05be7180ed739fd9283f877e45",
+      "package": "requests",
+      "check": "pytest",
+      "control": false,
+      "baseline": {
+        "verdict": "Incomplete",
+        "stage": "Building the base environment",
+        "seconds": 7.25,
+        "status": "Setup failed",
+        "reason": "Building the base environment"
+      },
+      "updated": {
+        "verdict": "Incomplete",
+        "stage": "Building the base environment",
+        "seconds": 36.55,
+        "status": "Setup failed",
+        "reason": "No wheel for mysqlclient==2.2.7"
+      },
+      "latest": {
+        "platform": "linux/amd64",
+        "resolutions": [
+          "checked-in uv.lock + offline builds of mysqlclient",
+          "checked-in uv.lock + offline builds of mysqlclient"
+        ],
+        "verdict": "Inconclusive: base check failed",
+        "base_check": {
+          "exit": 1,
+          "passed": 65
+        },
+        "head_check": {
+          "exit": 1,
+          "passed": 65
+        },
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "-q",
+          "--tb=short"
+        ],
+        "python": "3.14.11",
+        "changes": [
+          {
+            "name": "requests",
+            "before": "2.32.5",
+            "after": "2.33.0",
+            "kind": "transitive"
+          }
+        ],
+        "location": null,
+        "trials": [],
+        "locks": [
+          "c73b838c69232a7f48a892717d85baf2896b92bf25891fe7c3c0796d4ef90d4b",
+          "c833907fd2ad59f21f91b916cb7dede94a611ca12658cec9c987a7e741450cd9"
+        ],
+        "seconds": 278.66,
+        "status": "Inconclusive",
+        "reason": "base check failed"
+      }
+    },
+    {
+      "repo": "nolabs-ai/akta",
+      "number": 44,
+      "title": "Bump click from 8.3.0 to 8.4.2",
+      "base": "a6c89985e5ec029950c858e6b5801f21673a6614",
+      "head": "cddd8018f361cd3c7056626e5c20d4295ca73c72",
+      "package": "click",
+      "check": "help",
+      "control": false,
+      "baseline": {
+        "verdict": "Check passed on both revisions",
+        "base_check": {
+          "exit": 0,
+          "passed": null
+        },
+        "head_check": {
+          "exit": 0,
+          "passed": null
+        },
+        "command": [
+          "python",
+          "-c",
+          "from akta.cli import cli; raise SystemExit(cli())",
+          "--help"
+        ],
+        "python": "3.12.16",
+        "changes": [
+          {
+            "name": "click",
+            "before": "8.3.0",
+            "after": "8.4.2",
+            "kind": "direct"
+          }
+        ],
+        "location": null,
+        "trials": [],
+        "locks": [
+          "90629d6bb87fc4283b717bbb162c9ce05aa22db0da9bacc47c4e30f778404296",
+          "0e811de8b8ab30a38e69ed66bc56e1aaee0d4d4afde4e039a1707e7e29f44577"
+        ],
+        "seconds": 60.83,
+        "status": "Both passed",
+        "reason": "Same command exited 0"
+      },
+      "updated": {
+        "verdict": "Check passed on both revisions",
+        "base_check": {
+          "exit": 0,
+          "passed": null
+        },
+        "head_check": {
+          "exit": 0,
+          "passed": null
+        },
+        "command": [
+          "python",
+          "-c",
+          "from akta.cli import cli; raise SystemExit(cli())",
+          "--help"
+        ],
+        "python": "3.11.18",
+        "changes": [
+          {
+            "name": "click",
+            "before": "8.3.0",
+            "after": "8.4.2",
+            "kind": "direct"
+          }
+        ],
+        "location": null,
+        "trials": [],
+        "locks": [
+          "90629d6bb87fc4283b717bbb162c9ce05aa22db0da9bacc47c4e30f778404296",
+          "0e811de8b8ab30a38e69ed66bc56e1aaee0d4d4afde4e039a1707e7e29f44577"
+        ],
+        "seconds": 64.16,
+        "status": "Both passed",
+        "reason": "Same command exited 0"
+      },
+      "latest": {
+        "platform": "linux/amd64",
+        "resolutions": [
+          "checked-in uv.lock",
+          "checked-in uv.lock"
+        ],
+        "verdict": "Check passed on both revisions",
+        "base_check": {
+          "exit": 0,
+          "passed": null
+        },
+        "head_check": {
+          "exit": 0,
+          "passed": null
+        },
+        "command": [
+          "python",
+          "-c",
+          "from akta.cli import cli; raise SystemExit(cli())",
+          "--help"
+        ],
+        "python": "3.11.18",
+        "changes": [
+          {
+            "name": "click",
+            "before": "8.3.0",
+            "after": "8.4.2",
+            "kind": "direct"
+          }
+        ],
+        "location": null,
+        "trials": [],
+        "locks": [
+          "90629d6bb87fc4283b717bbb162c9ce05aa22db0da9bacc47c4e30f778404296",
+          "0e811de8b8ab30a38e69ed66bc56e1aaee0d4d4afde4e039a1707e7e29f44577"
+        ],
+        "seconds": 95.05,
+        "status": "Both passed",
+        "reason": "Same command exited 0"
+      }
+    },
+    {
+      "repo": "pmatos/badminton-cli",
+      "number": 13,
+      "title": "Bump rich from 14.2.0 to 14.3.3",
+      "base": "3d67f3163a7b6ef7035779028ca8c27b5d71ca44",
+      "head": "8bd29882e20575b5d1f5f554354db86b96dd5d83",
+      "package": "rich",
+      "check": "help",
+      "control": false,
+      "baseline": {
+        "verdict": "Check passed on both revisions",
+        "base_check": {
+          "exit": 0,
+          "passed": null
+        },
+        "head_check": {
+          "exit": 0,
+          "passed": null
+        },
+        "command": [
+          "python",
+          "-c",
+          "from badminton_cli.cli import main; raise SystemExit(main())",
+          "--help"
+        ],
+        "python": "3.12.16",
+        "changes": [
+          {
+            "name": "rich",
+            "before": "14.2.0",
+            "after": "14.3.3",
+            "kind": "direct"
+          }
+        ],
+        "location": null,
+        "trials": [],
+        "locks": [
+          "5a12a48551d0d403a9f52d4c2d59fada7b0fb5f458bed79ebc952c7437c50224",
+          "ebb86758a6cfaba46a8f94e26636af82b743210d6a0502ddaf2f72436fc4e0c2"
+        ],
+        "seconds": 33.47,
+        "status": "Both passed",
+        "reason": "Same command exited 0"
+      },
+      "updated": {
+        "verdict": "Check passed on both revisions",
+        "base_check": {
+          "exit": 0,
+          "passed": null
+        },
+        "head_check": {
+          "exit": 0,
+          "passed": null
+        },
+        "command": [
+          "python",
+          "-c",
+          "from badminton_cli.cli import main; raise SystemExit(main())",
+          "--help"
+        ],
+        "python": "3.12.16",
+        "changes": [
+          {
+            "name": "rich",
+            "before": "14.2.0",
+            "after": "14.3.3",
+            "kind": "direct"
+          }
+        ],
+        "location": null,
+        "trials": [],
+        "locks": [
+          "5a12a48551d0d403a9f52d4c2d59fada7b0fb5f458bed79ebc952c7437c50224",
+          "ebb86758a6cfaba46a8f94e26636af82b743210d6a0502ddaf2f72436fc4e0c2"
+        ],
+        "seconds": 39.0,
+        "status": "Both passed",
+        "reason": "Same command exited 0"
+      },
+      "latest": {
+        "platform": "linux/amd64",
+        "resolutions": [
+          "checked-in uv.lock",
+          "checked-in uv.lock"
+        ],
+        "verdict": "Check passed on both revisions",
+        "base_check": {
+          "exit": 0,
+          "passed": null
+        },
+        "head_check": {
+          "exit": 0,
+          "passed": null
+        },
+        "command": [
+          "python",
+          "-c",
+          "from badminton_cli.cli import main; raise SystemExit(main())",
+          "--help"
+        ],
+        "python": "3.12.16",
+        "changes": [
+          {
+            "name": "rich",
+            "before": "14.2.0",
+            "after": "14.3.3",
+            "kind": "direct"
+          }
+        ],
+        "location": null,
+        "trials": [],
+        "locks": [
+          "5a12a48551d0d403a9f52d4c2d59fada7b0fb5f458bed79ebc952c7437c50224",
+          "ebb86758a6cfaba46a8f94e26636af82b743210d6a0502ddaf2f72436fc4e0c2"
+        ],
+        "seconds": 42.98,
+        "status": "Both passed",
+        "reason": "Same command exited 0"
+      }
+    },
+    {
+      "repo": "KalleDK/py-bitwarden-rest-client",
+      "number": 27,
+      "title": "Bump typer from 0.21.1 to 0.24.2",
+      "base": "1b0cc5806d9bb94d7f0fbfad727cfd8f6917e027",
+      "head": "c7cd2070ace31da4cdc078cbf66225283d640216",
+      "package": "typer",
+      "check": "help",
+      "control": false,
+      "baseline": {
+        "verdict": "Incomplete",
+        "stage": "Building the base environment",
+        "seconds": 6.84,
+        "status": "Setup failed",
+        "reason": "Building the base environment"
+      },
+      "updated": {
+        "verdict": "Inconclusive: base check failed",
+        "base_check": {
+          "exit": 1,
+          "passed": null
+        },
+        "head_check": {
+          "exit": 1,
+          "passed": null
+        },
+        "command": [
+          "python",
+          "-c",
+          "from bitwarden_rest_client.cli.app import main; raise SystemExit(main())",
+          "--help"
+        ],
+        "python": "3.13.18",
+        "changes": [],
+        "location": null,
+        "trials": [],
+        "locks": [
+          "0650d112beb83e713f4fa9612540ee78e0ca4ccbb287927c11586cdbf2c8f717",
+          "20b4c4ea452f9267e3ff792965c9302bc7eaa053dceb2e3c32dd2a6f0cc01503"
+        ],
+        "seconds": 28.52,
+        "status": "Inconclusive",
+        "reason": "base check failed"
+      },
+      "latest": {
+        "platform": "linux/amd64",
+        "resolutions": [
+          "checked-in uv.lock",
+          "checked-in uv.lock"
+        ],
+        "verdict": "Inconclusive: base check failed",
+        "base_check": {
+          "exit": 1,
+          "passed": null
+        },
+        "head_check": {
+          "exit": 1,
+          "passed": null
+        },
+        "command": [
+          "python",
+          "-c",
+          "from bitwarden_rest_client.cli.app import main; raise SystemExit(main())",
+          "--help"
+        ],
+        "python": "3.13.18",
+        "changes": [],
+        "location": null,
+        "trials": [],
+        "locks": [
+          "0650d112beb83e713f4fa9612540ee78e0ca4ccbb287927c11586cdbf2c8f717",
+          "20b4c4ea452f9267e3ff792965c9302bc7eaa053dceb2e3c32dd2a6f0cc01503"
+        ],
+        "seconds": 34.39,
+        "status": "Inconclusive",
+        "reason": "base check failed"
+      }
+    }
+  ],
+  "merge_base_followup": {
+    "repo": "StreamOfRon/hermes-plugin-native-extract",
+    "number": 1,
+    "title": "Bump pytest from 9.0.2 to 9.0.3",
+    "base": "dffcab779533f5eecebd6dcc91d3689e52491c46",
+    "head": "e6b6347bc9e6a07ee72e8fd358c4d78967ed3072",
+    "package": "pytest",
+    "check": "pytest",
+    "control": false,
+    "verdict": "Inconclusive: base check failed",
+    "base_check": {
+      "exit": 1,
+      "error": "ImportError: attempted relative import with no known parent package",
+      "passed": 31,
+      "summary": "4 failed, 31 passed in 0.85s"
+    },
+    "head_check": {
+      "exit": 1,
+      "error": "ImportError: attempted relative import with no known parent package",
+      "passed": 31,
+      "summary": "4 failed, 31 passed in 0.60s"
+    },
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short"
+    ],
+    "python": "3.12.16",
+    "changes": [
+      {
+        "name": "pytest",
+        "before": "9.0.2",
+        "after": "9.0.3",
+        "kind": "direct"
+      }
+    ],
+    "location": null,
+    "trials": [],
+    "locks": [
+      "8be48d607f5a6035821b6141a3fa6de305db112bdf6f13b8c1fc0836879833d5",
+      "f52f916d396cdce1d0773fc755b67b68de8bfeeac527e69cd29834b2c2041484"
+    ],
+    "seconds": 31.52
+  },
+  "arm_followup": {
+    "repo": "Reddan/checkpointer",
+    "number": 2,
+    "title": "Bump jinja2 from 3.1.5 to 3.1.6",
+    "base": "348dbbd19a3330da137aadda66a13816ff6bd2b4",
+    "head": "77221a35ea9238ef9b803a5d012cda72a77e7d6b",
+    "package": "jinja2",
+    "check": "pytest",
+    "control": false,
+    "platform": "linux/arm64",
+    "check_timeout": 180,
+    "resolutions": [
+      "checked-in uv.lock",
+      "checked-in uv.lock"
+    ],
+    "verdict": "Check passed on both revisions",
+    "base_check": {
+      "exit": 0,
+      "error": "",
+      "passed": 21,
+      "summary": "21 passed, 1 warning in 114.45s (0:01:54)"
+    },
+    "head_check": {
+      "exit": 0,
+      "error": "",
+      "passed": 21,
+      "summary": "21 passed, 1 warning in 111.97s (0:01:51)"
+    },
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short"
+    ],
+    "python": "3.11.18",
+    "changes": [
+      {
+        "name": "jinja2",
+        "before": "3.1.5",
+        "after": "3.1.6",
+        "kind": "transitive"
+      }
+    ],
+    "location": null,
+    "trials": [],
+    "locks": [
+      "8550156d356070f34478aeeb15b8af6589afc8ff5e1c3a2095533e463e74c094",
+      "19058504abfd49f9f2b7ba07cca20aa0cb9bca020f71ed89702d584791d2f30e"
+    ],
+    "seconds": 665.0,
+    "status": "Both passed",
+    "reason": "Same command exited 0"
+  }
+}

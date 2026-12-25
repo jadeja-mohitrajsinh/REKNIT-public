@@ -1,0 +1,125 @@
+[
+  {
+    "repo": "encode/starlette",
+    "base": "7533b61a34f8b0dcb5fc35c717d458439f0baf18",
+    "fixed": "3031ee08c4e4793c7d3adb1abbf737d9c9dc399c",
+    "file": "starlette/testclient.py",
+    "line": 456,
+    "package": "httpx",
+    "versions": [
+      "0.27.2",
+      "0.28.0",
+      "0.28.0"
+    ],
+    "deps": [
+      "anyio==4.6.2.post1"
+    ],
+    "error": "unexpected keyword argument 'app'",
+    "repair": "Upstream PR #2526",
+    "check": "import starlette\nfrom pathlib import Path\nassert Path(starlette.__file__).resolve().is_relative_to(Path.cwd())\nfrom starlette.applications import Starlette\nfrom starlette.responses import JSONResponse\nfrom starlette.routing import Route\nfrom starlette.testclient import TestClient\nasync def health(request):\n    return JSONResponse({'ready': True})\nwith TestClient(Starlette(routes=[Route('/health',health)])) as client:\n    response=client.get('/health')\n    assert response.status_code==200 and response.json()=={'ready':True}\n    print('GET /health 200, JSON matched')",
+    "runs": [
+      {
+        "exit": 0,
+        "output": "GET /health 200, JSON matched",
+        "python": "3.11.18",
+        "pins": {
+          "anyio": "4.6.2.post1",
+          "certifi": "2026.11.20",
+          "h11": "0.16.0",
+          "httpcore": "1.0.9",
+          "httpx": "0.27.2",
+          "idna": "3.22",
+          "sniffio": "1.3.1"
+        }
+      },
+      {
+        "exit": 1,
+        "output": "Traceback (most recent call last):\n  File \"<string>\", line 10, in <module>\n  File \"starlette/testclient.py\", line 455, in __init__\n    super().__init__(\nTypeError: Client.__init__() got an unexpected keyword argument 'app'",
+        "python": "3.11.18",
+        "pins": {
+          "anyio": "4.6.2.post1",
+          "certifi": "2026.11.20",
+          "h11": "0.16.0",
+          "httpcore": "1.0.9",
+          "httpx": "0.28.0",
+          "idna": "3.22",
+          "sniffio": "1.3.1"
+        }
+      },
+      {
+        "exit": 0,
+        "output": "GET /health 200, JSON matched",
+        "python": "3.11.18",
+        "pins": {
+          "anyio": "4.6.2.post1",
+          "certifi": "2026.11.20",
+          "h11": "0.16.0",
+          "httpcore": "1.0.9",
+          "httpx": "0.28.0",
+          "idna": "3.22",
+          "sniffio": "1.3.1"
+        }
+      }
+    ],
+    "patch": "--- a/starlette/testclient.py\n+++ b/starlette/testclient.py\n@@ -453,7 +453,6 @@\n             headers = {}\n         headers.setdefault(\"user-agent\", \"testclient\")\n         super().__init__(\n-            app=self.app,\n             base_url=base_url,\n             headers=headers,\n             transport=transport,\n"
+  },
+  {
+    "repo": "pallets/flask",
+    "base": "a1c478bc93d3dc018a6e7a1ba3cf5409553c9df3",
+    "file": "src/flask/app.py",
+    "line": 30,
+    "package": "werkzeug",
+    "versions": [
+      "2.3.8",
+      "3.0.0",
+      "2.3.8"
+    ],
+    "deps": [
+      "jinja2==3.1.6",
+      "itsdangerous==2.2.0",
+      "click==8.1.8",
+      "markupsafe==2.1.5"
+    ],
+    "error": "cannot import name 'url_quote'",
+    "repair": "Restore the previous Werkzeug pin",
+    "check": "import flask\nfrom pathlib import Path\nassert Path(flask.__file__).resolve().is_relative_to(Path.cwd())\napp=flask.Flask('health')\n@app.route('/health')\ndef health():\n    return {'ready':True}\nresponse=app.test_client().get('/health')\nassert response.status_code==200 and response.json=={'ready':True}\nprint('GET /health 200, JSON matched')",
+    "runs": [
+      {
+        "exit": 0,
+        "output": "GET /health 200, JSON matched",
+        "python": "3.11.18",
+        "pins": {
+          "click": "8.1.8",
+          "itsdangerous": "2.2.0",
+          "jinja2": "3.1.6",
+          "markupsafe": "2.1.5",
+          "werkzeug": "2.3.8"
+        }
+      },
+      {
+        "exit": 1,
+        "output": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"src/flask/__init__.py\", line 5, in <module>\n    from .app import Flask as Flask\n  File \"src/flask/app.py\", line 30, in <module>\n    from werkzeug.urls import url_quote\nImportError: cannot import name 'url_quote' from 'werkzeug.urls' (/env/lib/python3.11/site-packages/werkzeug/urls.py)",
+        "python": "3.11.18",
+        "pins": {
+          "click": "8.1.8",
+          "itsdangerous": "2.2.0",
+          "jinja2": "3.1.6",
+          "markupsafe": "2.1.5",
+          "werkzeug": "3.0.0"
+        }
+      },
+      {
+        "exit": 0,
+        "output": "GET /health 200, JSON matched",
+        "python": "3.11.18",
+        "pins": {
+          "click": "8.1.8",
+          "itsdangerous": "2.2.0",
+          "jinja2": "3.1.6",
+          "markupsafe": "2.1.5",
+          "werkzeug": "2.3.8"
+        }
+      }
+    ]
+  }
+]

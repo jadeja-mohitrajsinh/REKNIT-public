@@ -1,0 +1,245 @@
+{
+  "source": "https://raw.githubusercontent.com/pallets/flask/1.1.4/src/flask/templating.py",
+  "issue": "https://github.com/pallets/jinja/issues/1596",
+  "sha256": "17c13f2195e7f411ac8cccd427937f00233265d885069fd2484694ba7bdf67b8",
+  "package": "MarkupSafe",
+  "fixed_inputs": [
+    "Jinja2==2.11.3"
+  ],
+  "scanner_tree": "740e48c7ae39d35ad0c3fb94bc463e3b5bbc3daa",
+  "frozen_at": "21f77e3",
+  "python": "3.9",
+  "probe": "from jinja2 import Environment as BaseEnvironment; assert BaseEnvironment().from_string('{{x}}').render(x=7)=='7'; print('render passed')",
+  "2.1.0": {
+    "summary": {
+      "issues": 0,
+      "unknown": 3,
+      "matched": 3
+    },
+    "checks": [
+      {
+        "file": "templating.py",
+        "line": 11,
+        "column": 20,
+        "kind": "import",
+        "symbol": "jinja2.BaseLoader",
+        "baseline": {
+          "status": "Import present",
+          "detail": "Static binding found.",
+          "reason": "binding_found",
+          "evidence": [
+            {
+              "package": "Jinja2",
+              "version": "2.11.3",
+              "path": "jinja2/loaders.py",
+              "line": 38
+            }
+          ],
+          "source": "static"
+        }
+      },
+      {
+        "file": "templating.py",
+        "line": 12,
+        "column": 20,
+        "kind": "import",
+        "symbol": "jinja2.Environment",
+        "baseline": {
+          "status": "Import present",
+          "detail": "Static binding found.",
+          "reason": "binding_found",
+          "evidence": [
+            {
+              "package": "Jinja2",
+              "version": "2.11.3",
+              "path": "jinja2/environment.py",
+              "line": 141
+            }
+          ],
+          "source": "static"
+        }
+      },
+      {
+        "file": "templating.py",
+        "line": 13,
+        "column": 20,
+        "kind": "import",
+        "symbol": "jinja2.TemplateNotFound",
+        "baseline": {
+          "status": "Import present",
+          "detail": "Static binding found.",
+          "reason": "binding_found",
+          "evidence": [
+            {
+              "package": "Jinja2",
+              "version": "2.11.3",
+              "path": "jinja2/exceptions.py",
+              "line": 42
+            }
+          ],
+          "source": "static"
+        }
+      },
+      {
+        "file": "templating.py",
+        "line": 45,
+        "column": 9,
+        "kind": "call",
+        "symbol": "jinja2.Environment.__init__",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "Unpacked arguments require runtime evidence.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "templating.py",
+        "line": 81,
+        "column": 15,
+        "kind": "call",
+        "symbol": "jinja2.TemplateNotFound",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "Constructor is inherited, decorated or dynamic.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "templating.py",
+        "line": 89,
+        "column": 15,
+        "kind": "call",
+        "symbol": "jinja2.TemplateNotFound",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "Constructor is inherited, decorated or dynamic.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      }
+    ],
+    "exit": 1,
+    "log": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/out/lib/python3.9/site-packages/jinja2/__init__.py\", line 12, in <module>\n    from .environment import Environment\n  File \"/out/lib/python3.9/site-packages/jinja2/environment.py\", line 25, in <module>\n    from .defaults import BLOCK_END_STRING\n  File \"/out/lib/python3.9/site-packages/jinja2/defaults.py\", line 3, in <module>\n    from .filters import FILTERS as DEFAULT_FILTERS  # noqa: F401\n  File \"/out/lib/python3.9/site-packages/jinja2/filters.py\", line 13, in <module>\n    from markupsafe import soft_unicode\nImportError: cannot import name 'soft_unicode' from 'markupsafe' (/out/lib/python3.9/site-packages/markupsafe/__init__.py)"
+  },
+  "2.0.1": {
+    "summary": {
+      "issues": 0,
+      "unknown": 3,
+      "matched": 3
+    },
+    "checks": [
+      {
+        "file": "templating.py",
+        "line": 11,
+        "column": 20,
+        "kind": "import",
+        "symbol": "jinja2.BaseLoader",
+        "baseline": {
+          "status": "Import present",
+          "detail": "Static binding found.",
+          "reason": "binding_found",
+          "evidence": [
+            {
+              "package": "Jinja2",
+              "version": "2.11.3",
+              "path": "jinja2/loaders.py",
+              "line": 38
+            }
+          ],
+          "source": "static"
+        }
+      },
+      {
+        "file": "templating.py",
+        "line": 12,
+        "column": 20,
+        "kind": "import",
+        "symbol": "jinja2.Environment",
+        "baseline": {
+          "status": "Import present",
+          "detail": "Static binding found.",
+          "reason": "binding_found",
+          "evidence": [
+            {
+              "package": "Jinja2",
+              "version": "2.11.3",
+              "path": "jinja2/environment.py",
+              "line": 141
+            }
+          ],
+          "source": "static"
+        }
+      },
+      {
+        "file": "templating.py",
+        "line": 13,
+        "column": 20,
+        "kind": "import",
+        "symbol": "jinja2.TemplateNotFound",
+        "baseline": {
+          "status": "Import present",
+          "detail": "Static binding found.",
+          "reason": "binding_found",
+          "evidence": [
+            {
+              "package": "Jinja2",
+              "version": "2.11.3",
+              "path": "jinja2/exceptions.py",
+              "line": 42
+            }
+          ],
+          "source": "static"
+        }
+      },
+      {
+        "file": "templating.py",
+        "line": 45,
+        "column": 9,
+        "kind": "call",
+        "symbol": "jinja2.Environment.__init__",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "Unpacked arguments require runtime evidence.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "templating.py",
+        "line": 81,
+        "column": 15,
+        "kind": "call",
+        "symbol": "jinja2.TemplateNotFound",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "Constructor is inherited, decorated or dynamic.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "templating.py",
+        "line": 89,
+        "column": 15,
+        "kind": "call",
+        "symbol": "jinja2.TemplateNotFound",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "Constructor is inherited, decorated or dynamic.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      }
+    ],
+    "exit": 0,
+    "log": "render passed"
+  }
+}

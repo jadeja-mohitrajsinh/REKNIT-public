@@ -1,0 +1,114 @@
+:root:has(.local-review) { background: #f5f5f4 }
+.local-review {
+  --line: #e1e1de; --ink: #19191b; --accent: #26262b; --muted: #636469;
+  color: var(--ink); letter-spacing: -.01em; line-height: 1.5;
+}
+.local-review .frame { max-width: 1140px }
+.local-review .brand { min-height: 64px; gap: .48rem }
+.local-review .navigation a { color: #bdbdbf }
+.local-review .navigation a:hover, .local-review .navigation a[aria-current] { color: #fff; background: #2c2c2e }
+.repo-review { padding-bottom: 4rem; font-size: .93rem }
+.repo-review .intro-review { margin: 2.6rem 0 1.6rem }
+.repo-review h1 { font-size: clamp(2.1rem,4.4vw,3.2rem); letter-spacing: -.055em }
+.repo-review h2 { font-size: 1.2rem; letter-spacing: -.035em }
+.eyebrow { font-size: .72rem; font-weight: 750; letter-spacing: .13em; margin-bottom: .75rem; color: #a72229 }
+.repo-review p { margin: .48rem 0; color: #55565b; overflow-wrap: anywhere }
+.repo-review .intro-review p { margin-top: .8rem; font-size: 1rem }
+.repo-review code, .revision { font: .81rem/1.6 Consolas, ui-monospace, monospace; overflow-wrap: anywhere }
+.review-card { min-width: 0; padding: 1.4rem 1.55rem; background: #fff; border-radius: 14px; border: 1px solid var(--line);
+  box-shadow: 0 2px 3px #19191b04 }
+.repo-review .spread { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.6rem }
+.repo-review .account, .dim, .revision-row, .repo-review .note, .footnote { color: var(--muted); font-size: .825rem }
+.repo-review .account { display: inline-flex; align-items:center; gap:.42rem; overflow-wrap:anywhere }
+.account i, .progress i { width: 7px; height: 7px; border-radius: 50%; background: #138156 }
+.repo-review button, .repo-review select { border-color: #d4d4d5; font-size:.92rem; color: var(--ink) }
+.repo-review :focus-visible { outline-color:#bd262a }
+.repo-review select { min-width:0; width:100%; padding:.6rem; height:44px; letter-spacing: -.015em }
+.pickers { display:grid; grid-template-columns:minmax(0, 1.7fr) minmax(0, 1fr) 205px; gap:1rem; align-items:end; margin:1rem 0 .25rem }
+.pickers label { min-width:0; display:grid; gap:.38rem; font-size:.82rem; color:#505156; font-weight:600 }
+.pickers .run-review { height:44px; background:#18181b; color:white; border:none; padding:.5rem; border-radius:8px }
+.pickers .run-review:hover:not(:disabled) { background:#323236 }
+.pickers .run-review:disabled { opacity:.55 }
+.repo-review .text-button { font-size:.81rem; padding:0; border:none; background:transparent; text-decoration:underline; text-underline-offset:3px }
+.repo-review [role=alert] { margin-top:1rem; border-radius:6px; overflow-wrap:anywhere }
+.revision-row, .trust { display:flex; gap:.7rem; align-items:center; margin-top:.9rem }
+.revision-row { flex-wrap:wrap; gap:.4rem .85rem }
+.revision-row span { margin-left:auto }
+.revision { text-decoration:none }
+.trust { border-top:1px solid var(--line); padding-top: .95rem; font-weight:600; font-size:.9rem; cursor:pointer }
+.trust input { margin:0; accent-color:#151515; width:1rem; height:1rem; flex-shrink:0 }
+.trust + p.note { margin:.25rem 0 0 1.7rem }
+.trust + p.note strong { color:#814612 }
+.trust:has(:checked) + p.note { background:#fff5dc; color:#674014; border-radius:6px; padding:.65rem .85rem; margin-top:.5rem }
+.scan-coverage { display:flex; gap:.7rem 1.5rem; flex-wrap:wrap; padding:.9rem 1rem; margin-top:1rem; border-radius:8px; background:#f6f6f5 }
+.scan-coverage b { display:block; font-size:.89rem; font-variant-numeric:tabular-nums }
+.scan-coverage span, .repo-review .scan-coverage p { font-size:.78rem; color:#56575a; margin:0 }
+.scan-coverage p { flex-basis:100% }
+.scan-coverage details { flex-basis:100%; border-top:1px solid var(--line); padding-top:.55rem; font-size:.82rem }
+.scan-coverage details summary { cursor:pointer }
+.repo-review .scan-coverage details p { margin-top:.45rem }
+.scan-coverage .dep-count b { font-size:.95rem }
+.review-card > .pill + h2 { margin-top:.7rem }
+.repo-review p.caution { padding:.65rem .8rem; border-radius:6px; font-size:.875rem; margin-top:1rem }
+.review-card + .review-card, .results-grid, .progress, .history, .review-tips { margin-top:1.25rem }
+.requirement-list { display:flex; gap:.5rem; flex-wrap:wrap; margin: .8rem 0 }
+.requirement-list code { padding:.24rem .6rem; border-radius:6px; background:#f4f4f5 }
+.review-tips { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2rem; padding:1.4rem .4rem }
+.review-tips div { border-top:2px solid #dbdbd8; padding-top:1rem }
+.review-tips p { font-size:.9rem; max-width:34ch }
+.results-grid { display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,1fr); align-items:start; gap:1.25rem }
+.results-grid > div { min-width:0 }
+.progress { background:#28282c; color:white; padding:.85rem 1.3rem; display:flex; gap:.65rem; align-items:center; border-radius:10px }
+.progress i { width:14px; height:14px; background:none; border:2px solid #777; border-top-color:white; animation:spin .9s linear infinite }
+@keyframes spin { to { transform: rotate(360deg) } }
+@media (prefers-reduced-motion: reduce) { .progress i { animation:none } }
+.issue { margin-top:1.1rem; border-top:1px solid var(--line); padding-top:1.2rem }
+.issue h3 { font-size:.97rem; margin:0; overflow-wrap:anywhere }
+.issue p { font-size:.9rem; margin:.6rem 0 }
+.pill { display:inline-block; border-radius:5px; font-size:.76rem; padding:.19rem .52rem; font-weight:650 }
+.pill.red { color:#a31c27; background:#ffe9e9 }
+.pill.amber, .repo-review .caution { color:#815711; background:#fff4d8 }
+.pill.green { color:#126241; background:#dbf6e9 }
+.pill.neutral { color:#515158; background:#f2f2f3 }
+.line-link { font: .81rem/1.5 Consolas,monospace; display:block; color:#383840; text-decoration-color:#b8b8be }
+.code-line { display:flex; color:#f9f9f9; background:#202024; margin:.45rem 0 .8rem; gap:.72rem; padding:.7rem .9rem }
+.code-line span { color:#ff8d93; font:.8rem/1.6 Consolas,monospace; user-select:none }
+.code-line code { min-width:0; white-space:pre-wrap }
+.trace, .checklist { list-style:none; margin:.65rem 0 0; padding:0; font-size:.82rem }
+.trace li { display:flex; flex-wrap:wrap; gap:.2rem .65rem; margin:.28rem 0; align-items:baseline }
+.trace code { color:var(--muted); font-size:.79rem }
+.plan h2 { font-size:1.45rem; margin-top:.75rem }
+.plan .diff-box { margin:1.1rem 0; border:1px solid var(--line); border-radius:9px; overflow:hidden }
+.diff-box .spread { font-size:.8rem; background:#f7f7f8; padding:.52rem .85rem }
+.diff-box .minus, .diff-box .plus { padding:.42rem .85rem; display:block; font-weight:600 }
+.minus { color:#94222a; background:#fff0ef }
+.plus { color:#12543b; background:#e5f8ed }
+.checklist li { font-size:.9rem; margin-bottom:.47rem }
+.checklist li::before { content:'✓'; color:#18794c; font-weight:700; margin-right:.55rem }
+.plan .note { border-top:1px solid var(--line); margin:1.2rem 0 0; padding-top:.9rem }
+.test-row { margin:.55rem 0; display:grid; gap:.15rem }
+.test-row span { color:#156343; font-size:.8rem }
+.history table { margin-top:.8rem; font-size:.85rem }
+.history th, .history td { padding:.75rem .5rem }
+.history td code { display:block }
+.history .win { background:#f2faf5 }
+.footnote { margin-top:1rem; overflow-wrap:anywhere }
+@media(max-width:850px) {
+  .results-grid { grid-template-columns:1fr }
+  .pickers { grid-template-columns:1fr 1fr }
+  .pickers label:first-child { grid-column:1/-1 }
+  .review-tips { grid-template-columns:1fr; gap:.85rem }
+  .review-tips p { max-width:none }
+}
+@media(max-width:560px) {
+  .review-card { padding:1rem }
+  .local-review .brand { gap:.22rem }
+  .local-review .navigation { gap:0 }
+  .local-review .navigation a { font-size:.755rem; padding:.36rem }
+  .pickers { grid-template-columns:1fr; gap:.7rem }
+  .revision-row span { margin:0 }
+  .repo-review .intro-review { margin:1.6rem 0 1.3rem }
+  .history table { min-width:520px }
+  .repo-review .account { font-size:.75rem }
+  .repo-review select { font-size:1rem }
+}

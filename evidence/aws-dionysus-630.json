@@ -1,0 +1,118 @@
+{
+  "state": "done",
+  "revision": {
+    "full_name": "toonarmycaptain/dionysus",
+    "sha": "f93bfa973b8510d74cc2b7d1280955223d30f364",
+    "folder": "",
+    "keep": "",
+    "test": false,
+    "pr": {
+      "number": 630,
+      "base": "2488e95626b30108b0022d277ed54ffa185e6b88",
+      "target": "2488e95626b30108b0022d277ed54ffa185e6b88",
+      "check": "api"
+    },
+    "public": true
+  },
+  "stage": "PR review complete",
+  "error": null,
+  "report": {
+    "base": "2488e95626b30108b0022d277ed54ffa185e6b88",
+    "head": "f93bfa973b8510d74cc2b7d1280955223d30f364",
+    "repo": "toonarmycaptain/dionysus",
+    "command": [
+      "python",
+      "-I",
+      "-c",
+      "import importlib,json\nfor mod,path,expected in json.load(open('refs.json')):\n obj=importlib.import_module(mod)\n for part in path.split('.'):\n    obj=getattr(obj,part)\n assert [type(obj).__name__,obj.name,obj.value]==expected\nprint('Matched base enum identity and value')\n"
+    ],
+    "uv": "0.8.22",
+    "protected": [
+      "pillow"
+    ],
+    "blocking": false,
+    "trials": [
+      {
+        "steps": [
+          "dionysus_app/UI_menus/chart_generator/create_chart_UI.py:92 ANTIALIAS → Resampling.LANCZOS"
+        ],
+        "changes": [],
+        "check": {
+          "exit": 0,
+          "error": "",
+          "passed": null,
+          "summary": "Matched base enum identity and value"
+        },
+        "diff": "--- a/dionysus_app/UI_menus/chart_generator/create_chart_UI.py\n+++ b/dionysus_app/UI_menus/chart_generator/create_chart_UI.py\n@@ -89,7 +89,7 @@\n \n     def create_image_widget(self) -> None:\n         self.full_chart_image = Image.open(self.image_path)\n-        self.display_sized_image = self.full_chart_image.resize((960, 540), Image.ANTIALIAS)\n+        self.display_sized_image = self.full_chart_image.resize((960, 540), Image.Resampling.LANCZOS)\n \n         self.display_image = ImageTk.PhotoImage(self.display_sized_image, master=self.master)\n         self.image_panel = tk.Label(self, image=self.display_image)\n",
+        "lock_sha256": "71f054027432dbaac911213d4464f26ddc1242f5bf7a5352014f12bbc8a77d4b"
+      }
+    ],
+    "verdict": "Repair verified for this check",
+    "limit": 7,
+    "no_dev": false,
+    "forward": true,
+    "changes": [
+      {
+        "name": "pillow",
+        "before": "9.5.0",
+        "after": "10.0.0",
+        "kind": "direct"
+      }
+    ],
+    "scope": "Dependency API only. No full application or project resolution. Installed enum identity and value at selected caller references.",
+    "sites": [
+      {
+        "file": "dionysus_app/UI_menus/chart_generator/create_chart_UI.py",
+        "line": 92,
+        "start": 82,
+        "end": 91,
+        "module": "PIL.Image",
+        "old": "ANTIALIAS",
+        "kind": "enum",
+        "new": "Resampling.LANCZOS",
+        "expected": [
+          "Resampling",
+          "LANCZOS",
+          1
+        ]
+      }
+    ],
+    "before": {
+      "python": "3.11.18",
+      "resolution": "Scoped resolution · pillow==9.5.0",
+      "profile": "--no-dev",
+      "lock_sha256": "e5cfbc2c5ee4c6a36746658c54f4ccf4817a665aa8b495a9fc5a70374e6a198a",
+      "check": {
+        "exit": 0,
+        "error": "",
+        "passed": null,
+        "summary": "Matched base enum identity and value"
+      }
+    },
+    "after": {
+      "python": "3.11.18",
+      "resolution": "Scoped resolution · pillow==10.0.0",
+      "profile": "--no-dev",
+      "lock_sha256": "71f054027432dbaac911213d4464f26ddc1242f5bf7a5352014f12bbc8a77d4b",
+      "check": {
+        "exit": 1,
+        "error": "has no attribute 'ANTIALIAS'",
+        "passed": null,
+        "summary": "AttributeError: module 'PIL.Image' has no attribute 'ANTIALIAS'"
+      }
+    },
+    "location": {
+      "file": "dionysus_app/UI_menus/chart_generator/create_chart_UI.py",
+      "line": 92,
+      "detail": "has no attribute 'ANTIALIAS'",
+      "chain": [
+        "pillow"
+      ],
+      "source": "self.display_sized_image = self.full_chart_image.resize((960, 540), Image.ANTIALIAS)"
+    },
+    "patch": "--- a/dionysus_app/UI_menus/chart_generator/create_chart_UI.py\n+++ b/dionysus_app/UI_menus/chart_generator/create_chart_UI.py\n@@ -89,7 +89,7 @@\n \n     def create_image_widget(self) -> None:\n         self.full_chart_image = Image.open(self.image_path)\n-        self.display_sized_image = self.full_chart_image.resize((960, 540), Image.ANTIALIAS)\n+        self.display_sized_image = self.full_chart_image.resize((960, 540), Image.Resampling.LANCZOS)\n \n         self.display_image = ImageTk.PhotoImage(self.display_sized_image, master=self.master)\n         self.image_panel = tk.Label(self, image=self.display_image)\n",
+    "seconds": 8.89,
+    "timeout": 80,
+    "architecture": "x86_64"
+  }
+}

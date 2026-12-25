@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "mode": "reknit review --api-changes (Docker linux/amd64, Python 3.11, --no-build wheels only)",
+  "totals": {
+    "original_prs": {"tested": 3, "repair_verified": 3, "incomplete": 0},
+    "unseen_prs": {"tested": 20, "repair_verified": 3, "incomplete": 17},
+    "combined": {"tested": 23, "repair_verified": 6, "incomplete": 17},
+    "false_alarms": 0
+  },
+  "sets": {
+    "original_3": {
+      "input": "evidence/non-cli-inputs.json",
+      "output_dir": "release/auto-final-v2",
+      "results": [
+        {"repo": "Flippchen/PorscheClassifierLambda", "number": 15, "package": "pillow", "verdict": "Repair verified for this check", "sites": 1, "trials": 1, "seconds": 16.44, "change": "utilities/prepare_images.py:73 ANTIALIAS -> Resampling.LANCZOS"},
+        {"repo": "Pfed-prog/casper_QR", "number": 37, "package": "pillow", "verdict": "Repair verified for this check", "sites": 2, "trials": 3, "seconds": 17.77, "change": "application.py:47,63 ANTIALIAS -> Resampling.LANCZOS"},
+        {"repo": "crate/crate-operator", "number": 752, "package": "pytest-asyncio", "verdict": "Repair verified for this check", "sites": 1, "trials": 1, "seconds": 20.64, "change": "tests/conftest.py:168 remove unused event_loop fixture"}
+      ]
+    },
+    "unseen_holdout": {
+      "input": "evidence/api-holdout.json",
+      "output_dir": "release/api-holdout",
+      "results": [
+        {"repo": "toonarmycaptain/dionysus", "number": 630, "package": "pillow", "verdict": "Repair verified for this check", "sites": 1, "trials": 1, "seconds": 39.67, "change": "dionysus_app/UI_menus/chart_generator/create_chart_UI.py:92 ANTIALIAS -> Resampling.LANCZOS"},
+        {"repo": "Hirugi/content_image_editor", "number": 9, "package": "pillow", "verdict": "Repair verified for this check", "sites": 1, "trials": 1, "seconds": 37.22, "change": "src/image_editor/image_editor.py:46 ANTIALIAS -> Resampling.LANCZOS"},
+        {"repo": "gabefreedman/img-resize", "number": 8, "package": "pillow", "verdict": "Incomplete", "reason": "pillow==6.2.0 has no usable wheels with --no-build on Python 3.11", "seconds": 9.06}
+      ]
+    },
+    "unseen_extension": {
+      "input": "evidence/api-extension.json",
+      "output_dir": "release/api-extension",
+      "results": [
+        {"repo": "FlaskGuys/Flask-Imagine", "number": 26, "package": "pillow", "verdict": "Incomplete", "reason": "pillow==8.3.2 has no usable wheels with --no-build on Python 3.11", "seconds": 10.25},
+        {"repo": "FriwiDev/new_testbed", "number": 10, "package": "pillow", "verdict": "Incomplete", "reason": "Pre-existing break: pillow 10.0.0 -> 10.1.0; Image.ANTIALIAS was already removed in 10.0.0", "seconds": 29.97},
+        {"repo": "Arshjeet-Singh/road-audit", "number": 45, "package": "pillow", "verdict": "Incomplete", "reason": "Unsupported removed method: utils/plots.py:92 self.font.getsize(label); models/common.py:544 ANTIALIAS is commented out", "seconds": 27.16}
+      ]
+    },
+    "unseen_batch2": {
+      "input": "evidence/api-batch2.json",
+      "output_dir": "release/api-batch2-v2",
+      "results": [
+        {"repo": "jowilf/starlette-admin-demo", "number": 92, "package": "pillow", "verdict": "Incomplete", "reason": "No PIL usages in Python files", "seconds": 13.66},
+        {"repo": "LeoTeto/RRMUSIC", "number": 3, "package": "pillow", "verdict": "Incomplete", "reason": "Stale target branch: base requirements.txt already pinned pillow==10.3.0 with unrelated downgrades", "seconds": 4.28},
+        {"repo": "aayushahu/jacksystem", "number": 13, "package": "pillow", "verdict": "Repair verified for this check", "sites": 2, "trials": 3, "seconds": 22.38, "change": "BrandrdXMusic/cplugin/welcome.py:86,92 ANTIALIAS -> Resampling.LANCZOS"},
+        {"repo": "mrxbroken011/XproMusic", "number": 5, "package": "pillow", "verdict": "Incomplete", "reason": "Stale target branch: base requirements.txt already pinned pillow==10.3.0 with unrelated downgrades", "seconds": 4.28},
+        {"repo": "Exios66/YiVal", "number": 52, "package": "pillow", "verdict": "Incomplete", "reason": "poetry.lock parsed and resolved in Docker; zero removed enum usages", "seconds": 21.81},
+        {"repo": "rottytooth/TriDither_AlternativePixelHistory", "number": 7, "package": "pillow", "verdict": "Incomplete", "reason": "Imports PIL.Image/ImageDraw/ImageOps; zero removed enum usages", "seconds": 13.98},
+        {"repo": "ArielMAJ/EdgeSimPy.Orch", "number": 29, "package": "pytest-asyncio", "verdict": "Incomplete", "reason": "poetry.lock parsed and resolved in Docker; zero unused event_loop fixture parameters", "seconds": 13.69},
+        {"repo": "mrrajibdey/pygoat", "number": 4, "package": "pillow", "verdict": "Incomplete", "reason": "Imports PIL.Image/ImageMath; zero removed enum usages", "seconds": 15.86}
+      ]
+    },
+    "unseen_batch3": {
+      "input": "evidence/api-batch3.json",
+      "output_dir": "release/api-batch3-baseline",
+      "results": [
+        {"repo": "mraniki/dxsp", "number": 794, "package": "pytest-asyncio", "verdict": "Incomplete", "reason": "Range specifier (~=1.0) without lockfile; zero event_loop usages", "seconds": 3.5},
+        {"repo": "MountainDash/nonebot-bison", "number": 892, "package": "pytest-asyncio", "verdict": "Incomplete", "reason": "uv.lock updated 3 pins (pytest-asyncio, pytest, backports-asyncio-runner); zero event_loop usages", "seconds": 4.3},
+        {"repo": "mytardis/mydata-python", "number": 666, "package": "pytest-asyncio", "verdict": "Incomplete", "reason": "Dependency conflict: pytest-asyncio==1.5.0 requires pytest>=8.4 vs pinned pytest==6.2.4", "seconds": 28.0},
+        {"repo": "asmodehn/aiokraken", "number": 1246, "package": "pytest-asyncio", "verdict": "Incomplete", "reason": "Pipfile manifest (exact pin support added after baseline); asyncio.get_event_loop() calls only", "seconds": 2.66},
+        {"repo": "inplat/aioapp-project-template", "number": 655, "package": "pytest-asyncio", "verdict": "Incomplete", "reason": "Dependency conflict: pytest-asyncio==1.5.0 requires pytest>=8.4 vs pinned pytest==3.6.1; defines custom event_loop fixture", "seconds": 11.56},
+        {"repo": "mlorentedev/kasa-provisioner", "number": 25, "package": "pytest-asyncio", "verdict": "Incomplete", "reason": "Range specifier (^1.0.0) without lockfile; zero event_loop usages", "seconds": 1.62}
+      ]
+    }
+  }
+}

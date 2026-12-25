@@ -1,0 +1,642 @@
+[
+  {
+    "requirement": "httpx>=0.22",
+    "package": "httpx",
+    "before": "0.27.0",
+    "head": "0.28.0",
+    "dependencies": [
+      "anyio==4.6.2.post1"
+    ],
+    "command": [
+      "python",
+      "-c",
+      "import starlette\nfrom pathlib import Path\nassert Path(starlette.__file__).resolve().is_relative_to(Path.cwd())\nfrom starlette.applications import Starlette\nfrom starlette.responses import JSONResponse\nfrom starlette.routing import Route\nfrom starlette.testclient import TestClient\nasync def health(request):\n    return JSONResponse({'ready': True})\nwith TestClient(Starlette(routes=[Route('/health',health)])) as client:\n    response=client.get('/health')\n    assert response.status_code==200 and response.json()=={'ready':True}\n    print('GET /health 200, JSON matched')"
+    ],
+    "protected": [],
+    "verdict": "Verified for this operation",
+    "runs": [
+      {
+        "phase": "baseline",
+        "version": "0.27.0",
+        "pins": {
+          "anyio": "4.6.2.post1",
+          "certifi": "2026.11.20",
+          "h11": "0.16.0",
+          "httpcore": "1.0.9",
+          "httpx": "0.27.0",
+          "idna": "3.22",
+          "sniffio": "1.3.1"
+        },
+        "python": "3.11.18",
+        "check": {
+          "exit": 0,
+          "error": "",
+          "passed": null,
+          "summary": "GET /health 200, JSON matched"
+        },
+        "output": "GET /health 200, JSON matched"
+      },
+      {
+        "phase": "upgrade",
+        "version": "0.28.0",
+        "pins": {
+          "anyio": "4.6.2.post1",
+          "certifi": "2026.11.20",
+          "h11": "0.16.0",
+          "httpcore": "1.0.9",
+          "httpx": "0.28.0",
+          "idna": "3.22",
+          "sniffio": "1.3.1"
+        },
+        "python": "3.11.18",
+        "check": {
+          "exit": 1,
+          "error": "TypeError: Client.__init__() got an unexpected keyword argument 'app'",
+          "passed": null,
+          "summary": "TypeError: Client.__init__() got an unexpected keyword argument 'app'"
+        },
+        "output": "Traceback (most recent call last):\n  File \"<string>\", line 10, in <module>\n  File \"starlette/testclient.py\", line 455, in __init__\n    super().__init__(\nTypeError: Client.__init__() got an unexpected keyword argument 'app'"
+      },
+      {
+        "phase": "candidate",
+        "version": "0.28.1",
+        "pins": {
+          "anyio": "4.6.2.post1",
+          "certifi": "2026.11.20",
+          "h11": "0.16.0",
+          "httpcore": "1.0.9",
+          "httpx": "0.28.1",
+          "idna": "3.22",
+          "sniffio": "1.3.1"
+        },
+        "python": "3.11.18",
+        "check": {
+          "exit": 1,
+          "error": "TypeError: Client.__init__() got an unexpected keyword argument 'app'",
+          "passed": null,
+          "summary": "TypeError: Client.__init__() got an unexpected keyword argument 'app'"
+        },
+        "output": "Traceback (most recent call last):\n  File \"<string>\", line 10, in <module>\n  File \"starlette/testclient.py\", line 455, in __init__\n    super().__init__(\nTypeError: Client.__init__() got an unexpected keyword argument 'app'"
+      },
+      {
+        "phase": "candidate",
+        "version": "0.27.2",
+        "pins": {
+          "anyio": "4.6.2.post1",
+          "certifi": "2026.11.20",
+          "h11": "0.16.0",
+          "httpcore": "1.0.9",
+          "httpx": "0.27.2",
+          "idna": "3.22",
+          "sniffio": "1.3.1"
+        },
+        "python": "3.11.18",
+        "check": {
+          "exit": 0,
+          "error": "",
+          "passed": null,
+          "summary": "GET /health 200, JSON matched"
+        },
+        "output": "GET /health 200, JSON matched"
+      }
+    ],
+    "repair": {
+      "name": "httpx",
+      "before": "0.28.0",
+      "after": "0.27.2",
+      "kind": "direct"
+    },
+    "limit": 6,
+    "location": {
+      "file": "starlette/testclient.py",
+      "line": 456,
+      "call_line": 455,
+      "detail": "TypeError: Client.__init__() got an unexpected keyword argument 'app'",
+      "keyword": "app",
+      "chain": [],
+      "versions": {},
+      "changed": [],
+      "dependency_frame": null,
+      "source": "app=self.app,"
+    },
+    "distance": 1,
+    "direction": "downgrade",
+    "seconds": 34.8,
+    "repo": "encode/starlette",
+    "commit": "7533b61a34f8b0dcb5fc35c717d458439f0baf18"
+  },
+  {
+    "requirement": "werkzeug>=2.2.2",
+    "package": "werkzeug",
+    "before": "2.3.6",
+    "head": "3.0.0",
+    "dependencies": [
+      "jinja2==3.1.6",
+      "itsdangerous==2.2.0",
+      "click==8.1.8",
+      "markupsafe==2.1.5"
+    ],
+    "command": [
+      "python",
+      "-c",
+      "import flask\nfrom pathlib import Path\nassert Path(flask.__file__).resolve().is_relative_to(Path.cwd())\napp=flask.Flask('health')\n@app.route('/health')\ndef health():\n    return {'ready':True}\nresponse=app.test_client().get('/health')\nassert response.status_code==200 and response.json=={'ready':True}\nprint('GET /health 200, JSON matched')"
+    ],
+    "protected": [],
+    "verdict": "Verified for this operation",
+    "runs": [
+      {
+        "phase": "baseline",
+        "version": "2.3.6",
+        "pins": {
+          "click": "8.1.8",
+          "itsdangerous": "2.2.0",
+          "jinja2": "3.1.6",
+          "markupsafe": "2.1.5",
+          "werkzeug": "2.3.6"
+        },
+        "python": "3.11.18",
+        "check": {
+          "exit": 0,
+          "error": "",
+          "passed": null,
+          "summary": "GET /health 200, JSON matched"
+        },
+        "output": "GET /health 200, JSON matched"
+      },
+      {
+        "phase": "upgrade",
+        "version": "3.0.0",
+        "pins": {
+          "click": "8.1.8",
+          "itsdangerous": "2.2.0",
+          "jinja2": "3.1.6",
+          "markupsafe": "2.1.5",
+          "werkzeug": "3.0.0"
+        },
+        "python": "3.11.18",
+        "check": {
+          "exit": 1,
+          "error": "ImportError: cannot import name 'url_quote' from 'werkzeug.urls' (/env/lib/python3.11/site-packages/werkzeug/urls.py)",
+          "passed": null,
+          "summary": "ImportError: cannot import name 'url_quote' from 'werkzeug.urls' (/env/lib/python3.11/site-packages/werkzeug/urls.py)"
+        },
+        "output": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"src/flask/__init__.py\", line 5, in <module>\n    from .app import Flask as Flask\n  File \"src/flask/app.py\", line 30, in <module>\n    from werkzeug.urls import url_quote\nImportError: cannot import name 'url_quote' from 'werkzeug.urls' (/env/lib/python3.11/site-packages/werkzeug/urls.py)"
+      },
+      {
+        "phase": "candidate",
+        "version": "3.0.1",
+        "pins": {
+          "click": "8.1.8",
+          "itsdangerous": "2.2.0",
+          "jinja2": "3.1.6",
+          "markupsafe": "2.1.5",
+          "werkzeug": "3.0.1"
+        },
+        "python": "3.11.18",
+        "check": {
+          "exit": 1,
+          "error": "ImportError: cannot import name 'url_quote' from 'werkzeug.urls' (/env/lib/python3.11/site-packages/werkzeug/urls.py)",
+          "passed": null,
+          "summary": "ImportError: cannot import name 'url_quote' from 'werkzeug.urls' (/env/lib/python3.11/site-packages/werkzeug/urls.py)"
+        },
+        "output": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"src/flask/__init__.py\", line 5, in <module>\n    from .app import Flask as Flask\n  File \"src/flask/app.py\", line 30, in <module>\n    from werkzeug.urls import url_quote\nImportError: cannot import name 'url_quote' from 'werkzeug.urls' (/env/lib/python3.11/site-packages/werkzeug/urls.py)"
+      },
+      {
+        "phase": "candidate",
+        "version": "2.3.8",
+        "pins": {
+          "click": "8.1.8",
+          "itsdangerous": "2.2.0",
+          "jinja2": "3.1.6",
+          "markupsafe": "2.1.5",
+          "werkzeug": "2.3.8"
+        },
+        "python": "3.11.18",
+        "check": {
+          "exit": 0,
+          "error": "",
+          "passed": null,
+          "summary": "GET /health 200, JSON matched"
+        },
+        "output": "GET /health 200, JSON matched"
+      }
+    ],
+    "repair": {
+      "name": "werkzeug",
+      "before": "3.0.0",
+      "after": "2.3.8",
+      "kind": "direct"
+    },
+    "limit": 6,
+    "location": {
+      "file": "src/flask/app.py",
+      "line": 30,
+      "call_line": 30,
+      "symbol": "werkzeug.urls.url_quote",
+      "detail": "url_quote is absent from werkzeug.urls.",
+      "keyword": null,
+      "chain": [
+        "werkzeug"
+      ],
+      "versions": {
+        "werkzeug": "3.0.0"
+      },
+      "changed": [
+        "werkzeug"
+      ]
+    },
+    "distance": 1,
+    "direction": "downgrade",
+    "seconds": 39.78,
+    "repo": "pallets/flask",
+    "commit": "a1c478bc93d3dc018a6e7a1ba3cf5409553c9df3"
+  },
+  {
+    "requirement": "urllib3>=1.21.1,<3",
+    "package": "urllib3",
+    "before": "1.26.16",
+    "head": "2.0.2",
+    "dependencies": [
+      "requests==2.31.0"
+    ],
+    "command": [
+      "python",
+      "-c",
+      "import requests_toolbelt\nfrom pathlib import Path\nassert Path(requests_toolbelt.__file__).resolve().is_relative_to(Path.cwd())\nfrom requests_toolbelt.multipart.encoder import MultipartEncoder\nbody = MultipartEncoder(fields={'name':'reknit'},boundary='fixed').to_string()\nassert b'name=\"name\"' in body and b'reknit' in body\nprint('multipart field encoded')"
+    ],
+    "protected": [],
+    "verdict": "Verified for this operation",
+    "runs": [
+      {
+        "phase": "baseline",
+        "version": "1.26.16",
+        "pins": {
+          "certifi": "2026.11.20",
+          "charset-normalizer": "3.5.3",
+          "idna": "3.22",
+          "requests": "2.31.0",
+          "urllib3": "1.26.16"
+        },
+        "python": "3.11.18",
+        "check": {
+          "exit": 0,
+          "error": "",
+          "passed": null,
+          "summary": "multipart field encoded"
+        },
+        "output": "multipart field encoded"
+      },
+      {
+        "phase": "upgrade",
+        "version": "2.0.2",
+        "pins": {
+          "certifi": "2026.11.20",
+          "charset-normalizer": "3.5.3",
+          "idna": "3.22",
+          "requests": "2.31.0",
+          "urllib3": "2.0.2"
+        },
+        "python": "3.11.18",
+        "check": {
+          "exit": 1,
+          "error": "ImportError: cannot import name 'appengine' from 'urllib3.contrib' (/env/lib/python3.11/site-packages/urllib3/contrib/__init__.py)",
+          "passed": null,
+          "summary": "ImportError: cannot import name 'appengine' from 'urllib3.contrib' (/env/lib/python3.11/site-packages/urllib3/contrib/__init__.py)"
+        },
+        "output": "Traceback (most recent call last):\n  File \"requests_toolbelt/_compat.py\", line 48, in <module>\n    from requests.packages.urllib3.contrib import appengine as gaecontrib\nImportError: cannot import name 'appengine' from 'requests.packages.urllib3.contrib' (/env/lib/python3.11/site-packages/urllib3/contrib/__init__.py)\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"requests_toolbelt/__init__.py\", line 12, in <module>\n    from .adapters import SSLAdapter, SourceAddressAdapter\n  File \"requests_toolbelt/adapters/__init__.py\", line 12, in <module>\n    from .ssl import SSLAdapter\n  File \"requests_toolbelt/adapters/ssl.py\", line 16, in <module>\n    from .._compat import poolmanager\n  File \"requests_toolbelt/_compat.py\", line 50, in <module>\n    from urllib3.contrib import appengine as gaecontrib\nImportError: cannot import name 'appengine' from 'urllib3.contrib' (/env/lib/python3.11/site-packages/urllib3/contrib/__init__.py)"
+      },
+      {
+        "phase": "candidate",
+        "version": "2.0.3",
+        "pins": {
+          "certifi": "2026.11.20",
+          "charset-normalizer": "3.5.3",
+          "idna": "3.22",
+          "requests": "2.31.0",
+          "urllib3": "2.0.3"
+        },
+        "python": "3.11.18",
+        "check": {
+          "exit": 1,
+          "error": "ImportError: cannot import name 'appengine' from 'urllib3.contrib' (/env/lib/python3.11/site-packages/urllib3/contrib/__init__.py)",
+          "passed": null,
+          "summary": "ImportError: cannot import name 'appengine' from 'urllib3.contrib' (/env/lib/python3.11/site-packages/urllib3/contrib/__init__.py)"
+        },
+        "output": "Traceback (most recent call last):\n  File \"requests_toolbelt/_compat.py\", line 48, in <module>\n    from requests.packages.urllib3.contrib import appengine as gaecontrib\nImportError: cannot import name 'appengine' from 'requests.packages.urllib3.contrib' (/env/lib/python3.11/site-packages/urllib3/contrib/__init__.py)\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"requests_toolbelt/__init__.py\", line 12, in <module>\n    from .adapters import SSLAdapter, SourceAddressAdapter\n  File \"requests_toolbelt/adapters/__init__.py\", line 12, in <module>\n    from .ssl import SSLAdapter\n  File \"requests_toolbelt/adapters/ssl.py\", line 16, in <module>\n    from .._compat import poolmanager\n  File \"requests_toolbelt/_compat.py\", line 50, in <module>\n    from urllib3.contrib import appengine as gaecontrib\nImportError: cannot import name 'appengine' from 'urllib3.contrib' (/env/lib/python3.11/site-packages/urllib3/contrib/__init__.py)"
+      },
+      {
+        "phase": "candidate",
+        "version": "1.26.20",
+        "pins": {
+          "certifi": "2026.11.20",
+          "charset-normalizer": "3.5.3",
+          "idna": "3.22",
+          "requests": "2.31.0",
+          "urllib3": "1.26.20"
+        },
+        "python": "3.11.18",
+        "check": {
+          "exit": 0,
+          "error": "",
+          "passed": null,
+          "summary": "multipart field encoded"
+        },
+        "output": "multipart field encoded"
+      }
+    ],
+    "repair": {
+      "name": "urllib3",
+      "before": "2.0.2",
+      "after": "1.26.20",
+      "kind": "direct"
+    },
+    "limit": 6,
+    "location": {
+      "file": "requests_toolbelt/_compat.py",
+      "line": 50,
+      "call_line": 50,
+      "detail": "ImportError: cannot import name 'appengine' from 'urllib3.contrib' (/env/lib/python3.11/site-packages/urllib3/contrib/__init__.py)",
+      "keyword": null,
+      "chain": [],
+      "versions": {},
+      "changed": [],
+      "dependency_frame": null,
+      "source": "from urllib3.contrib import appengine as gaecontrib"
+    },
+    "distance": 1,
+    "direction": "downgrade",
+    "seconds": 34.45,
+    "repo": "requests/toolbelt",
+    "commit": "9e5ef799346379a6d77f0bc6626bd54d5cdc03a7"
+  },
+  {
+    "requirement": "sqlalchemy>=0.8.0",
+    "package": "sqlalchemy",
+    "before": "1.4.46",
+    "head": "2.0.0",
+    "dependencies": [
+      "flask==2.2.5",
+      "werkzeug==2.3.8",
+      "typing-extensions==4.12.2"
+    ],
+    "command": [
+      "python",
+      "-c",
+      "from flask import Flask\nimport flask_sqlalchemy\nfrom pathlib import Path\nassert Path(flask_sqlalchemy.__file__).resolve().is_relative_to(Path.cwd())\napp=Flask('example')\napp.config['SQLALCHEMY_DATABASE_URI']='sqlite://'\ndb=flask_sqlalchemy.SQLAlchemy(app)\nwith app.app_context():\n    assert db.session.execute(db.text('SELECT 21*2')).scalar()==42\n    print('SQLite returned 42')"
+    ],
+    "protected": [],
+    "verdict": "Verified for this operation",
+    "runs": [
+      {
+        "phase": "baseline",
+        "version": "1.4.46",
+        "pins": {
+          "click": "8.5.1",
+          "flask": "2.2.5",
+          "greenlet": "3.5.6",
+          "itsdangerous": "2.2.0",
+          "jinja2": "3.1.6",
+          "markupsafe": "3.0.4",
+          "sqlalchemy": "1.4.46",
+          "typing-extensions": "4.12.2",
+          "werkzeug": "2.3.8"
+        },
+        "python": "3.11.18",
+        "check": {
+          "exit": 0,
+          "error": "",
+          "passed": null,
+          "summary": "SQLite returned 42"
+        },
+        "output": "flask_sqlalchemy/__init__.py:872: FSADeprecationWarning: SQLALCHEMY_TRACK_MODIFICATIONS adds significant overhead and will be disabled by default in the future.  Set it to True or False to suppress this warning.\n  warnings.warn(FSADeprecationWarning(\nSQLite returned 42"
+      },
+      {
+        "phase": "upgrade",
+        "version": "2.0.0",
+        "pins": {
+          "click": "8.5.1",
+          "flask": "2.2.5",
+          "greenlet": "3.5.6",
+          "itsdangerous": "2.2.0",
+          "jinja2": "3.1.6",
+          "markupsafe": "3.0.4",
+          "sqlalchemy": "2.0.0",
+          "typing-extensions": "4.12.2",
+          "werkzeug": "2.3.8"
+        },
+        "python": "3.11.18",
+        "check": {
+          "exit": 1,
+          "error": "AttributeError: module 'sqlalchemy' has no attribute '__all__'. Did you mean: '__file__'?",
+          "passed": null,
+          "summary": "AttributeError: module 'sqlalchemy' has no attribute '__all__'. Did you mean: '__file__'?"
+        },
+        "output": "Traceback (most recent call last):\n  File \"<string>\", line 7, in <module>\n  File \"flask_sqlalchemy/__init__.py\", line 758, in __init__\n    _include_sqlalchemy(self, query_class)\n  File \"flask_sqlalchemy/__init__.py\", line 112, in _include_sqlalchemy\n    for key in module.__all__:\n               ^^^^^^^^^^^^^^\nAttributeError: module 'sqlalchemy' has no attribute '__all__'. Did you mean: '__file__'?"
+      },
+      {
+        "phase": "candidate",
+        "version": "2.0.1",
+        "pins": {
+          "click": "8.5.1",
+          "flask": "2.2.5",
+          "greenlet": "3.5.6",
+          "itsdangerous": "2.2.0",
+          "jinja2": "3.1.6",
+          "markupsafe": "3.0.4",
+          "sqlalchemy": "2.0.1",
+          "typing-extensions": "4.12.2",
+          "werkzeug": "2.3.8"
+        },
+        "python": "3.11.18",
+        "check": {
+          "exit": 1,
+          "error": "AttributeError: module 'sqlalchemy' has no attribute '__all__'. Did you mean: '__file__'?",
+          "passed": null,
+          "summary": "AttributeError: module 'sqlalchemy' has no attribute '__all__'. Did you mean: '__file__'?"
+        },
+        "output": "Traceback (most recent call last):\n  File \"<string>\", line 7, in <module>\n  File \"flask_sqlalchemy/__init__.py\", line 758, in __init__\n    _include_sqlalchemy(self, query_class)\n  File \"flask_sqlalchemy/__init__.py\", line 112, in _include_sqlalchemy\n    for key in module.__all__:\n               ^^^^^^^^^^^^^^\nAttributeError: module 'sqlalchemy' has no attribute '__all__'. Did you mean: '__file__'?"
+      },
+      {
+        "phase": "candidate",
+        "version": "1.4.54",
+        "pins": {
+          "click": "8.5.1",
+          "flask": "2.2.5",
+          "greenlet": "3.5.6",
+          "itsdangerous": "2.2.0",
+          "jinja2": "3.1.6",
+          "markupsafe": "3.0.4",
+          "sqlalchemy": "1.4.54",
+          "typing-extensions": "4.12.2",
+          "werkzeug": "2.3.8"
+        },
+        "python": "3.11.18",
+        "check": {
+          "exit": 0,
+          "error": "",
+          "passed": null,
+          "summary": "SQLite returned 42"
+        },
+        "output": "flask_sqlalchemy/__init__.py:872: FSADeprecationWarning: SQLALCHEMY_TRACK_MODIFICATIONS adds significant overhead and will be disabled by default in the future.  Set it to True or False to suppress this warning.\n  warnings.warn(FSADeprecationWarning(\nSQLite returned 42"
+      }
+    ],
+    "repair": {
+      "name": "sqlalchemy",
+      "before": "2.0.0",
+      "after": "1.4.54",
+      "kind": "direct"
+    },
+    "limit": 6,
+    "location": {
+      "file": "flask_sqlalchemy/__init__.py",
+      "line": 112,
+      "call_line": 112,
+      "detail": "AttributeError: module 'sqlalchemy' has no attribute '__all__'. Did you mean: '__file__'?",
+      "keyword": null,
+      "chain": [],
+      "versions": {},
+      "changed": [],
+      "dependency_frame": null,
+      "source": "for key in module.__all__:"
+    },
+    "distance": 1,
+    "direction": "downgrade",
+    "seconds": 49.17,
+    "repo": "pallets-eco/flask-sqlalchemy",
+    "commit": "da0e0df80cc368d95dc5a118ce857cead172aded"
+  },
+  {
+    "requirement": "click>=8.0.0",
+    "package": "click",
+    "before": "8.1.7",
+    "head": "8.2.0",
+    "dependencies": [
+      "rich==13.9.4",
+      "shellingham==1.5.4",
+      "typing-extensions==4.12.2"
+    ],
+    "command": [
+      "python",
+      "-c",
+      "import typer\nfrom pathlib import Path\nassert Path(typer.__file__).resolve().is_relative_to(Path.cwd())\nfrom typer.testing import CliRunner\napp=typer.Typer()\n@app.command()\ndef greet(name:str='world'):\n    print('Hello',name)\nresponse=CliRunner().invoke(app,['--help'],catch_exceptions=False)\nassert response.exit_code==0 and 'Usage' in response.stdout\nassert 'Hello world' in CliRunner().invoke(app,[]).stdout\nprint('Help and invocation passed')"
+    ],
+    "protected": [],
+    "verdict": "Verified for this operation",
+    "runs": [
+      {
+        "phase": "baseline",
+        "version": "8.1.7",
+        "pins": {
+          "click": "8.1.7",
+          "markdown-it-py": "4.4.0",
+          "mdurl": "0.1.2",
+          "pygments": "2.21.1",
+          "rich": "13.9.4",
+          "shellingham": "1.5.4",
+          "typing-extensions": "4.12.2"
+        },
+        "python": "3.11.18",
+        "check": {
+          "exit": 0,
+          "error": "",
+          "passed": null,
+          "summary": "Help and invocation passed"
+        },
+        "output": "Help and invocation passed"
+      },
+      {
+        "phase": "upgrade",
+        "version": "8.2.0",
+        "pins": {
+          "click": "8.2.0",
+          "markdown-it-py": "4.4.0",
+          "mdurl": "0.1.2",
+          "pygments": "2.21.1",
+          "rich": "13.9.4",
+          "shellingham": "1.5.4",
+          "typing-extensions": "4.12.2"
+        },
+        "python": "3.11.18",
+        "check": {
+          "exit": 1,
+          "error": "TypeError: Parameter.make_metavar() missing 1 required positional argument: 'ctx'",
+          "passed": null,
+          "summary": "TypeError: Parameter.make_metavar() missing 1 required positional argument: 'ctx'"
+        },
+        "output": ".11/site-packages/click/core.py\", line 1197, in parse_args\n    value, args = param.handle_parse_result(ctx, opts, args)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/env/lib/python3.11/site-packages/click/core.py\", line 2416, in handle_parse_result\n    value = self.process_value(ctx, value)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/env/lib/python3.11/site-packages/click/core.py\", line 2355, in process_value\n    value = self.callback(ctx, self, value)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/env/lib/python3.11/site-packages/click/decorators.py\", line 539, in show_help\n    echo(ctx.get_help(), color=ctx.color)\n         ^^^^^^^^^^^^^^\n  File \"/env/lib/python3.11/site-packages/click/core.py\", line 730, in get_help\n    return self.command.get_help(self)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/env/lib/python3.11/site-packages/click/core.py\", line 1064, in get_help\n    self.format_help(ctx, formatter)\n  File \"typer/core.py\", line 691, in format_help\n    return rich_utils.rich_format_help(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"typer/rich_utils.py\", line 614, in rich_format_help\n    _print_options_panel(\n  File \"typer/rich_utils.py\", line 373, in _print_options_panel\n    metavar_str = param.make_metavar()\n                  ^^^^^^^^^^^^^^^^^^^^\nTypeError: Parameter.make_metavar() missing 1 required positional argument: 'ctx'"
+      },
+      {
+        "phase": "candidate",
+        "version": "8.2.1",
+        "pins": {
+          "click": "8.2.1",
+          "markdown-it-py": "4.4.0",
+          "mdurl": "0.1.2",
+          "pygments": "2.21.1",
+          "rich": "13.9.4",
+          "shellingham": "1.5.4",
+          "typing-extensions": "4.12.2"
+        },
+        "python": "3.11.18",
+        "check": {
+          "exit": 1,
+          "error": "TypeError: Parameter.make_metavar() missing 1 required positional argument: 'ctx'",
+          "passed": null,
+          "summary": "TypeError: Parameter.make_metavar() missing 1 required positional argument: 'ctx'"
+        },
+        "output": ".11/site-packages/click/core.py\", line 1197, in parse_args\n    value, args = param.handle_parse_result(ctx, opts, args)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/env/lib/python3.11/site-packages/click/core.py\", line 2416, in handle_parse_result\n    value = self.process_value(ctx, value)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/env/lib/python3.11/site-packages/click/core.py\", line 2355, in process_value\n    value = self.callback(ctx, self, value)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/env/lib/python3.11/site-packages/click/decorators.py\", line 539, in show_help\n    echo(ctx.get_help(), color=ctx.color)\n         ^^^^^^^^^^^^^^\n  File \"/env/lib/python3.11/site-packages/click/core.py\", line 730, in get_help\n    return self.command.get_help(self)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/env/lib/python3.11/site-packages/click/core.py\", line 1064, in get_help\n    self.format_help(ctx, formatter)\n  File \"typer/core.py\", line 691, in format_help\n    return rich_utils.rich_format_help(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"typer/rich_utils.py\", line 614, in rich_format_help\n    _print_options_panel(\n  File \"typer/rich_utils.py\", line 373, in _print_options_panel\n    metavar_str = param.make_metavar()\n                  ^^^^^^^^^^^^^^^^^^^^\nTypeError: Parameter.make_metavar() missing 1 required positional argument: 'ctx'"
+      },
+      {
+        "phase": "candidate",
+        "version": "8.1.8",
+        "pins": {
+          "click": "8.1.8",
+          "markdown-it-py": "4.4.0",
+          "mdurl": "0.1.2",
+          "pygments": "2.21.1",
+          "rich": "13.9.4",
+          "shellingham": "1.5.4",
+          "typing-extensions": "4.12.2"
+        },
+        "python": "3.11.18",
+        "check": {
+          "exit": 0,
+          "error": "",
+          "passed": null,
+          "summary": "Help and invocation passed"
+        },
+        "output": "Help and invocation passed"
+      }
+    ],
+    "repair": {
+      "name": "click",
+      "before": "8.2.0",
+      "after": "8.1.8",
+      "kind": "direct"
+    },
+    "limit": 6,
+    "location": {
+      "file": "typer/rich_utils.py",
+      "line": 373,
+      "call_line": 373,
+      "detail": "TypeError: Parameter.make_metavar() missing 1 required positional argument: 'ctx'",
+      "keyword": null,
+      "chain": [
+        "click"
+      ],
+      "versions": {
+        "click": "8.2.0"
+      },
+      "changed": [
+        "click"
+      ],
+      "dependency_frame": "click/core.py:1064",
+      "source": "metavar_str = param.make_metavar()"
+    },
+    "distance": 1,
+    "direction": "downgrade",
+    "seconds": 58.2,
+    "repo": "fastapi/typer",
+    "commit": "38d1873c80571fb07b5597a7a443086085bdbc27"
+  }
+]

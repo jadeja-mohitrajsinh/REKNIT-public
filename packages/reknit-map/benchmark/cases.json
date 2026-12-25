@@ -1,0 +1,5 @@
+[
+ {"repo":"pallets/flask","sha":"7fff56f5172c48b6f3aedf17ee14ef5c2533dfd1","test":"tests/test_helpers.py","tasks":[["get_debug_flag","src/flask/helpers.py",27,"src/flask/app.py",628],["get_root_path","src/flask/helpers.py",570,"src/flask/sansio/scaffold.py",96]]},
+ {"repo":"expressjs/express","sha":"cd7d4397c398a3f3ecadeaf9ef6ac1377bd414c4","test":"test/utils.js","tasks":[["compileETag","lib/utils.js",128,"lib/application.js",365],["normalizeType","lib/utils.js",59,"lib/response.js",588]]},
+ {"repo":"sindresorhus/ky","sha":"f9a9f3889752d033f06335868fc44877fca04953","test":"test/retry.ts","tasks":[["normalizeRetryOptions","source/utils/normalize.ts",24,"source/core/Ky.ts",141],["findUnknownOptions","source/utils/options.ts",3,"source/core/Ky.ts",301]]}
+]

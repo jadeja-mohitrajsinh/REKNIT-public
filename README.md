@@ -1,0 +1,39 @@
+# REKNIT
+
+[Live dashboard](https://reknit.amplify.app/) · [Walkthrough](https://reknit.amplify.app/walkthrough.mp4) · [Five application checks](https://reknit.amplify.app/repairs.html) · [Report](public/project-report.md)
+
+A Python maintainer reviewing a dependency PR needs to know which call failed, what changed and whether a smaller patch restores the operation. REKNIT compares the merge base with the PR head, traces the exception, searches a bounded set of candidates and reruns the same operation. Each verdict applies only to the named check.
+
+![REKNIT MAP](docs/images/impact.png)
+
+## Try without an account
+
+Open [exchange-changelog #104](https://reknit.amplify.app/?example=104). Follow the traceback from the CLI into Typer, switch from PR head to verified repair and inspect the patch. Open MAP, search for typer and follow a caller. Static connections suggest tests. They do not establish that a test passed.
+
+To run a fresh public review select CLI help and load the example PR. Keep Click protected and choose Run on AWS. Check only repositories you trust. The review runs third-party code in temporary offline containers. It uses limited AWS compute and produces a short-lived report. Try a saved example if the queue is busy.
+
+## Run locally
+
+Use Node 24, Python 3.12 and Docker with Linux containers. From the repository root, in a new Python virtual environment, run
+
+```sh
+python -m pip install .
+python tools/check_boundary.py
+python tools/check_pr.py
+npm ci
+npm run build
+npm run preview
+```
+
+Open the printed URL and append `/?example=104`. Saved examples, the impact graph and the recorded upgrade experiments work without credentials. Live AWS jobs and GitHub sign-in require a separately provisioned backend, an allowed origin and deployment-specific settings. The public site provides the hosted integration. Never embed a client secret in the frontend.
+
+For an independent Docker replay run `python tools/verify_families.py`. See [operation inputs and interpretation](docs/OPERATION-CHECKS.md). This downloads five public commits and builds temporary environments. Results depend on wheel availability. Protected dependencies stay fixed. Older versions may carry security or maintenance risks.
+
+## Architecture
+
+- [Python core](snippetcompat) powers PR comparison, traceback location, dependency search and application checks.
+- [REKNIT MAP](packages/reknit-map) provides source indexing, MCP and editor tools. Run `npm --prefix packages/reknit-map ci` and `npm --prefix packages/reknit-map test` to compile and test it.
+- [Web dashboard](web) runs on AWS Amplify. [API broker and CodeBuild worker](cloud) handle temporary reviews. GitHub source is pinned by commit. The index and test operations run without network access. Dependency resolution uses the network.
+- [Amplify workflow evidence](evidence/amplify-skill.md) and [study protocol](docs/MAINTAINER-PILOT.md).
+
+This is a source-only release with its own Git history. Credentials, developer environments, generated npm archives and account-specific infrastructure provisioning are excluded.

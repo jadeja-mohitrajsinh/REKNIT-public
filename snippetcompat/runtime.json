@@ -1,0 +1,96 @@
+[
+  {
+    "caller": "starlette",
+    "caller_version": "0.36.3",
+    "httpx": "0.28.0",
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "checks": {
+      "In-process TestClient request": {
+        "outcome": "fail",
+        "error": "TypeError",
+        "detail": "Client.__init__() got an unexpected keyword argument 'app'"
+      }
+    }
+  },
+  {
+    "caller": "starlette",
+    "caller_version": "0.37.2",
+    "httpx": "0.28.0",
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "checks": {
+      "In-process TestClient request": {
+        "outcome": "pass",
+        "result": "GET /ping → 200 ok"
+      }
+    }
+  },
+  {
+    "caller": "starlette",
+    "caller_version": "0.36.3",
+    "httpx": "0.27.2",
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "checks": {
+      "In-process TestClient request": {
+        "outcome": "pass",
+        "result": "GET /ping → 200 ok"
+      }
+    }
+  },
+  {
+    "caller": "anthropic",
+    "caller_version": "0.39.0",
+    "httpx": "0.28.0",
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "checks": {
+      "Anthropic default client construction": {
+        "outcome": "fail",
+        "error": "TypeError",
+        "detail": "Client.__init__() got an unexpected keyword argument 'proxies'"
+      },
+      "SyncAPIClient explicit proxy construction": {
+        "outcome": "fail",
+        "error": "TypeError",
+        "detail": "Client.__init__() got an unexpected keyword argument 'proxies'"
+      }
+    }
+  },
+  {
+    "caller": "anthropic",
+    "caller_version": "0.40.0",
+    "httpx": "0.28.0",
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "checks": {
+      "Anthropic default client construction": {
+        "outcome": "pass",
+        "result": "Anthropic"
+      },
+      "SyncAPIClient explicit proxy construction": {
+        "outcome": "fail",
+        "error": "TypeError",
+        "detail": "Client.__init__() got an unexpected keyword argument 'proxies'"
+      }
+    }
+  },
+  {
+    "caller": "anthropic",
+    "caller_version": "0.39.0",
+    "httpx": "0.27.2",
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "checks": {
+      "Anthropic default client construction": {
+        "outcome": "pass",
+        "result": "Anthropic"
+      },
+      "SyncAPIClient explicit proxy construction": {
+        "outcome": "pass",
+        "result": "SyncAPIClient"
+      }
+    }
+  }
+]

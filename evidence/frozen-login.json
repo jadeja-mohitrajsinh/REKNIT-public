@@ -1,0 +1,1209 @@
+{
+  "source": "https://raw.githubusercontent.com/maxcountryman/flask-login/0.5.0/flask_login/utils.py",
+  "issue": "https://github.com/OctoPrint/OctoPrint/issues/4477",
+  "sha256": "6271a0c13195ebce3b93560e432ea56a903d1ddf0c11361529cbe1beee1bb2c6",
+  "package": "Werkzeug",
+  "fixed_inputs": [],
+  "scanner_tree": "740e48c7ae39d35ad0c3fb94bc463e3b5bbc3daa",
+  "frozen_at": "21f77e3",
+  "python": "3.9",
+  "probe": "from werkzeug.security import safe_str_cmp; print('import passed')",
+  "2.1.0": {
+    "summary": {
+      "issues": 2,
+      "unknown": 30,
+      "matched": 6
+    },
+    "checks": [
+      {
+        "file": "utils.py",
+        "line": 12,
+        "column": 28,
+        "kind": "import",
+        "symbol": "werkzeug.local.LocalProxy",
+        "baseline": {
+          "status": "Import present",
+          "detail": "Static binding found.",
+          "reason": "binding_found",
+          "evidence": [
+            {
+              "package": "Werkzeug",
+              "version": "2.1.0",
+              "path": "werkzeug/local.py",
+              "line": 340
+            }
+          ],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 13,
+        "column": 31,
+        "kind": "import",
+        "symbol": "werkzeug.security.safe_str_cmp",
+        "baseline": {
+          "status": "Import missing",
+          "detail": "safe_str_cmp is absent from werkzeug.security.",
+          "reason": "no_static_export",
+          "evidence": [
+            {
+              "package": "Werkzeug",
+              "version": "2.1.0",
+              "path": "werkzeug/security.py",
+              "line": null
+            }
+          ],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 14,
+        "column": 27,
+        "kind": "import",
+        "symbol": "werkzeug.urls.url_decode",
+        "baseline": {
+          "status": "Import present",
+          "detail": "Static binding found.",
+          "reason": "binding_found",
+          "evidence": [
+            {
+              "package": "Werkzeug",
+              "version": "2.1.0",
+              "path": "werkzeug/urls.py",
+              "line": 819
+            }
+          ],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 14,
+        "column": 39,
+        "kind": "import",
+        "symbol": "werkzeug.urls.url_encode",
+        "baseline": {
+          "status": "Import present",
+          "detail": "Static binding found.",
+          "reason": "binding_found",
+          "evidence": [
+            {
+              "package": "Werkzeug",
+              "version": "2.1.0",
+              "path": "werkzeug/urls.py",
+              "line": 931
+            }
+          ],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 16,
+        "column": 20,
+        "kind": "import",
+        "symbol": "flask._request_ctx_stack",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 16,
+        "column": 40,
+        "kind": "import",
+        "symbol": "flask.current_app",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 16,
+        "column": 53,
+        "kind": "import",
+        "symbol": "flask.request",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 16,
+        "column": 62,
+        "kind": "import",
+        "symbol": "flask.session",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 16,
+        "column": 71,
+        "kind": "import",
+        "symbol": "flask.url_for",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 17,
+        "column": 20,
+        "kind": "import",
+        "symbol": "flask.has_request_context",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 26,
+        "column": 16,
+        "kind": "call",
+        "symbol": "werkzeug.local.LocalProxy",
+        "baseline": {
+          "status": "Signature accepts",
+          "detail": "Explicit arguments bind to this signature.",
+          "reason": "arguments_bound",
+          "evidence": [
+            {
+              "package": "Werkzeug",
+              "version": "2.1.0",
+              "path": "werkzeug/local.py",
+              "line": 388
+            }
+          ],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 63,
+        "column": 8,
+        "kind": "call",
+        "symbol": "werkzeug.security.safe_str_cmp",
+        "baseline": {
+          "status": "Import missing",
+          "detail": "safe_str_cmp is absent from werkzeug.security.",
+          "reason": "no_static_export",
+          "evidence": [
+            {
+              "package": "Werkzeug",
+              "version": "2.1.0",
+              "path": "werkzeug/security.py",
+              "line": null
+            }
+          ],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 97,
+        "column": 16,
+        "kind": "call",
+        "symbol": "flask.url_for",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 126,
+        "column": 10,
+        "kind": "call",
+        "symbol": "werkzeug.urls.url_decode",
+        "baseline": {
+          "status": "Signature accepts",
+          "detail": "Explicit arguments bind to this signature.",
+          "reason": "arguments_bound",
+          "evidence": [
+            {
+              "package": "Werkzeug",
+              "version": "2.1.0",
+              "path": "werkzeug/urls.py",
+              "line": 819
+            }
+          ],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 128,
+        "column": 14,
+        "kind": "call",
+        "symbol": "flask.current_app.config.get",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.current_app.config. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 131,
+        "column": 50,
+        "kind": "call",
+        "symbol": "werkzeug.urls.url_encode",
+        "baseline": {
+          "status": "Signature accepts",
+          "detail": "Explicit arguments bind to this signature.",
+          "reason": "arguments_bound",
+          "evidence": [
+            {
+              "package": "Werkzeug",
+              "version": "2.1.0",
+              "path": "werkzeug/urls.py",
+              "line": 931
+            }
+          ],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 139,
+        "column": 12,
+        "kind": "call",
+        "symbol": "flask.session.get",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.session. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 172,
+        "column": 22,
+        "kind": "call",
+        "symbol": "flask.current_app.login_manager._session_identifier_generator",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.current_app.login_manager. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 187,
+        "column": 5,
+        "kind": "call",
+        "symbol": "flask.current_app.login_manager._update_request_context_with_user",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.current_app.login_manager. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 188,
+        "column": 25,
+        "kind": "call",
+        "symbol": "flask.current_app._get_current_object",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.current_app. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 201,
+        "column": 9,
+        "kind": "call",
+        "symbol": "flask.session.pop",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.session. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 204,
+        "column": 9,
+        "kind": "call",
+        "symbol": "flask.session.pop",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.session. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 207,
+        "column": 9,
+        "kind": "call",
+        "symbol": "flask.session.pop",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.session. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 209,
+        "column": 19,
+        "kind": "call",
+        "symbol": "flask.current_app.config.get",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.current_app.config. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 213,
+        "column": 13,
+        "kind": "call",
+        "symbol": "flask.session.pop",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.session. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 215,
+        "column": 26,
+        "kind": "call",
+        "symbol": "flask.current_app._get_current_object",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.current_app. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 217,
+        "column": 5,
+        "kind": "call",
+        "symbol": "flask.current_app.login_manager._update_request_context_with_user",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.current_app.login_manager. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 227,
+        "column": 22,
+        "kind": "call",
+        "symbol": "flask.current_app.login_manager._session_identifier_generator",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.current_app.login_manager. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 228,
+        "column": 31,
+        "kind": "call",
+        "symbol": "flask.current_app._get_current_object",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.current_app. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 268,
+        "column": 14,
+        "kind": "call",
+        "symbol": "flask.current_app.config.get",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.current_app.config. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 271,
+        "column": 20,
+        "kind": "call",
+        "symbol": "flask.current_app.login_manager.unauthorized",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.current_app.login_manager. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 304,
+        "column": 14,
+        "kind": "call",
+        "symbol": "flask.current_app.config.get",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.current_app.config. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 307,
+        "column": 20,
+        "kind": "call",
+        "symbol": "flask.current_app.login_manager.unauthorized",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.current_app.login_manager. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 309,
+        "column": 20,
+        "kind": "call",
+        "symbol": "flask.current_app.login_manager.needs_refresh",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.current_app.login_manager. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 345,
+        "column": 8,
+        "kind": "call",
+        "symbol": "flask.has_request_context",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 346,
+        "column": 9,
+        "kind": "call",
+        "symbol": "flask.current_app.login_manager._load_user",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.current_app.login_manager. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 358,
+        "column": 15,
+        "kind": "call",
+        "symbol": "flask.request.headers.get",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.request.headers. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 367,
+        "column": 18,
+        "kind": "call",
+        "symbol": "flask.request.headers.get",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.request.headers. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      }
+    ],
+    "exit": 1,
+    "log": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nImportError: cannot import name 'safe_str_cmp' from 'werkzeug.security' (/out/lib/python3.9/site-packages/werkzeug/security.py)"
+  },
+  "2.0.3": {
+    "summary": {
+      "issues": 0,
+      "unknown": 30,
+      "matched": 8
+    },
+    "checks": [
+      {
+        "file": "utils.py",
+        "line": 12,
+        "column": 28,
+        "kind": "import",
+        "symbol": "werkzeug.local.LocalProxy",
+        "baseline": {
+          "status": "Import present",
+          "detail": "Static binding found.",
+          "reason": "binding_found",
+          "evidence": [
+            {
+              "package": "Werkzeug",
+              "version": "2.0.3",
+              "path": "werkzeug/local.py",
+              "line": 498
+            }
+          ],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 13,
+        "column": 31,
+        "kind": "import",
+        "symbol": "werkzeug.security.safe_str_cmp",
+        "baseline": {
+          "status": "Import present",
+          "detail": "Static binding found.",
+          "reason": "binding_found",
+          "evidence": [
+            {
+              "package": "Werkzeug",
+              "version": "2.0.3",
+              "path": "werkzeug/security.py",
+              "line": 103
+            }
+          ],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 14,
+        "column": 27,
+        "kind": "import",
+        "symbol": "werkzeug.urls.url_decode",
+        "baseline": {
+          "status": "Import present",
+          "detail": "Static binding found.",
+          "reason": "binding_found",
+          "evidence": [
+            {
+              "package": "Werkzeug",
+              "version": "2.0.3",
+              "path": "werkzeug/urls.py",
+              "line": 819
+            }
+          ],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 14,
+        "column": 39,
+        "kind": "import",
+        "symbol": "werkzeug.urls.url_encode",
+        "baseline": {
+          "status": "Import present",
+          "detail": "Static binding found.",
+          "reason": "binding_found",
+          "evidence": [
+            {
+              "package": "Werkzeug",
+              "version": "2.0.3",
+              "path": "werkzeug/urls.py",
+              "line": 955
+            }
+          ],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 16,
+        "column": 20,
+        "kind": "import",
+        "symbol": "flask._request_ctx_stack",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 16,
+        "column": 40,
+        "kind": "import",
+        "symbol": "flask.current_app",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 16,
+        "column": 53,
+        "kind": "import",
+        "symbol": "flask.request",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 16,
+        "column": 62,
+        "kind": "import",
+        "symbol": "flask.session",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 16,
+        "column": 71,
+        "kind": "import",
+        "symbol": "flask.url_for",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 17,
+        "column": 20,
+        "kind": "import",
+        "symbol": "flask.has_request_context",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 26,
+        "column": 16,
+        "kind": "call",
+        "symbol": "werkzeug.local.LocalProxy",
+        "baseline": {
+          "status": "Signature accepts",
+          "detail": "Explicit arguments bind to this signature.",
+          "reason": "arguments_bound",
+          "evidence": [
+            {
+              "package": "Werkzeug",
+              "version": "2.0.3",
+              "path": "werkzeug/local.py",
+              "line": 546
+            }
+          ],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 63,
+        "column": 8,
+        "kind": "call",
+        "symbol": "werkzeug.security.safe_str_cmp",
+        "baseline": {
+          "status": "Signature accepts",
+          "detail": "Explicit arguments bind to this signature.",
+          "reason": "arguments_bound",
+          "evidence": [
+            {
+              "package": "Werkzeug",
+              "version": "2.0.3",
+              "path": "werkzeug/security.py",
+              "line": 103
+            }
+          ],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 97,
+        "column": 16,
+        "kind": "call",
+        "symbol": "flask.url_for",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 126,
+        "column": 10,
+        "kind": "call",
+        "symbol": "werkzeug.urls.url_decode",
+        "baseline": {
+          "status": "Signature accepts",
+          "detail": "Explicit arguments bind to this signature.",
+          "reason": "arguments_bound",
+          "evidence": [
+            {
+              "package": "Werkzeug",
+              "version": "2.0.3",
+              "path": "werkzeug/urls.py",
+              "line": 819
+            }
+          ],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 128,
+        "column": 14,
+        "kind": "call",
+        "symbol": "flask.current_app.config.get",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.current_app.config. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 131,
+        "column": 50,
+        "kind": "call",
+        "symbol": "werkzeug.urls.url_encode",
+        "baseline": {
+          "status": "Signature accepts",
+          "detail": "Explicit arguments bind to this signature.",
+          "reason": "arguments_bound",
+          "evidence": [
+            {
+              "package": "Werkzeug",
+              "version": "2.0.3",
+              "path": "werkzeug/urls.py",
+              "line": 955
+            }
+          ],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 139,
+        "column": 12,
+        "kind": "call",
+        "symbol": "flask.session.get",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.session. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 172,
+        "column": 22,
+        "kind": "call",
+        "symbol": "flask.current_app.login_manager._session_identifier_generator",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.current_app.login_manager. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 187,
+        "column": 5,
+        "kind": "call",
+        "symbol": "flask.current_app.login_manager._update_request_context_with_user",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.current_app.login_manager. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 188,
+        "column": 25,
+        "kind": "call",
+        "symbol": "flask.current_app._get_current_object",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.current_app. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 201,
+        "column": 9,
+        "kind": "call",
+        "symbol": "flask.session.pop",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.session. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 204,
+        "column": 9,
+        "kind": "call",
+        "symbol": "flask.session.pop",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.session. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 207,
+        "column": 9,
+        "kind": "call",
+        "symbol": "flask.session.pop",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.session. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 209,
+        "column": 19,
+        "kind": "call",
+        "symbol": "flask.current_app.config.get",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.current_app.config. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 213,
+        "column": 13,
+        "kind": "call",
+        "symbol": "flask.session.pop",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.session. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 215,
+        "column": 26,
+        "kind": "call",
+        "symbol": "flask.current_app._get_current_object",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.current_app. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 217,
+        "column": 5,
+        "kind": "call",
+        "symbol": "flask.current_app.login_manager._update_request_context_with_user",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.current_app.login_manager. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 227,
+        "column": 22,
+        "kind": "call",
+        "symbol": "flask.current_app.login_manager._session_identifier_generator",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.current_app.login_manager. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 228,
+        "column": 31,
+        "kind": "call",
+        "symbol": "flask.current_app._get_current_object",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.current_app. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 268,
+        "column": 14,
+        "kind": "call",
+        "symbol": "flask.current_app.config.get",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.current_app.config. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 271,
+        "column": 20,
+        "kind": "call",
+        "symbol": "flask.current_app.login_manager.unauthorized",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.current_app.login_manager. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 304,
+        "column": 14,
+        "kind": "call",
+        "symbol": "flask.current_app.config.get",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.current_app.config. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 307,
+        "column": 20,
+        "kind": "call",
+        "symbol": "flask.current_app.login_manager.unauthorized",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.current_app.login_manager. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 309,
+        "column": 20,
+        "kind": "call",
+        "symbol": "flask.current_app.login_manager.needs_refresh",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.current_app.login_manager. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 345,
+        "column": 8,
+        "kind": "call",
+        "symbol": "flask.has_request_context",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 346,
+        "column": 9,
+        "kind": "call",
+        "symbol": "flask.current_app.login_manager._load_user",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.current_app.login_manager. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 358,
+        "column": 15,
+        "kind": "call",
+        "symbol": "flask.request.headers.get",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.request.headers. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      },
+      {
+        "file": "utils.py",
+        "line": 367,
+        "column": 18,
+        "kind": "call",
+        "symbol": "flask.request.headers.get",
+        "baseline": {
+          "status": "Unknown",
+          "detail": "No unique installed Python source for flask.request.headers. Check the environment.",
+          "reason": "insufficient_evidence",
+          "evidence": [],
+          "source": "static"
+        }
+      }
+    ],
+    "exit": 0,
+    "log": "import passed"
+  }
+}

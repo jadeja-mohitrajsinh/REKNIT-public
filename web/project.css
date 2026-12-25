@@ -1,0 +1,22 @@
+.sales {max-width:1060px}
+.sales>p {max-width:780px}
+.sales-grid {display:grid;grid-template-columns:minmax(260px,32%) minmax(0,1fr);gap:24px;margin:32px 0;align-items:start}
+.sales .choices {display:grid;gap:10px}
+.sales .choices button,.sales .target {border:1px solid #cfdbd3;background:white;color:#16392f;text-align:left;padding:18px;border-radius:12px}
+.sales .choices button[aria-pressed=true] {background:#16392f;color:white}
+.sales .choices button:hover {border-color:#207655}
+.sales .choices span {display:block;font-size:14px;margin-top:6px}
+.sales .target {background:transparent;border-style:dashed}
+.target strong {display:block;font-size:30px;margin:6px 0}
+.sales h2 {margin-top:10px;font-size:clamp(20px,3vw,28px)}
+.sales .primary {display:block;margin:20px 0 0}
+.sales table {width:100%;min-width:0}
+.sales :is(td,th) {text-align:right;padding:10px}
+.sales :is(td,th):first-child {text-align:left}
+.sales tfoot {background:#e4f5ea}
+@media(max-width:780px){
+ .sales-grid {grid-template-columns:100%;margin-top:16px;gap:16px}
+ .sales .choices button,.sales .target {padding:12px}
+ .navigation {flex-wrap:wrap;justify-content:center;max-width:100%}
+ .brand {flex-wrap:wrap}
+}

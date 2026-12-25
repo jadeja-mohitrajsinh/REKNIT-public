@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five dependency repairs · REKNIT</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.55 system-ui,sans-serif;color:#191b30;background:#f6f7fb;margin:0}
+main{max-width:1100px;padding:30px 5%;margin:auto}nav,header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+a{color:#4942b2;text-underline-offset:4px}h1{font-size:clamp(32px,5vw,55px);line-height:1.08;letter-spacing:-.055em;margin:32px 0 18px}
+p{max-width:78ch;color:#52566b}button,article,details{border:1px solid #d8daea;border-radius:14px;background:white;padding:16px}
+article{padding:clamp(14px,3vw,32px)}button{cursor:pointer;color:inherit;font:inherit;font-weight:600;text-align:left;padding:12px}
+button[aria-pressed=true]{background:#222443;color:white}#tabs,.runs{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:22px 0}
+h2{letter-spacing:-.03em;margin:0}small{font-weight:600;display:block}strong{display:block;font-size:20px}
+section{border-radius:10px;padding:14px;color:#08604d;background:#e6f8ef}.bad{color:#9a253e;background:#fff0f1}
+pre{background:#181b31;color:#f2f2ff;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+summary{cursor:pointer;font-weight:600}details{margin-top:10px}article,button,a{overflow-wrap:anywhere}
+</style></head><body><main>
+<nav><a href="/">← REKNIT dashboard</a><a href="/family-results.json" download>Download run evidence ↓</a></nav>
+<h1>Five upgrades that broke working code</h1>
+<p>Recorded local Docker experiments on real upstream commits. Each started with a passing operation and changed one dependency. REKNIT searched stable wheel releases without a supplied fix, trying newer versions first at equal distance. All five operations recovered on a downgrade.</p>
+<div id="tabs" aria-label="Select dependency"></div>
+<article id="result" aria-live="polite">Loading evidence…</article>
+<p>These are controlled upgrades with focused requirements and checks, separate from the <a href="/benchmark.html">20 public PRs</a>. A passing check covers only that operation. Review security and maintenance implications before accepting an older version.</p>
+<p><a href="/project-report.md">Project report</a> · <a href="https://github.com/jadeja-mohitrajsinh/REKNIT-public">Reproduce locally</a></p>
+</main><script>
+const tabs=document.querySelector('#tabs'),out=document.querySelector('#result')
+function el(parent,tag,text){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
+function render(r){
+  out.replaceChildren()
+  for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.textContent===r.package))
+  const heading=el(out,'header',''),site=r.location
+  el(heading,'h2',r.repo)
+  const link=el(heading,'a',site.file+':'+site.line+' ↗')
+  link.href='https://github.com/'+r.repo+'/blob/'+r.commit+'/'+site.file+'#L'+site.line
+  el(out,'pre',[site.source,r.runs[1].check.error].filter(Boolean).join('\n'))
+  const lane=el(out,'div','');lane.className='runs'
+  for(const [i,row] of r.runs.entries()){
+    const card=el(lane,'section','')
+    el(card,'small',i===0?'Baseline':i===1?'Upgrade':'Candidate '+(i-1))
+    el(card,'strong',row.version)
+    const pass=row.check?.exit===0
+    el(card,'small',pass?'Passed':row.check?'Failed':'Unavailable')
+    if(!pass)card.className='bad'
+  }
+  el(out,'strong',r.package+' '+r.head+' → '+r.repair.after)
+  el(out,'p','One installed version changed. All other pins stayed fixed. '+r.seconds+' seconds including local environment builds and checks.')
+  for(const [title,body] of [['Operation',r.command.at(-1)],...r.runs.map(x=>[r.package+' '+x.version+' · output and pins',(x.output||x.unavailable)+'\n'+JSON.stringify(x.pins,null,2)])]){
+    const d=el(out,'details','');el(d,'summary',title);el(d,'pre',body)
+  }
+}
+fetch('/family-results.json').then(r=>r.json()).then(rows=>{
+  for(const row of rows)el(tabs,'button',row.package).onclick=()=>render(row)
+  render(rows[0])
+}).catch(()=>out.textContent='Could not load this evidence. Download the JSON above.')
+</script></body></html>

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Python Project Complexity · REKNIT</title>
+<style>
+*{box-sizing:border-box}
+body{font:15px/1.55 system-ui,-apple-system,sans-serif;color:#1c1c24;background:#f6f6f8;margin:0}
+main{max-width:1160px;margin:auto;padding:28px 5% 56px}
+a{color:#af1327;text-underline-offset:3px}
+nav,header{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+nav .links{display:flex;gap:18px;flex-wrap:wrap}
+h1{font-size:clamp(30px,4.6vw,48px);letter-spacing:-.05em;line-height:1.1;margin:34px 0 12px}
+h2{font-size:21px;letter-spacing:-.02em;margin:34px 0 10px}
+p.lead{max-width:74ch;color:#535360;margin:0 0 22px}
+.hero-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;background:#17171f;color:#e4e4ed;padding:24px;border-radius:16px;margin:20px 0}
+.stat small{display:block;font-size:12px;color:#b2b2c0;text-transform:uppercase;letter-spacing:.04em}
+.stat b{display:block;font-size:28px;color:#fff;line-height:1.25;margin-top:4px}
+.stat span{font-size:12px;color:#c7c7d4}
+.sub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0}
+.card{background:#fff;border:1px solid #e1e1ea;border-radius:12px;padding:16px 18px}
+.card h3{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#595966}
+.kv{display:flex;justify-content:space-between;font-size:14px;padding:3px 0;border-bottom:1px solid #f1f1f6}
+.kv:last-child{border-bottom:0}
+.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:10px 0 8px;background:#ececf2}
+.bar i{display:block;height:100%}
+.low{background:#1b8f5a}.moderate{background:#d99a16}.high{background:#d86220}.very_high{background:#b4232c}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#4a4a55}
+.legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.legend .l-low::before{background:#1b8f5a}.legend .l-mod::before{background:#d99a16}.legend .l-high::before{background:#d86220}.legend .l-vh::before{background:#b4232c}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input,select{font:inherit;font-size:14px;padding:7px 11px;border:1px solid #d7d7e2;border-radius:8px;background:#fff;color:#1c1c24}
+.table-wrap{overflow-x:auto;background:#fff;border:1px solid #e1e1ea;border-radius:12px;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid #efeff5;white-space:nowrap}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:#5a5a68;background:#fafafc;position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+td.path{white-space:normal;overflow-wrap:anywhere;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12.5px}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600}
+.pill.low,.pill.A,.pill.B{background:#dbf6ea;color:#105c40}
+.pill.moderate,.pill.C{background:#fff2d9;color:#755016}
+.pill.high,.pill.D{background:#ffe5d6;color:#8e3911}
+.pill.very_high,.pill.F{background:#fde1e3;color:#8f1822}
+details.pkg{background:#fff;border:1px solid #e1e1ea;border-radius:10px;padding:10px 14px;margin:8px 0}
+details.pkg summary{cursor:pointer;font-weight:600;display:flex;justify-content:space-between;gap:12px}
+details.pkg code{display:block;font-size:12px;color:#4a4a55;padding:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.cycle{background:#fff5f5;border:1px solid #f4c7ca;border-radius:10px;padding:11px 14px;margin:8px 0;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;color:#7b1821;overflow-wrap:anywhere}
+.muted{color:#60606e;font-size:13px}
+</style></head>
+<body><main>
+<nav>
+  <a href="/">← REKNIT dashboard</a>
+  <div class="links"><a href="/benchmark.html">20-PR benchmark</a><a href="/complexity.json" download>Download JSON ↓</a></div>
+</nav>
+<h1>Python Project Complexity</h1>
+<p class="lead">Static AST-only analysis of the repository—no target code is imported or executed. Reports total and per-file/per-function cyclomatic complexity, cognitive complexity, nesting depth, Halstead metrics, normalized SEI Maintainability Index, import coupling, and circular dependencies.</p>
+
+<section id="totals" class="hero-grid" aria-label="Project totals"></section>
+<div id="cards" class="sub-grid"></div>
+<div id="cycles"></div>
+
+<header>
+  <h2>Files (<span id="file-count">0</span>)</h2>
+  <div class="controls">
+    <input id="file-q" type="search" placeholder="Filter file path…">
+    <select id="file-sort" aria-label="Sort files">
+      <option value="total_cognitive">Sort: Cognitive</option>
+      <option value="total_cyclomatic">Sort: Cyclomatic</option>
+      <option value="sloc">Sort: SLOC</option>
+      <option value="maintainability_index_asc">Sort: Lowest MI</option>
+      <option value="max_nesting">Sort: Nesting</option>
+    </select>
+  </div>
+</header>
+<div class="table-wrap"><table>
+  <thead><tr><th>File</th><th>Grade</th><th class="num">MI</th><th class="num">SLOC</th><th class="num">Funcs</th><th class="num">CC (max)</th><th class="num">Cognitive (max)</th><th class="num">Nest</th><th class="num">Halstead bugs</th></tr></thead>
+  <tbody id="files"></tbody>
+</table></div>
+
+<header>
+  <h2>Function hotspots (<span id="fn-count">0</span>)</h2>
+  <div class="controls">
+    <input id="fn-q" type="search" placeholder="Filter function or file…">
+    <select id="fn-risk" aria-label="Filter risk band">
+      <option value="">All risk bands</option>
+      <option value="very_high">Very high (CC &gt; 20)</option>
+      <option value="high">High (CC 11–20)</option>
+      <option value="moderate">Moderate (CC 6–10)</option>
+      <option value="low">Low (CC 1–5)</option>
+    </select>
+  </div>
+</header>
+<div class="table-wrap"><table>
+  <thead><tr><th>Location</th><th>Symbol</th><th>Risk</th><th class="num">CC</th><th class="num">Cognitive</th><th class="num">Nest</th><th class="num">Params</th><th class="num">SLOC</th></tr></thead>
+  <tbody id="functions"></tbody>
+</table></div>
+
+<h2>Local module coupling (fan-in / fan-out)</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Module</th><th class="num">Fan-in</th><th class="num">Fan-out</th><th>Imports</th></tr></thead>
+  <tbody id="coupling"></tbody>
+</table></div>
+
+<h2>External package coupling</h2>
+<div id="external"></div>
+<p class="muted" id="meta"></p>
+</main>
+<script type="module">
+const el=(t,txt,p,cls)=>{const n=document.createElement(t);if(txt!=null)n.textContent=txt;if(cls)n.className=cls;if(p)p.append(n);return n}
+const fmt=n=>typeof n==='number'?n.toLocaleString():String(n)
+function kv(card,k,v){const row=el('div',null,card,'kv');el('span',k,row);el('b',v,row)}
+function render(data){
+  const t=data.totals, cc=t.cyclomatic, cog=t.cognitive, nest=t.nesting, hal=t.halstead, rd=t.risk_distribution, imp=t.imports
+  const hero=document.querySelector('#totals')
+  for(const [label,val,sub] of [
+    ['Overall grade',t.grade,`MI ${t.maintainability_index} / 100`],
+    ['Files analyzed',fmt(t.files_analyzed),`${t.unparsed_files} unparsed`],
+    ['SLOC',fmt(t.sloc),`${fmt(t.total_lines)} total lines`],
+    ['Callables',fmt(t.functions_total),`${t.classes} classes`],
+    ['Cyclomatic total',fmt(cc.total),`avg ${cc.average} · med ${cc.median} · max ${cc.max}`],
+    ['Cognitive total',fmt(cog.total),`avg ${cog.average} · med ${cog.median} · max ${cog.max}`],
+  ]){const d=el('div',null,hero,'stat');el('small',label,d);el('b',val,d);el('span',sub,d)}
+
+  const cards=document.querySelector('#cards')
+  const c1=el('div',null,cards,'card');el('h3','Lines & symbols',c1)
+  kv(c1,'Code lines (SLOC)',fmt(t.sloc));kv(c1,'Comments / docstrings',`${fmt(t.comment_lines)} / ${fmt(t.docstring_lines)}`)
+  kv(c1,'Blank lines',fmt(t.blank_lines));kv(c1,'Functions / async / methods',`${t.functions} / ${t.async_functions} / ${t.methods}`)
+
+  const c2=el('div',null,cards,'card');el('h3','Halstead & nesting',c2)
+  kv(c2,'Total volume',fmt(hal.total_volume));kv(c2,'Total effort',fmt(hal.total_effort))
+  kv(c2,'Estimated bugs',hal.estimated_bugs.toFixed(2));kv(c2,'Nesting avg max / max',`${nest.average_max} / ${nest.max}`)
+
+  const c3=el('div',null,cards,'card');el('h3','Risk distribution',c3)
+  const bar=el('div',null,c3,'bar'), totalFn=Math.max(1,t.functions_total)
+  for(const k of ['low','moderate','high','very_high']){const seg=el('i',null,bar,k);seg.style.width=(rd[k]*100/totalFn)+'%';seg.title=`${k}: ${rd[k]}`}
+  const leg=el('div',null,c3,'legend')
+  el('span',`Low ${rd.low}`,leg,'l-low');el('span',`Mod ${rd.moderate}`,leg,'l-mod');el('span',`High ${rd.high}`,leg,'l-high');el('span',`Very high ${rd.very_high}`,leg,'l-vh')
+  kv(c3,'Imports total',fmt(imp.total_statements))
+  kv(c3,'External / stdlib / local',`${imp.unique_external} / ${imp.unique_stdlib} / ${imp.unique_local}`)
+
+  const cycBox=document.querySelector('#cycles')
+  if(data.dependencies.circular_imports.length){
+    el('h2',`Circular local imports (${data.dependencies.circular_imports.length})`,cycBox)
+    for(const c of data.dependencies.circular_imports) el('div',c.join(' → '),cycBox,'cycle')
+  }
+
+  const fileQ=document.querySelector('#file-q'), fileSort=document.querySelector('#file-sort'), fileBody=document.querySelector('#files')
+  function drawFiles(){
+    const q=fileQ.value.trim().toLowerCase(), sort=fileSort.value
+    const rows=data.files.filter(f=>!q||f.file.toLowerCase().includes(q)).slice()
+    rows.sort((a,b)=>sort==='maintainability_index_asc'?a.maintainability_index-b.maintainability_index:b[sort]-a[sort])
+    document.querySelector('#file-count').textContent=rows.length
+    fileBody.replaceChildren()
+    for(const f of rows){
+      const tr=el('tr',null,fileBody)
+      el('td',f.file,tr,'path')
+      const gd=el('td',null,tr);el('span',f.grade,gd,'pill '+f.grade)
+      el('td',f.maintainability_index.toFixed(1),tr,'num')
+      el('td',fmt(f.sloc),tr,'num')
+      el('td',f.functions,tr,'num')
+      el('td',`${f.total_cyclomatic} (${f.max_cyclomatic})`,tr,'num')
+      el('td',`${f.total_cognitive} (${f.max_cognitive})`,tr,'num')
+      el('td',f.max_nesting,tr,'num')
+      el('td',f.halstead.estimated_bugs.toFixed(2),tr,'num')
+    }
+  }
+  fileQ.oninput=drawFiles;fileSort.onchange=drawFiles;drawFiles()
+
+  const fnQ=document.querySelector('#fn-q'), fnRisk=document.querySelector('#fn-risk'), fnBody=document.querySelector('#functions')
+  const allFns=data.functions||data.hotspots
+  function drawFns(){
+    const q=fnQ.value.trim().toLowerCase(), risk=fnRisk.value
+    const rows=allFns.filter(h=>(!risk||h.risk===risk)&&(!q||h.file.toLowerCase().includes(q)||h.name.toLowerCase().includes(q)))
+    document.querySelector('#fn-count').textContent=rows.length>100?`showing 100 of ${rows.length}`:rows.length
+    fnBody.replaceChildren()
+    for(const h of rows.slice(0,100)){
+      const tr=el('tr',null,fnBody)
+      el('td',`${h.file}:${h.line}`,tr,'path')
+      el('td',h.name,tr,'path')
+      const rd=el('td',null,tr);el('span',h.risk.replace('_',' '),rd,'pill '+h.risk)
+      el('td',h.cyclomatic,tr,'num')
+      el('td',h.cognitive,tr,'num')
+      el('td',h.max_nesting,tr,'num')
+      el('td',h.params,tr,'num')
+      el('td',h.sloc,tr,'num')
+    }
+  }
+  fnQ.oninput=drawFns;fnRisk.onchange=drawFns;drawFns()
+
+  const cBody=document.querySelector('#coupling')
+  for(const m of data.dependencies.module_coupling){
+    const tr=el('tr',null,cBody)
+    el('td',m.module,tr,'path')
+    el('td',m.fan_in,tr,'num')
+    el('td',m.fan_out,tr,'num')
+    el('td',m.imports.join(', ')||'—',tr,'path')
+  }
+
+  const extBox=document.querySelector('#external')
+  for(const pkg of data.dependencies.external_packages){
+    const d=el('details',null,extBox,'pkg')
+    const s=el('summary',null,d);el('span',pkg.name,s);el('span',`${pkg.files} file(s)`,s,'muted')
+    el('code',pkg.locations.join('\n'),d)
+  }
+  document.querySelector('#meta').textContent=`Analyzed root: ${data.root} · Run locally: reknit complexity . --top 15 --output public/complexity.json`
+}
+fetch('/complexity.json').then(r=>r.json()).then(render).catch(()=>{
+  document.querySelector('#totals').textContent='Could not load /complexity.json.'
+})
+</script></body></html>

@@ -1,0 +1,294 @@
+{
+  "rule": "Continue only for >=3 verified breaks caught by REKNIT and missed by every baseline with <=1 false alarm. Unknown and setup failure never count as a unique miss. See indirect-decision-rule.md.",
+  "design": "Eight published regression reports. Each safe negative control changes the same dependency between nearby pre-regression releases while keeping the same operation. Controls are predictions, not separate bug reports. No substitutions after lock.",
+  "python": "3.11 Linux amd64",
+  "versions": {
+    "mypy": "2.5.0",
+    "deptime": "1.5.1",
+    "pyupcheck": "0.30.1"
+  },
+  "cases": [
+    {
+      "id": "sql_break",
+      "expect": "break",
+      "source": "https://github.com/pandas-dev/pandas/issues/51015",
+      "caller": "pandas==1.5.3",
+      "dep": "sqlalchemy",
+      "old": "1.4.46",
+      "next": "2.0.0",
+      "extra": [
+        "numpy==1.26.4",
+        "greenlet==3.1.1",
+        "typing-extensions==4.12.2"
+      ],
+      "imports": "import pandas as pd",
+      "operation": "assert pd.read_sql_query(\"SELECT 1 AS n\", \"sqlite://\").iloc[0, 0] == 1",
+      "error": "OptionEngine.*execute",
+      "mode": "python"
+    },
+    {
+      "id": "sql_safe",
+      "expect": "safe",
+      "source": "https://github.com/pandas-dev/pandas/issues/51015",
+      "caller": "pandas==1.5.3",
+      "dep": "sqlalchemy",
+      "old": "1.4.45",
+      "next": "1.4.46",
+      "extra": [
+        "numpy==1.26.4",
+        "greenlet==3.1.1",
+        "typing-extensions==4.12.2"
+      ],
+      "imports": "import pandas as pd",
+      "operation": "assert pd.read_sql_query(\"SELECT 1 AS n\", \"sqlite://\").iloc[0, 0] == 1",
+      "error": "OptionEngine.*execute",
+      "mode": "python"
+    },
+    {
+      "id": "vectors_break",
+      "expect": "break",
+      "source": "https://github.com/piskvorky/gensim/issues/3525",
+      "caller": "gensim==4.3.2",
+      "dep": "scipy",
+      "old": "1.12.0",
+      "next": "1.13.0",
+      "extra": [
+        "numpy==1.26.4",
+        "smart-open==6.4.0"
+      ],
+      "imports": "from gensim.corpora import Dictionary",
+      "operation": "assert len(Dictionary([[\"cat\", \"dog\"]])) == 2",
+      "error": "cannot import name .triu.",
+      "mode": "python"
+    },
+    {
+      "id": "vectors_safe",
+      "expect": "safe",
+      "source": "https://github.com/piskvorky/gensim/issues/3525",
+      "caller": "gensim==4.3.2",
+      "dep": "scipy",
+      "old": "1.11.4",
+      "next": "1.12.0",
+      "extra": [
+        "numpy==1.26.4",
+        "smart-open==6.4.0"
+      ],
+      "imports": "from gensim.corpora import Dictionary",
+      "operation": "assert len(Dictionary([[\"cat\", \"dog\"]])) == 2",
+      "error": "cannot import name .triu.",
+      "mode": "python"
+    },
+    {
+      "id": "plots_break",
+      "expect": "break",
+      "source": "https://github.com/mwaskom/seaborn/issues/3750",
+      "caller": "seaborn==0.11.2",
+      "dep": "matplotlib",
+      "old": "3.8.4",
+      "next": "3.9.0",
+      "extra": [
+        "numpy==1.26.4",
+        "pandas==2.2.2",
+        "scipy==1.13.1",
+        "contourpy==1.2.1"
+      ],
+      "imports": "import seaborn as sns",
+      "operation": "assert len(sns.color_palette(\"deep\", 3)) == 3",
+      "error": "register_cmap",
+      "mode": "python"
+    },
+    {
+      "id": "plots_safe",
+      "expect": "safe",
+      "source": "https://github.com/mwaskom/seaborn/issues/3750",
+      "caller": "seaborn==0.11.2",
+      "dep": "matplotlib",
+      "old": "3.8.3",
+      "next": "3.8.4",
+      "extra": [
+        "numpy==1.26.4",
+        "pandas==2.2.2",
+        "scipy==1.13.1",
+        "contourpy==1.2.1"
+      ],
+      "imports": "import seaborn as sns",
+      "operation": "assert len(sns.color_palette(\"deep\", 3)) == 3",
+      "error": "register_cmap",
+      "mode": "python"
+    },
+    {
+      "id": "models_break",
+      "expect": "break",
+      "source": "https://github.com/TencentARC/InstantMesh/issues/169",
+      "caller": "diffusers==0.28.2",
+      "dep": "huggingface-hub",
+      "old": "0.25.2",
+      "next": "0.26.0",
+      "extra": [
+        "numpy==1.26.4",
+        "requests==2.32.3",
+        "safetensors==0.4.5"
+      ],
+      "imports": "from diffusers.utils.dynamic_modules_utils import get_class_from_dynamic_module",
+      "operation": "assert callable(get_class_from_dynamic_module)",
+      "error": "cannot import name .cached_download.",
+      "mode": "python"
+    },
+    {
+      "id": "models_safe",
+      "expect": "safe",
+      "source": "https://github.com/TencentARC/InstantMesh/issues/169",
+      "caller": "diffusers==0.28.2",
+      "dep": "huggingface-hub",
+      "old": "0.25.1",
+      "next": "0.25.2",
+      "extra": [
+        "numpy==1.26.4",
+        "requests==2.32.3",
+        "safetensors==0.4.5"
+      ],
+      "imports": "from diffusers.utils.dynamic_modules_utils import get_class_from_dynamic_module",
+      "operation": "assert callable(get_class_from_dynamic_module)",
+      "error": "cannot import name .cached_download.",
+      "mode": "python"
+    },
+    {
+      "id": "cli_break",
+      "expect": "break",
+      "source": "https://github.com/fastapi/typer/discussions/1215",
+      "caller": "typer==0.15.3",
+      "dep": "click",
+      "old": "8.1.8",
+      "next": "8.2.0",
+      "extra": [
+        "rich==14.0.0",
+        "shellingham==1.5.4"
+      ],
+      "imports": "import typer\nfrom typer.testing import CliRunner",
+      "operation": "app = typer.Typer()\n@app.command()\ndef greet(name: str = \"World\") -> None:\n    typer.echo(name)\nresult = CliRunner().invoke(app, [\"--help\"])\nif result.exception:\n    raise result.exception\nassert \"name\" in result.output",
+      "error": "make_metavar.*ctx",
+      "mode": "python"
+    },
+    {
+      "id": "cli_safe",
+      "expect": "safe",
+      "source": "https://github.com/fastapi/typer/discussions/1215",
+      "caller": "typer==0.15.3",
+      "dep": "click",
+      "old": "8.1.7",
+      "next": "8.1.8",
+      "extra": [
+        "rich==14.0.0",
+        "shellingham==1.5.4"
+      ],
+      "imports": "import typer\nfrom typer.testing import CliRunner",
+      "operation": "app = typer.Typer()\n@app.command()\ndef greet(name: str = \"World\") -> None:\n    typer.echo(name)\nresult = CliRunner().invoke(app, [\"--help\"])\nif result.exception:\n    raise result.exception\nassert \"name\" in result.output",
+      "error": "make_metavar.*ctx",
+      "mode": "python"
+    },
+    {
+      "id": "html_break",
+      "expect": "break",
+      "source": "https://github.com/psf/requests-html/issues/569",
+      "caller": "requests-html==0.10.0",
+      "dep": "lxml",
+      "old": "5.1.1",
+      "next": "5.2.0",
+      "extra": [
+        "pyquery==2.0.0",
+        "pyppeteer==2.0.0",
+        "requests==2.32.3"
+      ],
+      "imports": "from requests_html import HTML",
+      "operation": "assert HTML(html=\"<p>hello</p>\").find(\"p\")[0].text == \"hello\"",
+      "error": "lxml.html.clean|lxml_html_clean",
+      "mode": "python"
+    },
+    {
+      "id": "html_safe",
+      "expect": "safe",
+      "source": "https://github.com/psf/requests-html/issues/569",
+      "caller": "requests-html==0.10.0",
+      "dep": "lxml",
+      "old": "5.1.0",
+      "next": "5.1.1",
+      "extra": [
+        "pyquery==2.0.0",
+        "pyppeteer==2.0.0",
+        "requests==2.32.3"
+      ],
+      "imports": "from requests_html import HTML",
+      "operation": "assert HTML(html=\"<p>hello</p>\").find(\"p\")[0].text == \"hello\"",
+      "error": "lxml.html.clean|lxml_html_clean",
+      "mode": "python"
+    },
+    {
+      "id": "fixtures_break",
+      "expect": "break",
+      "source": "https://github.com/TvoroG/pytest-lazy-fixture/issues/65",
+      "caller": "pytest-lazy-fixture==0.6.3",
+      "dep": "pytest",
+      "old": "7.4.4",
+      "next": "8.0.0",
+      "extra": [
+        "pluggy==1.4.0"
+      ],
+      "imports": "import pytest\nfrom pytest_lazyfixture import lazy_fixture",
+      "operation": "@pytest.fixture\ndef number() -> int:\n    return 7\n@pytest.mark.parametrize(\"value\", [lazy_fixture(\"number\")])\ndef test_value(value: int) -> None:\n    assert value == 7",
+      "error": "CallSpec2.*funcargs",
+      "mode": "pytest"
+    },
+    {
+      "id": "fixtures_safe",
+      "expect": "safe",
+      "source": "https://github.com/TvoroG/pytest-lazy-fixture/issues/65",
+      "caller": "pytest-lazy-fixture==0.6.3",
+      "dep": "pytest",
+      "old": "7.4.3",
+      "next": "7.4.4",
+      "extra": [
+        "pluggy==1.4.0"
+      ],
+      "imports": "import pytest\nfrom pytest_lazyfixture import lazy_fixture",
+      "operation": "@pytest.fixture\ndef number() -> int:\n    return 7\n@pytest.mark.parametrize(\"value\", [lazy_fixture(\"number\")])\ndef test_value(value: int) -> None:\n    assert value == 7",
+      "error": "CallSpec2.*funcargs",
+      "mode": "pytest"
+    },
+    {
+      "id": "images_break",
+      "expect": "break",
+      "source": "https://github.com/scikit-image/scikit-image/issues/7445",
+      "caller": "scikit-image==0.22.0",
+      "dep": "numpy",
+      "old": "1.26.4",
+      "next": "2.0.0",
+      "extra": [
+        "scipy==1.13.1",
+        "imageio==2.34.1",
+        "tifffile==2024.5.22"
+      ],
+      "imports": "import skimage",
+      "operation": "assert skimage.__version__ == \"0.22.0\"",
+      "error": "numpy.dtype size changed",
+      "mode": "python"
+    },
+    {
+      "id": "images_safe",
+      "expect": "safe",
+      "source": "https://github.com/scikit-image/scikit-image/issues/7445",
+      "caller": "scikit-image==0.22.0",
+      "dep": "numpy",
+      "old": "1.26.3",
+      "next": "1.26.4",
+      "extra": [
+        "scipy==1.13.1",
+        "imageio==2.34.1",
+        "tifffile==2024.5.22"
+      ],
+      "imports": "import skimage",
+      "operation": "assert skimage.__version__ == \"0.22.0\"",
+      "error": "numpy.dtype size changed",
+      "mode": "python"
+    }
+  ]
+}

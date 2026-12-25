@@ -1,0 +1,271 @@
+[
+  {
+    "repo": "toonarmycaptain/dionysus",
+    "number": 630,
+    "target": "2488e95626b30108b0022d277ed54ffa185e6b88",
+    "base": "2488e95626b30108b0022d277ed54ffa185e6b88",
+    "head": "f93bfa973b8510d74cc2b7d1280955223d30f364",
+    "seconds": 19.28,
+    "verdict": "Repair verified for this check",
+    "package": "pillow",
+    "patch_sha256": "f126b4fe0ff8c286ba6c317798fb52ab5b1cfc4f6bf68f6270be4e0ee42e207f",
+    "steps": [
+      "dionysus_app/UI_menus/chart_generator/create_chart_UI.py:92 ANTIALIAS \u2192 Resampling.LANCZOS"
+    ],
+    "exits": [
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "repo": "Hirugi/content_image_editor",
+    "number": 9,
+    "target": "d1e58902ddbbe6d9429453520a03cd2bbb78bbfe",
+    "base": "d1e58902ddbbe6d9429453520a03cd2bbb78bbfe",
+    "head": "4b62b85f87aa72141e294e3daef27010f4a4978b",
+    "seconds": 19.09,
+    "verdict": "Repair verified for this check",
+    "package": "pillow",
+    "patch_sha256": "9be2b0d1308b462d28384d0f170c398ab73801486fa2bdab701c21da70090b01",
+    "steps": [
+      "src/image_editor/image_editor.py:46 ANTIALIAS \u2192 Resampling.LANCZOS"
+    ],
+    "exits": [
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "repo": "gabefreedman/img-resize",
+    "number": 8,
+    "target": "1b95780ad8258a412ba5c539ac0788ee73077352",
+    "base": "1b95780ad8258a412ba5c539ac0788ee73077352",
+    "head": "1b6aa0358c7fd88f56ab878f17cd69b87756ac12",
+    "seconds": 5.91,
+    "verdict": "Incomplete",
+    "package": "pillow",
+    "reason": "Environment build failed"
+  },
+  {
+    "repo": "FlaskGuys/Flask-Imagine",
+    "number": 26,
+    "target": "c42b2f068f449891a72ff48fc3526e8472fe9edb",
+    "base": "c42b2f068f449891a72ff48fc3526e8472fe9edb",
+    "head": "eb4b7c067fe188b17bc41cb6c36c47e2008204e5",
+    "seconds": 6.14,
+    "verdict": "Incomplete",
+    "package": "pillow",
+    "reason": "Environment build failed"
+  },
+  {
+    "repo": "FriwiDev/new_testbed",
+    "number": 10,
+    "target": "1dd5dd4b75ef01aeb0848803920ce1c10fff39cb",
+    "base": "1dd5dd4b75ef01aeb0848803920ce1c10fff39cb",
+    "head": "d9d76540944ed67898373d521e16e307a15a9db5",
+    "seconds": 16.95,
+    "verdict": "Incomplete",
+    "package": "pillow",
+    "reason": "No removed enum or unused fixture within the eight-site limit"
+  },
+  {
+    "repo": "Arshjeet-Singh/road-audit",
+    "number": 45,
+    "target": "fe5ac17854bdef2702e0b7cbfc98a2b24855a338",
+    "base": "fe5ac17854bdef2702e0b7cbfc98a2b24855a338",
+    "head": "1ae8028fe700d86784f52a404f9acbc212922d68",
+    "seconds": 18.59,
+    "verdict": "Incomplete",
+    "package": "pillow",
+    "reason": "No removed enum or unused fixture within the eight-site limit"
+  },
+  {
+    "repo": "jowilf/starlette-admin-demo",
+    "number": 92,
+    "target": "8973e1f17a1a2187eb012e6e52bf75290a74489f",
+    "base": "8973e1f17a1a2187eb012e6e52bf75290a74489f",
+    "head": "c09c2285a446288028ebcbaacde90b5bc83cc985",
+    "seconds": 16.12,
+    "verdict": "Incomplete",
+    "package": "pillow",
+    "reason": "No stable supported API references across these revisions"
+  },
+  {
+    "repo": "LeoTeto/RRMUSIC",
+    "number": 3,
+    "target": "73fa9317b95d690162e94e0ae84b3c7a9aa77cf9",
+    "base": "c0ce6dd0e7e93246cab17dc2197c9f9645ca7187",
+    "head": "0238cd351f9ce27bba30245d2221232c596605fc",
+    "seconds": 26.64,
+    "verdict": "Repair verified for this check",
+    "package": "pillow",
+    "patch_sha256": "391a95830069afd2bc26f703456239b5bc7ff46b990a246cc39f32326127dc32",
+    "steps": [
+      "DAXXMUSIC/plugins/tools/welcome.py:103 ANTIALIAS \u2192 Resampling.LANCZOS",
+      "DAXXMUSIC/plugins/tools/welcome.py:97 ANTIALIAS \u2192 Resampling.LANCZOS"
+    ],
+    "exits": [
+      0,
+      1,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "repo": "aayushahu/jacksystem",
+    "number": 13,
+    "target": "55c28135c8df9edefc2046cd20969ab535d5e91e",
+    "base": "2e3c96b9f109bebea4a17466b79dfa0d1b50ecb4",
+    "head": "227b060a1acb8ee2959281cff206a95e6be2e24d",
+    "seconds": 28.06,
+    "verdict": "Repair verified for this check",
+    "package": "pillow",
+    "patch_sha256": "5a9f0c3348ab46504e465447f890cb19a8a0cb0127740e1572f35b182ec00df1",
+    "steps": [
+      "BrandrdXMusic/cplugin/welcome.py:92 ANTIALIAS \u2192 Resampling.LANCZOS",
+      "BrandrdXMusic/cplugin/welcome.py:86 ANTIALIAS \u2192 Resampling.LANCZOS"
+    ],
+    "exits": [
+      0,
+      1,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "repo": "mrxbroken011/XproMusic",
+    "number": 5,
+    "target": "7c866926b075027df86b1b065240a9503192e5ae",
+    "base": "c0ce6dd0e7e93246cab17dc2197c9f9645ca7187",
+    "head": "0238cd351f9ce27bba30245d2221232c596605fc",
+    "seconds": 25.08,
+    "verdict": "Repair verified for this check",
+    "package": "pillow",
+    "patch_sha256": "391a95830069afd2bc26f703456239b5bc7ff46b990a246cc39f32326127dc32",
+    "steps": [
+      "DAXXMUSIC/plugins/tools/welcome.py:103 ANTIALIAS \u2192 Resampling.LANCZOS",
+      "DAXXMUSIC/plugins/tools/welcome.py:97 ANTIALIAS \u2192 Resampling.LANCZOS"
+    ],
+    "exits": [
+      0,
+      1,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "repo": "Exios66/YiVal",
+    "number": 52,
+    "target": "22a1fa0e3ed27b8e2639a8340d6c3662e64c4e2f",
+    "base": "22a1fa0e3ed27b8e2639a8340d6c3662e64c4e2f",
+    "head": "80abccbb0963d3d5c2811518fead11c4e43923d2",
+    "seconds": 23.33,
+    "verdict": "Incomplete",
+    "package": "pillow",
+    "reason": "No stable supported API references across these revisions"
+  },
+  {
+    "repo": "rottytooth/TriDither_AlternativePixelHistory",
+    "number": 7,
+    "target": "650ad60c376eec7aa8b51cd118c2dacee98eb049",
+    "base": "650ad60c376eec7aa8b51cd118c2dacee98eb049",
+    "head": "29314abc02cbd60be78a7840069c59b49b16b347",
+    "seconds": 14.56,
+    "verdict": "Incomplete",
+    "package": "pillow",
+    "reason": "No stable supported API references across these revisions"
+  },
+  {
+    "repo": "ArielMAJ/EdgeSimPy.Orch",
+    "number": 29,
+    "target": "1e27fc287b0b7914548154d2d2fc25a535ee1151",
+    "base": "1e27fc287b0b7914548154d2d2fc25a535ee1151",
+    "head": "8de61c45a5c811a1999cc5aed8199787b76a9af3",
+    "seconds": 16.42,
+    "verdict": "Incomplete",
+    "package": "pytest-asyncio",
+    "reason": "No stable supported API references across these revisions"
+  },
+  {
+    "repo": "mrrajibdey/pygoat",
+    "number": 4,
+    "target": "19d17cc8874861142b330636d068bbde54e86b85",
+    "base": "19d17cc8874861142b330636d068bbde54e86b85",
+    "head": "0a435998d7c0f9cc6c0a4412a3b811358b7940cf",
+    "seconds": 16.17,
+    "verdict": "Incomplete",
+    "package": "pillow",
+    "reason": "No stable supported API references across these revisions"
+  },
+  {
+    "repo": "mraniki/dxsp",
+    "number": 794,
+    "target": "61e2bd9ffb73539ddc271e23b8f44321849f61cc",
+    "base": "61e2bd9ffb73539ddc271e23b8f44321849f61cc",
+    "head": "80ed96402caa1f2f9959d242f444560fd229dc34",
+    "seconds": 2.95,
+    "verdict": "Incomplete",
+    "package": "pytest-asyncio",
+    "reason": "API discovery requires one changed exact package pin on both sides"
+  },
+  {
+    "repo": "MountainDash/nonebot-bison",
+    "number": 892,
+    "target": "7b77fac571ec1ef799883796a17d207f8eb76d77",
+    "base": "7b77fac571ec1ef799883796a17d207f8eb76d77",
+    "head": "7a40ac3e7aadbee61586b41f07da3478afda25d1",
+    "seconds": 4.58,
+    "verdict": "Incomplete",
+    "package": "pytest-asyncio",
+    "reason": "API discovery requires one changed exact package pin on both sides"
+  },
+  {
+    "repo": "mytardis/mydata-python",
+    "number": 666,
+    "target": "1e999f332cd3e0c4be5e95b2b49002e550445e30",
+    "base": "1e999f332cd3e0c4be5e95b2b49002e550445e30",
+    "head": "04d233786a15cc23d030f8357ccd999b826638c7",
+    "seconds": 15.09,
+    "verdict": "Incomplete",
+    "package": "pytest-asyncio",
+    "reason": "Environment build failed"
+  },
+  {
+    "repo": "asmodehn/aiokraken",
+    "number": 1246,
+    "target": "b260bd41d5aa091e6a4f1818328426fbe6f625c0",
+    "base": "b260bd41d5aa091e6a4f1818328426fbe6f625c0",
+    "head": "4f7bcb91dfada516faf55750b092df5311be9b7a",
+    "seconds": 13.59,
+    "verdict": "Incomplete",
+    "package": "pytest-asyncio",
+    "reason": "Environment build failed"
+  },
+  {
+    "repo": "inplat/aioapp-project-template",
+    "number": 655,
+    "target": "d555935c53f6544b79d0516e3f9f8c263f0f93fd",
+    "base": "d555935c53f6544b79d0516e3f9f8c263f0f93fd",
+    "head": "f01df475c1bdfd0fbb0febaa5dc4d92564221d13",
+    "seconds": 12.61,
+    "verdict": "Incomplete",
+    "package": "pytest-asyncio",
+    "reason": "Environment build failed"
+  },
+  {
+    "repo": "mlorentedev/kasa-provisioner",
+    "number": 25,
+    "target": "02172821c0b779f80e2114ac7ca2993ac4f4d28b",
+    "base": "02172821c0b779f80e2114ac7ca2993ac4f4d28b",
+    "head": "df8433f10098e383c741556586dcedae2a964459",
+    "seconds": 1.61,
+    "verdict": "Incomplete",
+    "package": "pytest-asyncio",
+    "reason": "API discovery requires one changed exact package pin on both sides"
+  }
+]

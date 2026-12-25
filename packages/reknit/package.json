@@ -1,0 +1,18 @@
+{
+  "name": "reknit",
+  "version": "0.2.1",
+  "description": "Inspect Python dependencies, replay upgrades in Docker and discover repairs with REKNIT",
+  "homepage": "https://reknit.amplify.app/",
+  "keywords": [
+    "python", "dependency-management", "dependency-analysis", "dependency-resolution",
+    "version-conflicts", "breaking-changes", "api-compatibility", "regression-testing",
+    "static-analysis", "pyproject-toml", "requirements-txt", "uv", "docker", "cli"
+  ],
+  "type": "module",
+  "bin": {"reknit": "./bin/reknit.js"},
+  "exports": {"./manifests": "./manifests.js"},
+  "files": ["bin/reknit.js", "manifests.js", "README.md", "python/reknit-0.1.0-py3-none-any.whl"],
+  "scripts": {"prepack": "uv build --wheel --out-dir python ../.."},
+  "engines": {"node": ">=20"},
+  "dependencies": {"smol-toml": "1.9.1"}
+}

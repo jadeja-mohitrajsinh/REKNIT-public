@@ -1,0 +1,118 @@
+{
+  "state": "done",
+  "revision": {
+    "full_name": "Cisco-Talos/EvidenceForge",
+    "sha": "610b83f36b102eb042da2779ce21cb21632d0085",
+    "folder": "",
+    "keep": "typer",
+    "test": false,
+    "pr": {
+      "number": 271,
+      "base": "a10e27699cb4d31b56d0881997f2aeaa81a47385",
+      "target": "a10e27699cb4d31b56d0881997f2aeaa81a47385",
+      "check": "help"
+    },
+    "public": true
+  },
+  "stage": "PR review complete",
+  "error": null,
+  "report": {
+    "base": "a10e27699cb4d31b56d0881997f2aeaa81a47385",
+    "head": "610b83f36b102eb042da2779ce21cb21632d0085",
+    "repo": "Cisco-Talos/EvidenceForge",
+    "command": [
+      "python",
+      "-c",
+      "from evidenceforge.__main__ import main; raise SystemExit(main())",
+      "--help"
+    ],
+    "uv": "0.8.22",
+    "protected": [
+      "typer"
+    ],
+    "blocking": false,
+    "trials": [
+      {
+        "steps": [
+          "Declare click==8.3.1 directly"
+        ],
+        "diff": "--- a/pyproject.toml\n+++ b/pyproject.toml\n@@ -32,6 +32,7 @@\n ]\n requires-python = \">=3.11\"\n dependencies = [\n+    \"click==8.3.1\",\n     \"pydantic>=2.13.4\",\n     \"typer>=0.26.1\",\n     \"rich>=15.0.0\",\n--- a/uv.lock\n+++ b/uv.lock\n@@ -27,6 +27,18 @@\n sdist = { url = \"https://files.pythonhosted.org/packages/4e/b5/721b8799b04bf9afe054a3899c6cf4e880fcf8563cc71c15610242490a0c/cfgv-3.5.0.tar.gz\", hash = \"sha256:d5b1034354820651caa73ede66a6294d6e95c1b00acc5e9b098e917404669132\", size = 7334, upload-time = \"2025-11-19T20:55:51.612Z\" }\n wheels = [\n     { url = \"https://files.pythonhosted.org/packages/db/3c/33bac158f8ab7f89b2e59426d5fe2e4f63f7ed25df84c036890172b412b5/cfgv-3.5.0-py2.py3-none-any.whl\", hash = \"sha256:a8dc6b26ad22ff227d2634a65cb388215ce6cc96bbcc5cfde7641ae87e8dacc0\", size = 7445, upload-time = \"2025-11-19T20:55:50.744Z\" },\n+]\n+\n+[[package]]\n+name = \"click\"\n+version = \"8.3.1\"\n+source = { registry = \"https://pypi.org/simple\" }\n+dependencies = [\n+    { name = \"colorama\", marker = \"sys_platform == 'win32'\" },\n+]\n+sdist = { url = \"https://files.pythonhosted.org/packages/3d/fa/656b739db8587d7b5dfa22e22ed02566950fbfbcdc20311993483657a5c0/click-8.3.1.tar.gz\", hash = \"sha256:12ff4785d337a1bb490bb7e9c2b1ee5da3112e94a8622f26a6c77f5d2fc6842a\", size = 295065, upload-time = \"2025-11-15T20:45:42.706Z\" }\n+wheels = [\n+    { url = \"https://files.pythonhosted.org/packages/98/78/01c019cdb5d6498122777c1a43056ebb3ebfeef2076d9d026bfe15583b2b/click-8.3.1-py3-none-any.whl\", hash = \"sha256:981153a64e25f12d547d3426c367a4857371575ee7ad18df2a6183ab0545b2a6\", size = 108274, upload-time = \"2025-11-15T20:45:41.139Z\" },\n ]\n \n [[package]]\n@@ -156,6 +168,7 @@\n version = \"1.0.1\"\n source = { editable = \".\" }\n dependencies = [\n+    { name = \"click\" },\n     { name = \"jinja2\" },\n     { name = \"json-logic-qubit\" },\n     { name = \"pydantic\" },\n@@ -179,6 +192,7 @@\n \n [package.metadata]\n requires-dist = [\n+    { name = \"click\", specifier = \"==8.3.1\" },\n     { name = \"jinja2\", specifier = \">=3.1.0\" },\n     { name = \"json-logic-qubit\", specifier = \">=0.9.1\" },\n     { name = \"pre-commit\", marker = \"extra == 'dev'\", specifier = \">=4.6.0\" },\n",
+        "changes": [
+          {
+            "name": "click",
+            "before": null,
+            "after": "8.3.1",
+            "kind": "direct"
+          }
+        ],
+        "lock_sha256": "352c27731bb330cfd45fd9f16775bb2d53514e8e12c2144039aa1cb089de4af8",
+        "check": {
+          "exit": 0,
+          "error": "",
+          "passed": null,
+          "summary": "Usage: -c [OPTIONS] COMMAND [ARGS]..."
+        }
+      }
+    ],
+    "verdict": "Repair verified for this check",
+    "limit": 3,
+    "no_dev": true,
+    "forward": true,
+    "changes": [
+      {
+        "name": "click",
+        "before": "8.3.1",
+        "after": null,
+        "kind": "transitive"
+      },
+      {
+        "name": "typer",
+        "before": "0.25.1",
+        "after": "0.26.1",
+        "kind": "direct"
+      }
+    ],
+    "before": {
+      "python": "3.12.16",
+      "resolution": "checked-in uv.lock",
+      "lock_sha256": "66302439f3e1cca6e2ac2bbc6740afa382ee96d621199f4e5193e3a21c0252de",
+      "check": {
+        "exit": 0,
+        "error": "",
+        "passed": null,
+        "summary": "Usage: -c [OPTIONS] COMMAND [ARGS]..."
+      }
+    },
+    "after": {
+      "python": "3.12.16",
+      "resolution": "checked-in uv.lock",
+      "lock_sha256": "f718cb4bd1749aac21c4e753958f42a398264f7c53a6d192995ea7665abe3d50",
+      "check": {
+        "exit": 1,
+        "error": "ModuleNotFoundError: No module named 'click'",
+        "passed": null,
+        "summary": "ModuleNotFoundError: No module named 'click'"
+      }
+    },
+    "location": {
+      "file": "src/evidenceforge/cli/commands.py",
+      "line": 35,
+      "call_line": 35,
+      "detail": "ModuleNotFoundError: No module named 'click'",
+      "keyword": null,
+      "chain": [
+        "typer",
+        "click"
+      ],
+      "versions": {},
+      "changed": [
+        "click"
+      ],
+      "dependency_frame": null,
+      "source": "import click"
+    },
+    "patch": "--- a/pyproject.toml\n+++ b/pyproject.toml\n@@ -32,6 +32,7 @@\n ]\n requires-python = \">=3.11\"\n dependencies = [\n+    \"click==8.3.1\",\n     \"pydantic>=2.13.4\",\n     \"typer>=0.26.1\",\n     \"rich>=15.0.0\",\n--- a/uv.lock\n+++ b/uv.lock\n@@ -27,6 +27,18 @@\n sdist = { url = \"https://files.pythonhosted.org/packages/4e/b5/721b8799b04bf9afe054a3899c6cf4e880fcf8563cc71c15610242490a0c/cfgv-3.5.0.tar.gz\", hash = \"sha256:d5b1034354820651caa73ede66a6294d6e95c1b00acc5e9b098e917404669132\", size = 7334, upload-time = \"2025-11-19T20:55:51.612Z\" }\n wheels = [\n     { url = \"https://files.pythonhosted.org/packages/db/3c/33bac158f8ab7f89b2e59426d5fe2e4f63f7ed25df84c036890172b412b5/cfgv-3.5.0-py2.py3-none-any.whl\", hash = \"sha256:a8dc6b26ad22ff227d2634a65cb388215ce6cc96bbcc5cfde7641ae87e8dacc0\", size = 7445, upload-time = \"2025-11-19T20:55:50.744Z\" },\n+]\n+\n+[[package]]\n+name = \"click\"\n+version = \"8.3.1\"\n+source = { registry = \"https://pypi.org/simple\" }\n+dependencies = [\n+    { name = \"colorama\", marker = \"sys_platform == 'win32'\" },\n+]\n+sdist = { url = \"https://files.pythonhosted.org/packages/3d/fa/656b739db8587d7b5dfa22e22ed02566950fbfbcdc20311993483657a5c0/click-8.3.1.tar.gz\", hash = \"sha256:12ff4785d337a1bb490bb7e9c2b1ee5da3112e94a8622f26a6c77f5d2fc6842a\", size = 295065, upload-time = \"2025-11-15T20:45:42.706Z\" }\n+wheels = [\n+    { url = \"https://files.pythonhosted.org/packages/98/78/01c019cdb5d6498122777c1a43056ebb3ebfeef2076d9d026bfe15583b2b/click-8.3.1-py3-none-any.whl\", hash = \"sha256:981153a64e25f12d547d3426c367a4857371575ee7ad18df2a6183ab0545b2a6\", size = 108274, upload-time = \"2025-11-15T20:45:41.139Z\" },\n ]\n \n [[package]]\n@@ -156,6 +168,7 @@\n version = \"1.0.1\"\n source = { editable = \".\" }\n dependencies = [\n+    { name = \"click\" },\n     { name = \"jinja2\" },\n     { name = \"json-logic-qubit\" },\n     { name = \"pydantic\" },\n@@ -179,6 +192,7 @@\n \n [package.metadata]\n requires-dist = [\n+    { name = \"click\", specifier = \"==8.3.1\" },\n     { name = \"jinja2\", specifier = \">=3.1.0\" },\n     { name = \"json-logic-qubit\", specifier = \">=0.9.1\" },\n     { name = \"pre-commit\", marker = \"extra == 'dev'\", specifier = \">=4.6.0\" },\n",
+    "seconds": 23.85,
+    "timeout": 80
+  }
+}

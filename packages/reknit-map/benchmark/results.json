@@ -1,0 +1,201 @@
+{
+  "node": "v24.22.3",
+  "platform": "win32",
+  "output": [
+    {
+      "repo": "pallets/flask",
+      "sha": "7fff56f5172c48b6f3aedf17ee14ef5c2533dfd1",
+      "files": 83,
+      "coldMs": 433,
+      "tasks": [
+        {
+          "name": "get_debug_flag",
+          "ms": 61,
+          "baselineTokens": 37842,
+          "grepTokens": 630,
+          "grep": {
+            "precision": 0.18181818181818182,
+            "recall": 1,
+            "both": true
+          },
+          "responseTokens": 464,
+          "sourceTokens": 176,
+          "baseline": {
+            "precision": 0.4,
+            "recall": 1,
+            "both": true
+          },
+          "map": {
+            "precision": 0.3333333333333333,
+            "recall": 1,
+            "both": true
+          },
+          "importHit": true,
+          "callerHit": true,
+          "impactHit": true
+        },
+        {
+          "name": "get_root_path",
+          "ms": 51,
+          "baselineTokens": 12028,
+          "grepTokens": 181,
+          "grep": {
+            "precision": 0.6666666666666666,
+            "recall": 1,
+            "both": true
+          },
+          "responseTokens": 343,
+          "sourceTokens": 126,
+          "baseline": {
+            "precision": 1,
+            "recall": 1,
+            "both": true
+          },
+          "map": {
+            "precision": 1,
+            "recall": 1,
+            "both": true
+          },
+          "importHit": true,
+          "callerHit": true,
+          "impactHit": true
+        }
+      ],
+      "docsConsistent": true,
+      "incrementalMs": 189,
+      "reparsed": 1,
+      "driftDetected": true,
+      "processPeakKiB": 207504
+    },
+    {
+      "repo": "expressjs/express",
+      "sha": "cd7d4397c398a3f3ecadeaf9ef6ac1377bd414c4",
+      "files": 137,
+      "coldMs": 452,
+      "tasks": [
+        {
+          "name": "compileETag",
+          "ms": 70,
+          "baselineTokens": 4948,
+          "grepTokens": 170,
+          "grep": {
+            "precision": 0.6666666666666666,
+            "recall": 1,
+            "both": true
+          },
+          "responseTokens": 228,
+          "sourceTokens": 77,
+          "baseline": {
+            "precision": 1,
+            "recall": 1,
+            "both": true
+          },
+          "map": {
+            "precision": 1,
+            "recall": 1,
+            "both": true
+          },
+          "importHit": true,
+          "callerHit": true,
+          "impactHit": true
+        },
+        {
+          "name": "normalizeType",
+          "ms": 67,
+          "baselineTokens": 7825,
+          "grepTokens": 393,
+          "grep": {
+            "precision": 0.2857142857142857,
+            "recall": 1,
+            "both": true
+          },
+          "responseTokens": 359,
+          "sourceTokens": 183,
+          "baseline": {
+            "precision": 1,
+            "recall": 1,
+            "both": true
+          },
+          "map": {
+            "precision": 0.6666666666666666,
+            "recall": 1,
+            "both": true
+          },
+          "importHit": true,
+          "callerHit": true,
+          "impactHit": true
+        }
+      ],
+      "docsConsistent": true,
+      "incrementalMs": 239,
+      "reparsed": 1,
+      "driftDetected": true,
+      "processPeakKiB": 267172
+    },
+    {
+      "repo": "sindresorhus/ky",
+      "sha": "f9a9f3889752d033f06335868fc44877fca04953",
+      "files": 33,
+      "coldMs": 142,
+      "tasks": [
+        {
+          "name": "normalizeRetryOptions",
+          "ms": 19,
+          "baselineTokens": 3187,
+          "grepTokens": 259,
+          "grep": {
+            "precision": 0.6666666666666666,
+            "recall": 1,
+            "both": true
+          },
+          "responseTokens": 281,
+          "sourceTokens": 109,
+          "baseline": {
+            "precision": 1,
+            "recall": 1,
+            "both": true
+          },
+          "map": {
+            "precision": 1,
+            "recall": 1,
+            "both": true
+          },
+          "importHit": true,
+          "callerHit": true,
+          "impactHit": true
+        },
+        {
+          "name": "findUnknownOptions",
+          "ms": 18,
+          "baselineTokens": 2948,
+          "grepTokens": 186,
+          "grep": {
+            "precision": 0.6666666666666666,
+            "recall": 1,
+            "both": true
+          },
+          "responseTokens": 288,
+          "sourceTokens": 117,
+          "baseline": {
+            "precision": 1,
+            "recall": 1,
+            "both": true
+          },
+          "map": {
+            "precision": 1,
+            "recall": 1,
+            "both": true
+          },
+          "importHit": true,
+          "callerHit": true,
+          "impactHit": true
+        }
+      ],
+      "docsConsistent": true,
+      "incrementalMs": 61,
+      "reparsed": 1,
+      "driftDetected": true,
+      "processPeakKiB": 301736
+    }
+  ]
+}

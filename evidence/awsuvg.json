@@ -1,0 +1,118 @@
+{
+  "state": "done",
+  "revision": {
+    "full_name": "Noai-oss/uvg",
+    "sha": "00f0b042a5e854ac197e0ff28bfd93544a4dc9fb",
+    "folder": "",
+    "keep": "typer",
+    "test": false,
+    "pr": {
+      "number": 25,
+      "base": "41ada0dcd28cd7e52b948a6fea496922635ba945",
+      "target": "41ada0dcd28cd7e52b948a6fea496922635ba945",
+      "check": "help"
+    },
+    "public": true
+  },
+  "stage": "PR review complete",
+  "error": null,
+  "report": {
+    "base": "41ada0dcd28cd7e52b948a6fea496922635ba945",
+    "head": "00f0b042a5e854ac197e0ff28bfd93544a4dc9fb",
+    "repo": "Noai-oss/uvg",
+    "command": [
+      "python",
+      "-c",
+      "from uvg.__main__ import main; raise SystemExit(main())",
+      "--help"
+    ],
+    "uv": "0.8.22",
+    "protected": [
+      "typer"
+    ],
+    "blocking": false,
+    "trials": [
+      {
+        "steps": [
+          "Declare click==8.4.1 directly"
+        ],
+        "diff": "--- a/pyproject.toml\n+++ b/pyproject.toml\n@@ -8,6 +8,7 @@\n ]\n requires-python = \">=3.12\"\n dependencies = [\n+    \"click==8.4.1\",\n     \"typer>=0.24.1\",\n ]\n \n--- a/uv.lock\n+++ b/uv.lock\n@@ -9,6 +9,18 @@\n sdist = { url = \"https://files.pythonhosted.org/packages/57/ba/046ceea27344560984e26a590f90bc7f4a75b06701f653222458922b558c/annotated_doc-0.0.4.tar.gz\", hash = \"sha256:fbcda96e87e9c92ad167c2e53839e57503ecfda18804ea28102353485033faa4\", size = 7288, upload-time = \"2025-11-10T22:07:42.062Z\" }\n wheels = [\n     { url = \"https://files.pythonhosted.org/packages/1e/d3/26bf1008eb3d2daa8ef4cacc7f3bfdc11818d111f7e2d0201bc6e3b49d45/annotated_doc-0.0.4-py3-none-any.whl\", hash = \"sha256:571ac1dc6991c450b25a9c2d84a3705e2ae7a53467b5d111c24fa8baabbed320\", size = 5303, upload-time = \"2025-11-10T22:07:40.673Z\" },\n+]\n+\n+[[package]]\n+name = \"click\"\n+version = \"8.4.1\"\n+source = { registry = \"https://pypi.org/simple\" }\n+dependencies = [\n+    { name = \"colorama\", marker = \"sys_platform == 'win32'\" },\n+]\n+sdist = { url = \"https://files.pythonhosted.org/packages/9b/98/518d8e5081007684232226f475082b30087d0f585e8457db087298259f49/click-8.4.1.tar.gz\", hash = \"sha256:918b5633eddf6b41c32d4f454bf0de810065c74e3f7dbf8ee5452f8be88d3e96\", size = 353007, upload-time = \"2026-05-22T04:08:37.769Z\" }\n+wheels = [\n+    { url = \"https://files.pythonhosted.org/packages/c7/0d/67e5b4109ea4a837e80daa87c2c696711955e40449a97e8926672534def2/click-8.4.1-py3-none-any.whl\", hash = \"sha256:482be17c6991b8c19c5429a1e995d9b0efdbb63172824c41f99965dc0ade8ec2\", size = 116639, upload-time = \"2026-05-22T04:08:35.26Z\" },\n ]\n \n [[package]]\n@@ -222,6 +234,7 @@\n version = \"0.1.2\"\n source = { editable = \".\" }\n dependencies = [\n+    { name = \"click\" },\n     { name = \"typer\" },\n ]\n \n@@ -235,7 +248,10 @@\n ]\n \n [package.metadata]\n-requires-dist = [{ name = \"typer\", specifier = \">=0.24.1\" }]\n+requires-dist = [\n+    { name = \"click\", specifier = \"==8.4.1\" },\n+    { name = \"typer\", specifier = \">=0.24.1\" },\n+]\n \n [package.metadata.requires-dev]\n dev = [\n",
+        "changes": [
+          {
+            "name": "click",
+            "before": null,
+            "after": "8.4.1",
+            "kind": "direct"
+          }
+        ],
+        "lock_sha256": "9f713856268707267da1220dc635326a0e965783e74135e2c3cf8ac9ee2a39f2",
+        "check": {
+          "exit": 0,
+          "error": "",
+          "passed": null,
+          "summary": "Usage: uvg [OPTIONS] COMMAND [ARGS]..."
+        }
+      }
+    ],
+    "verdict": "Repair verified for this check",
+    "limit": 3,
+    "no_dev": true,
+    "forward": true,
+    "changes": [
+      {
+        "name": "click",
+        "before": "8.4.1",
+        "after": null,
+        "kind": "transitive"
+      },
+      {
+        "name": "typer",
+        "before": "0.25.1",
+        "after": "0.26.1",
+        "kind": "direct"
+      }
+    ],
+    "before": {
+      "python": "3.12.16",
+      "resolution": "checked-in uv.lock",
+      "lock_sha256": "32d1fbe77ab4374fdff9ab06bd20133ae0ad93b373dc5469a66bff9d69b867af",
+      "check": {
+        "exit": 0,
+        "error": "",
+        "passed": null,
+        "summary": "Usage: uvg [OPTIONS] COMMAND [ARGS]..."
+      }
+    },
+    "after": {
+      "python": "3.12.16",
+      "resolution": "checked-in uv.lock",
+      "lock_sha256": "86af93fe457cc2714003d654454a06993add08a03a5e39ce45fab9b2b88b2c55",
+      "check": {
+        "exit": 1,
+        "error": "ModuleNotFoundError: No module named 'click'",
+        "passed": null,
+        "summary": "ModuleNotFoundError: No module named 'click'"
+      }
+    },
+    "location": {
+      "file": "src/uvg/__main__.py",
+      "line": 6,
+      "call_line": 6,
+      "detail": "ModuleNotFoundError: No module named 'click'",
+      "keyword": null,
+      "chain": [
+        "typer",
+        "click"
+      ],
+      "versions": {},
+      "changed": [
+        "click"
+      ],
+      "dependency_frame": null,
+      "source": "import click"
+    },
+    "patch": "--- a/pyproject.toml\n+++ b/pyproject.toml\n@@ -8,6 +8,7 @@\n ]\n requires-python = \">=3.12\"\n dependencies = [\n+    \"click==8.4.1\",\n     \"typer>=0.24.1\",\n ]\n \n--- a/uv.lock\n+++ b/uv.lock\n@@ -9,6 +9,18 @@\n sdist = { url = \"https://files.pythonhosted.org/packages/57/ba/046ceea27344560984e26a590f90bc7f4a75b06701f653222458922b558c/annotated_doc-0.0.4.tar.gz\", hash = \"sha256:fbcda96e87e9c92ad167c2e53839e57503ecfda18804ea28102353485033faa4\", size = 7288, upload-time = \"2025-11-10T22:07:42.062Z\" }\n wheels = [\n     { url = \"https://files.pythonhosted.org/packages/1e/d3/26bf1008eb3d2daa8ef4cacc7f3bfdc11818d111f7e2d0201bc6e3b49d45/annotated_doc-0.0.4-py3-none-any.whl\", hash = \"sha256:571ac1dc6991c450b25a9c2d84a3705e2ae7a53467b5d111c24fa8baabbed320\", size = 5303, upload-time = \"2025-11-10T22:07:40.673Z\" },\n+]\n+\n+[[package]]\n+name = \"click\"\n+version = \"8.4.1\"\n+source = { registry = \"https://pypi.org/simple\" }\n+dependencies = [\n+    { name = \"colorama\", marker = \"sys_platform == 'win32'\" },\n+]\n+sdist = { url = \"https://files.pythonhosted.org/packages/9b/98/518d8e5081007684232226f475082b30087d0f585e8457db087298259f49/click-8.4.1.tar.gz\", hash = \"sha256:918b5633eddf6b41c32d4f454bf0de810065c74e3f7dbf8ee5452f8be88d3e96\", size = 353007, upload-time = \"2026-05-22T04:08:37.769Z\" }\n+wheels = [\n+    { url = \"https://files.pythonhosted.org/packages/c7/0d/67e5b4109ea4a837e80daa87c2c696711955e40449a97e8926672534def2/click-8.4.1-py3-none-any.whl\", hash = \"sha256:482be17c6991b8c19c5429a1e995d9b0efdbb63172824c41f99965dc0ade8ec2\", size = 116639, upload-time = \"2026-05-22T04:08:35.26Z\" },\n ]\n \n [[package]]\n@@ -222,6 +234,7 @@\n version = \"0.1.2\"\n source = { editable = \".\" }\n dependencies = [\n+    { name = \"click\" },\n     { name = \"typer\" },\n ]\n \n@@ -235,7 +248,10 @@\n ]\n \n [package.metadata]\n-requires-dist = [{ name = \"typer\", specifier = \">=0.24.1\" }]\n+requires-dist = [\n+    { name = \"click\", specifier = \"==8.4.1\" },\n+    { name = \"typer\", specifier = \">=0.24.1\" },\n+]\n \n [package.metadata.requires-dev]\n dev = [\n",
+    "seconds": 10.7,
+    "timeout": 80
+  }
+}

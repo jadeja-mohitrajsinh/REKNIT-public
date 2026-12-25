@@ -1,0 +1,648 @@
+{
+  "aws": [
+    {
+      "report": {
+        "base": "ee1314b513277d1dd9dbec0d04f490b91fd85178",
+        "head": "3803fc051886fb448ca36abace71d62d3e7e5628",
+        "repo": "jayluxferro/iot-data-integrity-protocol",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "-q",
+          "--tb=short"
+        ],
+        "uv": "0.8.22",
+        "protected": [
+          "pytest"
+        ],
+        "blocking": false,
+        "trials": [],
+        "verdict": "Check passed on both revisions",
+        "limit": 3,
+        "no_dev": false,
+        "forward": true,
+        "changes": [
+          {
+            "name": "pytest",
+            "before": "9.0.2",
+            "after": "9.0.3",
+            "kind": "direct"
+          }
+        ],
+        "before": {
+          "python": "3.12.16",
+          "resolution": "checked-in uv.lock",
+          "lock_sha256": "e03166a1c78eb9618ef6a2f2f24343f671782a04caf61152269bf5bc1af7068e",
+          "check": {
+            "exit": 0,
+            "error": "",
+            "passed": 56,
+            "summary": "56 passed in 0.18s"
+          }
+        },
+        "after": {
+          "python": "3.12.16",
+          "resolution": "checked-in uv.lock",
+          "lock_sha256": "e0b96c185d8d740dad1a49f440afd4b1f94008e23b30f60a39d66d6d55a0f6d5",
+          "check": {
+            "exit": 0,
+            "error": "",
+            "passed": 56,
+            "summary": "56 passed in 0.18s"
+          }
+        },
+        "seconds": 8.08,
+        "timeout": 80
+      },
+      "revision": {
+        "full_name": "jayluxferro/iot-data-integrity-protocol",
+        "sha": "3803fc051886fb448ca36abace71d62d3e7e5628",
+        "folder": "",
+        "keep": "pytest",
+        "test": false,
+        "pr": {
+          "number": 2,
+          "base": "ee1314b513277d1dd9dbec0d04f490b91fd85178",
+          "target": "6ea2c3ab6f9dcc860895d14aaac918b88edb06b0",
+          "check": "pytest"
+        },
+        "public": true
+      },
+      "stage": "PR review complete",
+      "state": "done",
+      "scope": "56 tests on both commits using the PR merge base."
+    },
+    {
+      "report": {
+        "base": "dfc5609d320730d9564cac7350cde4a6ebb18c64",
+        "head": "a63b98d62da1bdef66344d44919ce0961ae83800",
+        "repo": "argovaerts/ics2dav",
+        "command": [
+          "python",
+          "-c",
+          "import http.server, threading, pathlib, sys, importlib\ndownload=getattr(importlib.import_module(sys.argv[1]),sys.argv[2])\npayload=b'BEGIN:VCALENDAR\\r\\nVERSION:2.0\\r\\nEND:VCALENDAR\\r\\n'\nclass Fixture(http.server.BaseHTTPRequestHandler):\n    def do_GET(self):\n        self.send_response(200)\n        self.send_header('Content-Type','text/calendar')\n        self.end_headers()\n        self.wfile.write(payload)\nwith http.server.HTTPServer(('127.0.0.1',0), Fixture) as server:\n    threading.Thread(target=server.serve_forever,daemon=True).start()\n    path=pathlib.Path('/tmp/review.ics')\n    download('http://127.0.0.1:%s/events.ics'%server.server_port,str(path))\n    assert path.read_bytes()==payload\n    print('Loopback download matched fixture bytes')\n",
+          "main",
+          "download_ics_file"
+        ],
+        "uv": "0.8.22",
+        "protected": [
+          "requests"
+        ],
+        "blocking": false,
+        "trials": [],
+        "verdict": "Check passed on both revisions",
+        "limit": 3,
+        "no_dev": true,
+        "forward": true,
+        "changes": [
+          {
+            "name": "requests",
+            "before": "2.32.5",
+            "after": "2.34.2",
+            "kind": "direct"
+          }
+        ],
+        "before": {
+          "python": "3.12.16",
+          "resolution": "fresh resolution (lock failed offline validation)",
+          "profile": "--no-dev",
+          "lock_sha256": "2028e1fe0ce19e25d82dc18f54a2ab2bf75a6f6a8943c04019dac818cb60f143",
+          "check": {
+            "exit": 0,
+            "error": "",
+            "passed": null,
+            "summary": "Loopback download matched fixture bytes"
+          }
+        },
+        "after": {
+          "python": "3.12.16",
+          "resolution": "checked-in uv.lock",
+          "profile": "--no-dev",
+          "lock_sha256": "47e6adcd905f868f65fd821a2673f8e10512dadb03ad5663a97f01c378c395bd",
+          "check": {
+            "exit": 0,
+            "error": "",
+            "passed": null,
+            "summary": "Loopback download matched fixture bytes"
+          }
+        },
+        "seconds": 10.47,
+        "timeout": 80,
+        "architecture": "x86_64"
+      },
+      "revision": {
+        "full_name": "argovaerts/ics2dav",
+        "sha": "a63b98d62da1bdef66344d44919ce0961ae83800",
+        "folder": "",
+        "keep": "requests",
+        "test": false,
+        "pr": {
+          "number": 10,
+          "base": "dfc5609d320730d9564cac7350cde4a6ebb18c64",
+          "target": "dfc5609d320730d9564cac7350cde4a6ebb18c64",
+          "check": "help"
+        },
+        "public": true
+      },
+      "stage": "PR review complete",
+      "state": "done",
+      "scope": "Download helper only. Loopback HTTP fixture, temporary base resolution."
+    },
+    {
+      "report": {
+        "base": "f8f14b7c0ad5fa60bf66d5fd23b556138de0179b",
+        "head": "77221a35ea9238ef9b803a5d012cda72a77e7d6b",
+        "repo": "Reddan/checkpointer",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "-q",
+          "--tb=short"
+        ],
+        "uv": "0.8.22",
+        "protected": [
+          "jinja2"
+        ],
+        "blocking": false,
+        "trials": [],
+        "verdict": "Check passed on both revisions",
+        "limit": 3,
+        "no_dev": false,
+        "forward": true,
+        "changes": [
+          {
+            "name": "jinja2",
+            "before": "3.1.5",
+            "after": "3.1.6",
+            "kind": "transitive"
+          }
+        ],
+        "before": {
+          "python": "3.11.18",
+          "resolution": "checked-in uv.lock",
+          "profile": "--group dev",
+          "lock_sha256": "185222e77a99ffd23f82756712aaa0a6d087398ca7613371b4d4533e2e9dbe76",
+          "check": {
+            "exit": 0,
+            "error": "",
+            "passed": 21,
+            "summary": "21 passed, 1 warning in 12.85s"
+          }
+        },
+        "after": {
+          "python": "3.11.18",
+          "resolution": "checked-in uv.lock",
+          "profile": "--group dev",
+          "lock_sha256": "19058504abfd49f9f2b7ba07cca20aa0cb9bca020f71ed89702d584791d2f30e",
+          "check": {
+            "exit": 0,
+            "error": "",
+            "passed": 21,
+            "summary": "21 passed, 1 warning in 4.60s"
+          }
+        },
+        "seconds": 46.01,
+        "timeout": 80,
+        "architecture": "aarch64"
+      },
+      "revision": {
+        "full_name": "Reddan/checkpointer",
+        "sha": "77221a35ea9238ef9b803a5d012cda72a77e7d6b",
+        "folder": "",
+        "keep": "jinja2",
+        "test": false,
+        "pr": {
+          "number": 2,
+          "base": "f8f14b7c0ad5fa60bf66d5fd23b556138de0179b",
+          "target": "348dbbd19a3330da137aadda66a13816ff6bd2b4",
+          "check": "pytest"
+        },
+        "public": true
+      },
+      "stage": "PR review complete",
+      "state": "done",
+      "scope": "21 tests on each commit. Native ARM64, PR merge base."
+    },
+    {
+      "report": {
+        "base": "7f8c1c49ab4a40aba2064328a5fb81ca9bf220b5",
+        "head": "d63a2ce57824de05be7180ed739fd9283f877e45",
+        "repo": "dgrant/carlog",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "-q",
+          "--tb=short"
+        ],
+        "uv": "0.8.22",
+        "protected": [
+          "requests"
+        ],
+        "blocking": false,
+        "trials": [],
+        "verdict": "Check passed on both revisions",
+        "limit": 3,
+        "no_dev": false,
+        "forward": true,
+        "changes": [
+          {
+            "name": "requests",
+            "before": "2.32.5",
+            "after": "2.33.0",
+            "kind": "transitive"
+          }
+        ],
+        "before": {
+          "python": "3.14.11",
+          "resolution": "checked-in uv.lock + offline builds of mysqlclient",
+          "profile": "--extra dev \u00b7 Chromium headless",
+          "lock_sha256": "c73b838c69232a7f48a892717d85baf2896b92bf25891fe7c3c0796d4ef90d4b",
+          "check": {
+            "exit": 0,
+            "error": "",
+            "passed": 78,
+            "summary": "78 passed in 14.12s"
+          }
+        },
+        "after": {
+          "python": "3.14.11",
+          "resolution": "checked-in uv.lock + offline builds of mysqlclient",
+          "profile": "--extra dev \u00b7 Chromium headless",
+          "lock_sha256": "c833907fd2ad59f21f91b916cb7dede94a611ca12658cec9c987a7e741450cd9",
+          "check": {
+            "exit": 0,
+            "error": "",
+            "passed": 78,
+            "summary": "78 passed in 8.03s"
+          }
+        },
+        "seconds": 137.97,
+        "timeout": 80,
+        "architecture": "x86_64"
+      },
+      "revision": {
+        "full_name": "dgrant/carlog",
+        "sha": "d63a2ce57824de05be7180ed739fd9283f877e45",
+        "folder": "",
+        "keep": "requests",
+        "test": false,
+        "pr": {
+          "number": 431,
+          "base": "7f8c1c49ab4a40aba2064328a5fb81ca9bf220b5",
+          "target": "7f8c1c49ab4a40aba2064328a5fb81ca9bf220b5",
+          "check": "pytest"
+        },
+        "public": true
+      },
+      "stage": "PR review complete",
+      "state": "done",
+      "scope": "Full pytest suite with headless Chromium."
+    },
+    {
+      "report": {
+        "base": "1b0cc5806d9bb94d7f0fbfad727cfd8f6917e027",
+        "head": "c7cd2070ace31da4cdc078cbf66225283d640216",
+        "repo": "KalleDK/py-bitwarden-rest-client",
+        "command": [
+          "python",
+          "-c",
+          "from bitwarden_rest_client.cli.app import main; raise SystemExit(main())",
+          "--help"
+        ],
+        "uv": "0.8.22",
+        "protected": [
+          "typer"
+        ],
+        "blocking": false,
+        "trials": [],
+        "verdict": "Check passed on both revisions",
+        "limit": 3,
+        "no_dev": true,
+        "forward": true,
+        "changes": [
+          {
+            "name": "annotated-doc",
+            "before": null,
+            "after": "0.0.4",
+            "kind": "transitive"
+          },
+          {
+            "name": "typer",
+            "before": "0.21.1",
+            "after": "0.24.2",
+            "kind": "direct"
+          }
+        ],
+        "before": {
+          "python": "3.13.18",
+          "resolution": "checked-in uv.lock",
+          "profile": "--no-dev --extra cli",
+          "lock_sha256": "0650d112beb83e713f4fa9612540ee78e0ca4ccbb287927c11586cdbf2c8f717",
+          "check": {
+            "exit": 0,
+            "error": "",
+            "passed": null,
+            "summary": "Usage: -c [OPTIONS] COMMAND [ARGS]..."
+          }
+        },
+        "after": {
+          "python": "3.13.18",
+          "resolution": "checked-in uv.lock",
+          "profile": "--no-dev --extra cli",
+          "lock_sha256": "20b4c4ea452f9267e3ff792965c9302bc7eaa053dceb2e3c32dd2a6f0cc01503",
+          "check": {
+            "exit": 0,
+            "error": "",
+            "passed": null,
+            "summary": "Usage: -c [OPTIONS] COMMAND [ARGS]..."
+          }
+        },
+        "seconds": 9.95,
+        "timeout": 80,
+        "architecture": "x86_64"
+      },
+      "revision": {
+        "full_name": "KalleDK/py-bitwarden-rest-client",
+        "sha": "c7cd2070ace31da4cdc078cbf66225283d640216",
+        "folder": "",
+        "keep": "typer",
+        "test": false,
+        "pr": {
+          "number": 27,
+          "base": "1b0cc5806d9bb94d7f0fbfad727cfd8f6917e027",
+          "target": "1b0cc5806d9bb94d7f0fbfad727cfd8f6917e027",
+          "check": "help"
+        },
+        "public": true
+      },
+      "stage": "PR review complete",
+      "state": "done",
+      "scope": "CLI help with the declared cli extra."
+    }
+  ],
+  "operations": [
+    {
+      "repo": "crate/crate-operator",
+      "number": 752,
+      "package": "pytest-asyncio",
+      "file": "tests/conftest.py",
+      "manifest": "setup.py",
+      "base": "ff0ab4d223fb245e968a3f3986f4f2373fc42a60",
+      "head": "f8b15569e551cac8fdaaa52064c9963cadf97b68",
+      "title": "Bump pytest-asyncio from 0.26.0 to 1.0.0",
+      "base_result": {
+        "pins": {
+          "iniconfig": "2.3.1",
+          "packaging": "26.4",
+          "pluggy": "1.7.0",
+          "pygments": "2.21.1",
+          "pytest": "8.4.1",
+          "pytest-asyncio": "0.26.0"
+        },
+        "python": "3.11.18",
+        "requirements": [
+          "pytest==8.4.1",
+          "pytest-asyncio==0.26.0"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "-q",
+          "--tb=short"
+        ],
+        "source_sha256": "218a1fdd426578fa5d45d1511ab24957efcd378f7ec4d9b5a52ae10d7c1f856e",
+        "check": {
+          "exit": 0,
+          "log": ".                                                                        [100%]\n=============================== warnings summary ===============================\n../../env/lib/python3.11/site-packages/pytest_asyncio/plugin.py:272\n  /env/lib/python3.11/site-packages/pytest_asyncio/plugin.py:272: PytestDeprecationWarning: cleanup_handler is asynchronous and explicitly requests the \"event_loop\" fixture. Asynchronous fixtures and test functions should use \"asyncio.get_running_loop()\" instead.\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 1 warning in 0.01s\n"
+        }
+      },
+      "head_result": {
+        "pins": {
+          "iniconfig": "2.3.1",
+          "packaging": "26.4",
+          "pluggy": "1.7.0",
+          "pygments": "2.21.1",
+          "pytest": "8.4.1",
+          "pytest-asyncio": "1.1.0"
+        },
+        "python": "3.11.18",
+        "requirements": [
+          "pytest==8.4.1",
+          "pytest-asyncio==1.1.0"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "-q",
+          "--tb=short"
+        ],
+        "source_sha256": "218a1fdd426578fa5d45d1511ab24957efcd378f7ec4d9b5a52ae10d7c1f856e",
+        "check": {
+          "exit": 1,
+          "log": "E                                                                        [100%]\n==================================== ERRORS ====================================\n________________________ ERROR at setup of test_fixture ________________________\nfile test_operation.py, line 1\n  def test_fixture(cleanup_handler):\nfile conftest.py, line 167\n  @pytest_asyncio.fixture\n  async def cleanup_handler(event_loop):\n      handlers = []\n      yield handlers\n      await asyncio.gather(*handlers, return_exceptions=True)\nE       fixture 'event_loop' not found\n>       available fixtures: _class_scoped_runner, _function_scoped_runner, _module_scoped_runner, _package_scoped_runner, _session_scoped_runner, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, cleanup_handler, doctest_namespace, event_loop_policy, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory, unused_tcp_port, unused_tcp_port_factory, unused_udp_port, unused_udp_port_factory\n>       use 'pytest --fixtures [testpath]' for help on them.\n\nconftest.py:167\n=========================== short test summary info ============================\nERROR test_operation.py::test_fixture\n1 error in 0.01s\n"
+        }
+      },
+      "attempts": [
+        {
+          "lines": [
+            168
+          ],
+          "check": {
+            "exit": 0,
+            "log": ".                                                                        [100%]\n1 passed in 0.01s\n"
+          }
+        }
+      ],
+      "patch": "--- a/tests/conftest.py\n+++ b/tests/conftest.py\n@@ -165,7 +165,7 @@\n \n \n @pytest_asyncio.fixture\n-async def cleanup_handler(event_loop):\n+async def cleanup_handler():\n     handlers = []\n     yield handlers\n     await asyncio.gather(*handlers, return_exceptions=True)\n",
+      "seconds": 28.94,
+      "scope": "pytest-asyncio 0.26.0 \u2192 1.1.0 \u00b7 Extracted cleanup fixture with pytest 8.4.1.",
+      "failure": "Line 168 requested the removed event_loop fixture. Removing the unused parameter restored setup and teardown."
+    },
+    {
+      "repo": "Pfed-prog/casper_QR",
+      "number": 37,
+      "package": "pillow",
+      "file": "application.py",
+      "base": "1517b100a2cf16f4972aeef6ec4deff1b7720b1a",
+      "head": "6cc31f06958c1a73cddd31ad825750b18d5a4fae",
+      "title": "Bump pillow from 9.5.0 to 10.0.0",
+      "base_result": {
+        "pins": {
+          "blinker": "1.9.0",
+          "click": "8.1.3",
+          "colorama": "0.4.6",
+          "flask": "2.3.2",
+          "itsdangerous": "2.1.2",
+          "jinja2": "3.1.2",
+          "markupsafe": "2.1.2",
+          "pillow": "9.5.0",
+          "pypng": "0.20220715.0",
+          "qrcode": "7.4.1",
+          "typing-extensions": "4.16.0",
+          "werkzeug": "2.3.3"
+        },
+        "python": "3.11.18",
+        "requirements": [
+          "click==8.1.3",
+          "colorama==0.4.6",
+          "Flask==2.3.2",
+          "itsdangerous==2.1.2",
+          "Jinja2==3.1.2",
+          "MarkupSafe==2.1.2",
+          "Pillow==9.5.0",
+          "qrcode==7.4.1",
+          "Werkzeug==2.3.3"
+        ],
+        "command": [
+          "python",
+          "-c",
+          "from application import generate_image\nout=generate_image('test')\nassert out.size==(400,400) and out.mode=='RGB'\nprint('400x400 RGB output')\n"
+        ],
+        "source_sha256": "56217faf20516769c5dd44d7587402d0f3c1e0a328dd79e4443a94c846251c44",
+        "check": {
+          "exit": 0,
+          "log": "400x400 RGB output\n"
+        }
+      },
+      "head_result": {
+        "pins": {
+          "blinker": "1.9.0",
+          "click": "8.1.3",
+          "colorama": "0.4.6",
+          "flask": "2.3.2",
+          "itsdangerous": "2.1.2",
+          "jinja2": "3.1.2",
+          "markupsafe": "2.1.2",
+          "pillow": "10.0.0",
+          "pypng": "0.20220715.0",
+          "qrcode": "7.4.1",
+          "typing-extensions": "4.16.0",
+          "werkzeug": "2.3.3"
+        },
+        "python": "3.11.18",
+        "requirements": [
+          "click==8.1.3",
+          "colorama==0.4.6",
+          "Flask==2.3.2",
+          "itsdangerous==2.1.2",
+          "Jinja2==3.1.2",
+          "MarkupSafe==2.1.2",
+          "Pillow==10.0.0",
+          "qrcode==7.4.1",
+          "Werkzeug==2.3.3"
+        ],
+        "command": [
+          "python",
+          "-c",
+          "from application import generate_image\nout=generate_image('test')\nassert out.size==(400,400) and out.mode=='RGB'\nprint('400x400 RGB output')\n"
+        ],
+        "source_sha256": "56217faf20516769c5dd44d7587402d0f3c1e0a328dd79e4443a94c846251c44",
+        "check": {
+          "exit": 1,
+          "log": "Traceback (most recent call last):\n  File \"<string>\", line 2, in <module>\n  File \"application.py\", line 47, in generate_image\n    logo = logo.resize((basewidth, hsize), Image.ANTIALIAS)\n                                           ^^^^^^^^^^^^^^^\nAttributeError: module 'PIL.Image' has no attribute 'ANTIALIAS'\n"
+        }
+      },
+      "attempts": [
+        {
+          "lines": [
+            47
+          ],
+          "check": {
+            "exit": 1,
+            "log": "Traceback (most recent call last):\n  File \"<string>\", line 2, in <module>\n  File \"application.py\", line 63, in generate_image\n    return QRimg.resize((400, 400), Image.ANTIALIAS)\n                                    ^^^^^^^^^^^^^^^\nAttributeError: module 'PIL.Image' has no attribute 'ANTIALIAS'\n"
+          }
+        },
+        {
+          "lines": [
+            63
+          ],
+          "check": {
+            "exit": 1,
+            "log": "Traceback (most recent call last):\n  File \"<string>\", line 2, in <module>\n  File \"application.py\", line 47, in generate_image\n    logo = logo.resize((basewidth, hsize), Image.ANTIALIAS)\n                                           ^^^^^^^^^^^^^^^\nAttributeError: module 'PIL.Image' has no attribute 'ANTIALIAS'\n"
+          }
+        },
+        {
+          "lines": [
+            47,
+            63
+          ],
+          "check": {
+            "exit": 0,
+            "log": "400x400 RGB output\n"
+          }
+        }
+      ],
+      "patch": "--- a/application.py\n+++ b/application.py\n@@ -44,7 +44,7 @@\n     # adjust image size\n     wpercent = (basewidth/float(logo.size[0]))\n     hsize = int((float(logo.size[1])*float(wpercent)))\n-    logo = logo.resize((basewidth, hsize), Image.ANTIALIAS)\n+    logo = logo.resize((basewidth, hsize), Image.Resampling.LANCZOS)\n \n     # adding color to QR code\n     QRimg = QRcode.make_image(\n@@ -60,7 +60,7 @@\n     QRimg.paste(logo,pos)# put QRimg.paste(logo,pos,log) to make the logo fully transparent\n \n     # set size of QR code\n-    return QRimg.resize((400, 400), Image.ANTIALIAS)\n+    return QRimg.resize((400, 400), Image.Resampling.LANCZOS)\n \n @app.route(\"/\", methods=[\"GET\",\"POST\"])\n def home():\n",
+      "seconds": 33.55,
+      "scope": "Pillow 9.5.0 \u2192 10.0.0 \u00b7 Real QR function, original logo and project requirements.",
+      "failure": "Lines 47 and 63 used the removed ANTIALIAS constant. Both single edits failed. Changing both produced a 400 \u00d7 400 RGB image."
+    },
+    {
+      "repo": "Flippchen/PorscheClassifierLambda",
+      "number": 15,
+      "package": "pillow",
+      "file": "utilities/prepare_images.py",
+      "base": "e5f2fd8984e06c140a037bf73fffd32e1e7d52e7",
+      "head": "93151568322f3b1bf4e98e695abfd29c6011481f",
+      "title": "Bump pillow from 9.3.0 to 10.0.0",
+      "base_result": {
+        "pins": {
+          "pillow": "9.3.0"
+        },
+        "python": "3.11.18",
+        "requirements": [
+          "Pillow==9.3.0"
+        ],
+        "command": [
+          "python",
+          "-c",
+          "from prepare_images import resize_and_pad_image\nfrom PIL import Image\nim = Image.new('RGBA',(20,10),'red')\nout = resize_and_pad_image(im,(16,16))\nassert out.size==(16,16) and out.getpixel((8,8))==(255,0,0,255)\nassert out.getpixel((0,0))==(0,0,0,0)\nprint('16x16, red center and transparent padding')\n"
+        ],
+        "source_sha256": "1148f968ffb632a8e61f2d1179a8eae7d887ff03a464fa2a55452960af55d7b9",
+        "check": {
+          "exit": 0,
+          "log": "16x16, red center and transparent padding\n"
+        }
+      },
+      "head_result": {
+        "pins": {
+          "pillow": "10.0.0"
+        },
+        "python": "3.11.18",
+        "requirements": [
+          "Pillow==10.0.0"
+        ],
+        "command": [
+          "python",
+          "-c",
+          "from prepare_images import resize_and_pad_image\nfrom PIL import Image\nim = Image.new('RGBA',(20,10),'red')\nout = resize_and_pad_image(im,(16,16))\nassert out.size==(16,16) and out.getpixel((8,8))==(255,0,0,255)\nassert out.getpixel((0,0))==(0,0,0,0)\nprint('16x16, red center and transparent padding')\n"
+        ],
+        "source_sha256": "1148f968ffb632a8e61f2d1179a8eae7d887ff03a464fa2a55452960af55d7b9",
+        "check": {
+          "exit": 1,
+          "log": "Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"prepare_images.py\", line 73, in resize_and_pad_image\n    resized_image = image.resize((new_width, new_height), Image.ANTIALIAS)\n                                                          ^^^^^^^^^^^^^^^\nAttributeError: module 'PIL.Image' has no attribute 'ANTIALIAS'\n"
+        }
+      },
+      "attempts": [
+        {
+          "lines": [
+            73
+          ],
+          "check": {
+            "exit": 0,
+            "log": "16x16, red center and transparent padding\n"
+          }
+        }
+      ],
+      "patch": "--- a/utilities/prepare_images.py\n+++ b/utilities/prepare_images.py\n@@ -70,7 +70,7 @@\n         new_height = target_size[1]\n \n     # Resize the image while maintaining its aspect ratio\n-    resized_image = image.resize((new_width, new_height), Image.ANTIALIAS)\n+    resized_image = image.resize((new_width, new_height), Image.Resampling.LANCZOS)\n \n     # Calculate padding\n     padding_width = target_size[0] - new_width\n",
+      "seconds": 24.88,
+      "scope": "Pillow 9.3.0 \u2192 10.0.0 \u00b7 Extracted image resizing helper with Pillow only.",
+      "failure": "Line 73 used the removed ANTIALIAS constant. The repair preserved center color, output dimensions and padding."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+.dashboard .impact{min-width:0;background:white;border:1px solid #dedfe6;border-radius:18px;padding:clamp(16px,3vw,30px);margin:20px 0;color:#171926;overflow-wrap:anywhere}
+.im-top,.im-top strong,.im-tools,.im-proof,.im-hits{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.im-top strong{font-size:13px;letter-spacing:.1em;color:#4540ba}
+.im-top span,.impact p,.im-proof span{font-size:13px;color:#5a6275;line-height:1.6}
+.im-top strong~button{margin-left:auto}
+.impact h3{font-size:24px;margin:16px 0 4px;letter-spacing:-.04em}
+.dashboard .impact :is(input,select,button),.dashboard .im-top button{font:inherit;font-size:13px;border:1px solid #d4d6df;border-radius:9px;padding:10px 12px;min-width:0;max-width:100%;background:white;color:#242335;white-space:normal;overflow-wrap:anywhere;height:auto}
+.dashboard .impact button:hover,.dashboard .im-top button:hover{border-color:#655acc;background:#f1f0ff}
+.im-tools>*{flex:1 1 190px}
+.im-flow{display:grid;grid-template-columns:minmax(0,1fr) 32px minmax(0,1.2fr) 32px minmax(0,1fr);align-items:center;margin:16px 0;background:radial-gradient(#d4d6e5 .9px,transparent 1px) 0 0/15px 15px,#f7f8fc;padding:20px;border-radius:14px}
+.im-flow>svg{color:#7365cc;justify-self:center}
+.im-side,.im-center{display:flex;flex-direction:column;gap:8px;font-size:13px;min-width:0}
+.im-side{max-height:280px;overflow:auto;padding:4px}
+.dashboard .impact .im-side button{display:grid;flex:none;line-height:1.4;justify-content:stretch;text-align:left;gap:4px}
+.im-side span{font-size:12px;color:#515976}
+.im-center{align-items:center;text-align:center;background:#252844;color:white;padding:22px 12px;border-radius:14px;box-shadow:0 6px 15px #30314c22}
+.im-center strong{font-size:17px}
+.dashboard .im-center a{color:#dedaff;text-decoration:underline}
+.im-proof select{flex:1 1 260px}
+.im-proof a{font-size:13px;color:#5041b5}
+.im-hits{margin-top:12px;max-height:170px;overflow:auto}
+@media(prefers-reduced-motion:no-preference){.im-flow{animation:studio-enter .26s ease-out}}
+@media(max-width:720px){.im-flow{grid-template-columns:minmax(0,1fr);padding:12px}.im-flow>svg{transform:rotate(90deg)}.im-side{max-height:175px}.im-top strong~button{margin-left:0}}

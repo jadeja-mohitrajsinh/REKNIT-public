@@ -1,0 +1,294 @@
+{
+  "source": "Local Docker runs with pinned public PRs",
+  "results": [
+    {
+      "repo": "narumiruna/exchange-changelog",
+      "number": 104,
+      "target": "fe353dc9e4f8690571e016ec64242ec12dd72f76",
+      "base": "fe353dc9e4f8690571e016ec64242ec12dd72f76",
+      "head": "a04d2792cc1504e02d724bc1e092db99ce98eb22",
+      "check": "help",
+      "python": "3.12.16",
+      "seconds": 125.42,
+      "verdict": "Repair verified for this check",
+      "resolutions": [
+        "checked-in uv.lock",
+        "checked-in uv.lock"
+      ],
+      "locks": [
+        "78a2930d21a4e662f8410e099774c4a12f45ebb3dc6524c0c0a449828863f7e5",
+        "d378cd54f1aed4e61a432344ff06f94726e4a84e15198a76970b96299d4a67fa"
+      ],
+      "before": {
+        "exit": 0,
+        "error": "",
+        "passed": null,
+        "summary": "Usage: -c [OPTIONS]"
+      },
+      "after": {
+        "exit": 1,
+        "error": "TypeError: Parameter.make_metavar() missing 1 required positional argument: 'ctx'",
+        "passed": null,
+        "summary": "'ctx'"
+      },
+      "caller": {
+        "file": "src/exchange_changelog/cli.py",
+        "line": 25,
+        "call_line": 25,
+        "detail": "TypeError: Parameter.make_metavar() missing 1 required positional argument: 'ctx'",
+        "keyword": null,
+        "chain": [
+          "typer",
+          "click"
+        ],
+        "versions": {
+          "typer": "0.15.3",
+          "click": "8.2.1"
+        },
+        "changed": [
+          "typer",
+          "click"
+        ],
+        "dependency_frame": "typer/rich_utils.py:373",
+        "source": "typer.run(run)"
+      },
+      "changes": [
+        {
+          "name": "typer",
+          "before": "0.15.3",
+          "after": "0.16.0",
+          "kind": "direct"
+        }
+      ],
+      "steps": [
+        "Try typer==0.16.0"
+      ],
+      "patched_check": {
+        "exit": 0,
+        "error": "",
+        "passed": null,
+        "summary": "Usage: -c [OPTIONS]"
+      },
+      "patch_sha256": "57ab0c58a9ef09a337318f19c5a3750bd8d8791d74c8276adc1f61f9db4b32bd"
+    },
+    {
+      "repo": "jayluxferro/iot-data-integrity-protocol",
+      "number": 2,
+      "target": "6ea2c3ab6f9dcc860895d14aaac918b88edb06b0",
+      "base": "ee1314b513277d1dd9dbec0d04f490b91fd85178",
+      "head": "3803fc051886fb448ca36abace71d62d3e7e5628",
+      "check": "pytest",
+      "python": "3.12.16",
+      "seconds": 24.61,
+      "verdict": "Check passed on both revisions",
+      "resolutions": [
+        "checked-in uv.lock",
+        "checked-in uv.lock"
+      ],
+      "locks": [
+        "e03166a1c78eb9618ef6a2f2f24343f671782a04caf61152269bf5bc1af7068e",
+        "e0b96c185d8d740dad1a49f440afd4b1f94008e23b30f60a39d66d6d55a0f6d5"
+      ],
+      "before": {
+        "exit": 0,
+        "tests": {
+          "collected": "b262e4c3c21b255688f36d243f957b54ed4335f97adcc0172e0de1b234f89a8a",
+          "passed": "b262e4c3c21b255688f36d243f957b54ed4335f97adcc0172e0de1b234f89a8a",
+          "count": 56,
+          "failures": 0,
+          "covered": true
+        },
+        "error": "",
+        "passed": 56,
+        "summary": "56 passed in 0.51s"
+      },
+      "after": {
+        "exit": 0,
+        "tests": {
+          "collected": "b262e4c3c21b255688f36d243f957b54ed4335f97adcc0172e0de1b234f89a8a",
+          "passed": "b262e4c3c21b255688f36d243f957b54ed4335f97adcc0172e0de1b234f89a8a",
+          "count": 56,
+          "failures": 0,
+          "covered": true
+        },
+        "error": "",
+        "passed": 56,
+        "summary": "56 passed in 0.37s"
+      },
+      "caller": null
+    },
+    {
+      "repo": "Noai-oss/uvg",
+      "number": 25,
+      "target": "41ada0dcd28cd7e52b948a6fea496922635ba945",
+      "base": "41ada0dcd28cd7e52b948a6fea496922635ba945",
+      "head": "00f0b042a5e854ac197e0ff28bfd93544a4dc9fb",
+      "check": "help",
+      "python": "3.12.16",
+      "seconds": 35.2,
+      "verdict": "Repair verified for this check",
+      "resolutions": [
+        "checked-in uv.lock",
+        "checked-in uv.lock"
+      ],
+      "locks": [
+        "32d1fbe77ab4374fdff9ab06bd20133ae0ad93b373dc5469a66bff9d69b867af",
+        "86af93fe457cc2714003d654454a06993add08a03a5e39ce45fab9b2b88b2c55"
+      ],
+      "before": {
+        "exit": 0,
+        "error": "",
+        "passed": null,
+        "summary": "Usage: uvg [OPTIONS] COMMAND [ARGS]..."
+      },
+      "after": {
+        "exit": 1,
+        "error": "ModuleNotFoundError: No module named 'click'",
+        "passed": null,
+        "summary": "ModuleNotFoundError: No module named 'click'"
+      },
+      "caller": {
+        "file": "src/uvg/__main__.py",
+        "line": 6,
+        "call_line": 6,
+        "detail": "ModuleNotFoundError: No module named 'click'",
+        "keyword": null,
+        "chain": [
+          "typer",
+          "click"
+        ],
+        "versions": {},
+        "changed": [
+          "click"
+        ],
+        "dependency_frame": null,
+        "source": "import click"
+      },
+      "changes": [
+        {
+          "name": "click",
+          "before": null,
+          "after": "8.4.1",
+          "kind": "direct"
+        }
+      ],
+      "steps": [
+        "Declare click==8.4.1 directly"
+      ],
+      "patched_check": {
+        "exit": 0,
+        "error": "",
+        "passed": null,
+        "summary": "Usage: uvg [OPTIONS] COMMAND [ARGS]..."
+      },
+      "patch_sha256": "51a0362a6d9f13fee429678405c9e22433ae4b06045d1c5293e4cb65aee437a2"
+    },
+    {
+      "repo": "benmezger/daily-summary",
+      "number": 51,
+      "target": "29a1943197a702716a3d6e7e1b5ac1e4fa9748e2",
+      "base": "29a1943197a702716a3d6e7e1b5ac1e4fa9748e2",
+      "head": "94dd0b2feda6c42ddf2a1c17772ca195112e649f",
+      "check": "pytest",
+      "python": "3.11.11",
+      "seconds": 53.56,
+      "verdict": "Check passed on both revisions",
+      "resolutions": [
+        "checked-in uv.lock",
+        "checked-in uv.lock"
+      ],
+      "locks": [
+        "fc42b07a37959738710c5e9677930140fc92825c1f2d708d32b0ddc50d5267ef",
+        "6fb379b3bbee69a6ff0cacafe320a4a60232ed5caaae6d762f84ed49e2ebf5c8"
+      ],
+      "before": {
+        "exit": 0,
+        "tests": {
+          "collected": "74f12d8341b870847682af04c01f24ac520968aeea3b343407f3ee7d87ddac8a",
+          "passed": "74f12d8341b870847682af04c01f24ac520968aeea3b343407f3ee7d87ddac8a",
+          "count": 7,
+          "failures": 0,
+          "covered": true
+        },
+        "error": "",
+        "passed": 7,
+        "summary": "7 passed in 0.38s"
+      },
+      "after": {
+        "exit": 0,
+        "tests": {
+          "collected": "74f12d8341b870847682af04c01f24ac520968aeea3b343407f3ee7d87ddac8a",
+          "passed": "74f12d8341b870847682af04c01f24ac520968aeea3b343407f3ee7d87ddac8a",
+          "count": 7,
+          "failures": 0,
+          "covered": true
+        },
+        "error": "",
+        "passed": 7,
+        "summary": "7 passed in 0.35s"
+      },
+      "caller": null
+    },
+    {
+      "repo": "toonarmycaptain/dionysus",
+      "number": 630,
+      "target": "2488e95626b30108b0022d277ed54ffa185e6b88",
+      "base": "2488e95626b30108b0022d277ed54ffa185e6b88",
+      "head": "f93bfa973b8510d74cc2b7d1280955223d30f364",
+      "check": "api",
+      "python": "3.11.18",
+      "seconds": 24.08,
+      "verdict": "Proposed edit only - application unverified",
+      "resolutions": [
+        "Scoped resolution \u00b7 pillow==9.5.0",
+        "Scoped resolution \u00b7 pillow==10.0.0"
+      ],
+      "locks": [
+        "e5cfbc2c5ee4c6a36746658c54f4ccf4817a665aa8b495a9fc5a70374e6a198a",
+        "71f054027432dbaac911213d4464f26ddc1242f5bf7a5352014f12bbc8a77d4b"
+      ],
+      "before": {
+        "exit": 0,
+        "error": "",
+        "passed": null,
+        "summary": "<string>:5: DeprecationWarning: ANTIALIAS is deprecated and will be removed in Pillow 10 (2023-07-01). Use LANCZOS or Resampling.LANCZOS instead."
+      },
+      "after": {
+        "exit": 1,
+        "error": "has no attribute 'ANTIALIAS'",
+        "passed": null,
+        "summary": "AttributeError: module 'PIL.Image' has no attribute 'ANTIALIAS'"
+      },
+      "caller": {
+        "file": "dionysus_app/UI_menus/chart_generator/create_chart_UI.py",
+        "line": 92,
+        "detail": "has no attribute 'ANTIALIAS'",
+        "chain": [
+          "pillow"
+        ],
+        "source": "self.display_sized_image = self.full_chart_image.resize((960, 540), Image.ANTIALIAS)"
+      },
+      "changes": [],
+      "steps": [
+        "dionysus_app/UI_menus/chart_generator/create_chart_UI.py:92 ANTIALIAS \u2192 Resampling.LANCZOS"
+      ],
+      "patched_check": {
+        "exit": 0,
+        "error": "",
+        "passed": null,
+        "summary": "Matched base enum identity and value"
+      },
+      "application": {
+        "verified": false,
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "-q",
+          "--tb=short"
+        ],
+        "reason": "Environment build failed. \u00d7 No solution found when resolving dependencies: \u2570\u2500\u25b6 Because only the following versions of docopt are available: And because coveralls==3.3.1 depends on docopt>=0.6.1 and your project hint: Wheels are required ..."
+      }
+    }
+  ]
+}

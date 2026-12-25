@@ -1,0 +1,11 @@
+.cloud-review {margin:20px 0;padding:0;min-width:0}
+.cloud-settings {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:16px 0}
+.cloud-settings label {display:grid;gap:6px;font-size:14px;font-weight:600;min-width:0}
+.cloud-settings :is(input,select) {min-width:0;width:100%;padding:10px}
+.cloud-opt {display:flex;gap:10px;align-items:center;margin:20px 0 6px;font-weight:600}
+.cloud-opt input[type=checkbox] {width:18px;height:18px;flex-shrink:0;accent-color:#1e5b49}
+.cloud-review button.primary,.live-link {display:inline-block;color:#fff;background:#174d3c;padding:12px 18px;border-radius:7px;text-decoration:none;font-weight:600}
+.cloud-review button.primary {margin-top:10px}
+.cloud-review button.primary:hover,.live-link:hover {color:white;background:#103729}
+.cloud-review .spread {flex-wrap:wrap}
+.cloud-review .progress {overflow-wrap:anywhere}

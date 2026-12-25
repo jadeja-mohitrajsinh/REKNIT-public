@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>20 public dependency PRs · REKNIT</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.55 system-ui,sans-serif;color:#1c1c24;background:#f6f6f8;margin:0}main{max-width:1100px;margin:auto;padding:28px 5%}
+a{color:#af1327;text-underline-offset:3px}nav,section,header{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:clamp(32px,5vw,52px);letter-spacing:-.055em;line-height:1.1;margin:40px 0 14px}p{max-width:74ch;color:#535360}
+section{border-radius:16px;background:#17171f;padding:24px;color:#e4e4ed;margin:24px 0;font-size:13px}section div{min-width:100px}b{display:block;font-size:29px;color:#fff}
+details,select{padding:15px;border-radius:10px;background:white;border:1px solid #dddde6;margin:9px 0;font:inherit}
+summary{cursor:pointer;font-weight:600;overflow-wrap:anywhere;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+summary:before{content:'+';color:#a72232}details[open] summary:before{content:'−'}span{font-size:13px;padding:4px 10px;background:#fff2d9;color:#755016;margin-left:auto;border-radius:6px}
+.pass{background:#dbf6ea;color:#105c40}small{color:#595963}code{white-space:pre-wrap;overflow-wrap:anywhere}
+#aws{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));align-items:start}
+#aws a{overflow-wrap:anywhere;font-weight:bold}
+#operations article{padding:18px;border-radius:12px;background:white;margin:12px 0;overflow-wrap:anywhere}
+#operations pre{background:#f3f4f7;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:8px}
+#api-eval .row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px 15px;border-radius:10px;background:#fff;border:1px solid #dddde6;margin:8px 0;overflow-wrap:anywhere}
+#api-eval .row span{margin-left:0;max-width:100%;overflow-wrap:anywhere}
+#api-eval .row p{margin:4px 0 0;font-size:14px;width:100%;overflow-wrap:anywhere}
+#api-eval .row a{font-weight:600;overflow-wrap:anywhere}
+</style></head>
+<body><main><nav><a href="/">← REKNIT dashboard</a><a href="/pr20.json" download>Download results ↓</a></nav>
+<h1>20 public dependency PRs</h1>
+<p>Three runs of the same pinned commits in local Docker. The named dependency stays protected. The latest run uses a server startup probe for MiMo and Linux ARM64 for Checkpointer. Two stale locks required temporary resolutions.</p>
+<section id="totals" aria-label="Updated review outcomes"></section>
+<p id="timing"></p>
+<p id="retry"></p>
+<p><a href="/repairs.html">Five automatic version repairs and their application logs</a> &middot; Separate controlled upgrades, excluded from PR totals.</p>
+<h2>Additional application checks</h2>
+<p>Two separate local Docker checks exercised real upstream code. Starlette failed with HTTPX 0.28.0 and recovered with upstream PR #2526. Flask failed with Werkzeug 3.0.0 and recovered on 2.3.8. Both returned the expected health response after repair. These supplied fixes are excluded from automatic discovery totals.</p>
+<p><a href="/application-replays.json">Check inputs and logs</a> &middot; <a href="/?example=104#impact">Explore REKNIT MAP</a></p>
+<h2 id="followups">AWS follow-ups</h2>
+<a href="/followups.json" download>Download AWS reports, operation logs and patches ↓</a>
+<p>These checks revisit the four inconclusive results and the timeout. Original batch totals stay unchanged. Compare the commands and commits before interpreting a pass.</p>
+<section id="aws" aria-label="Cloud replay results"></section>
+<h2 id="repairs">Source repairs outside Typer and Click</h2>
+<p>These local Docker checks use selected operations from public PRs. The probes and candidate edits were written for this experiment. Each keeps the upgrade in place. The results cover only the operation shown.</p>
+<div id="operations"></div>
+<h2 id="auto-api">Historical API probes (23 public PRs)</h2>
+<p>These historical results only check dependency symbols or extracted fixtures. They do not verify application behavior. Generic AST and installed-API probes (no hardcoded repos or packages) tested on the 3 original PRs plus 20 unseen public PRs in Docker (<code>linux/amd64</code>, Python 3.11, wheels only). <a href="/api-evaluation-summary.json" download>Download full JSON ↓</a> · <a href="/complexity.html">Project complexity report →</a></p>
+<h3>Merge-base rerun · 5 of 20 probes passed</h3>
+<p>Three target branches had moved. Comparing each head to its common ancestor recovered two PRs with identical commits. That leaves 4 passing probes across 19 distinct commit pairs. All four replace Pillow ANTIALIAS. The other 15 were inconclusive. These probes check API behavior only. <a href="/api-merge-base.json" download>Download rerun evidence ↓</a></p>
+<h3>Original run</h3>
+<div id="api-eval"></div>
+<h2>Two Typer regressions</h2>
+<p>Selected separately from the 20. Both lost Click when Typer moved to 0.26.1. Each CLI failed at <code>import click</code> and passed after declaring one direct dependency. Only CLI help was verified.</p>
+<p><a href="/?example=25">uvg #25 · line 6 · Click 8.4.1 ↗</a> &nbsp; <a href="/?example=271">EvidenceForge #271 · line 35 · Click 8.3.1 ↗</a></p>
+<p><strong>One apparent regression was pre-existing.</strong> The target branch of hermes-plugin-native-extract #1 had moved. Four tests failed on both the original parent and head. The row preserves the first comparison. The live reviewer now compares against the common ancestor.</p>
+<header><h2>Review each result</h2><select aria-label="Filter results"><option value="">All outcomes</option></select></header>
+<div id="list"></div>
+<h2>How to read these results</h2>
+<p>Both passed means the selected command exited successfully on both revisions. A failing base is inconclusive. Missing wheels, rejected lockfiles and timeouts stay in the denominator. Open a row to see which installed versions actually changed.</p>
+<p>PR selection favored smaller root locks, varied dependency names and a visible test dependency or CLI. These results measure whether REKNIT could run a comparison. They do not establish recall, false-positive rate or time saved. Docker cache state and concurrent jobs affect timing.</p>
+<a href="/?example=104">Inspect the saved exchange-changelog failure graph →</a></main>
+<script type="module">
+const el=(tag,text,parent)=>{const n=document.createElement(tag);n.textContent=text;parent.append(n);return n}
+async function followups(){
+ const {aws,operations}=await fetch('/followups.json').then(r=>r.json())
+ for(const {report:r,revision:v,scope} of aws){
+  const item=el('div','',document.querySelector('#aws'))
+  const link=el('a',r.repo.split('/')[1]+' #'+v.pr.number+' ↗',item)
+  link.href='https://github.com/'+r.repo+'/pull/'+v.pr.number
+  link.style.color='white'
+  el('p',scope,item).style.color='#eee'
+  const result=c=>c.exit?'Failed':c.passed?c.passed+' passed':'Passed'
+  el('strong',result(r.before.check)+' → '+result(r.after.check)+' · '+r.seconds+'s',item)
+ }
+ for(const r of operations){
+  const box=el('article','',document.querySelector('#operations'))
+  const link=el('a',r.repo+' #'+r.number+' · '+r.file+' ↗',box)
+  link.href='https://github.com/'+r.repo+'/blob/'+r.head+'/'+r.file+'#L'+r.attempts.at(-1).lines[0]
+  el('p',r.scope,box)
+  el('p',r.failure,box)
+  el('strong','Base '+r.base_result.check.exit+' → Head '+r.head_result.check.exit+' → Repair '+r.attempts.at(-1).check.exit,box)
+  el('pre',r.patch.split('\n').filter(x=>/^[+-][^+-]/.test(x)).join('\n'),box)
+  const patch=el('a','Download tested patch ↓',box)
+  patch.download='pr-'+r.number+'.patch'
+  patch.href=URL.createObjectURL(new Blob([r.patch],{type:'text/plain'}))
+ }
+}
+followups().catch(()=>document.querySelector('#aws').textContent='Follow-up evidence could not load.')
+async function apiEval(){
+ const data=await fetch('/api-evaluation-summary.json').then(r=>r.json())
+ const box=document.querySelector('#api-eval')
+ el('p',`Original: ${data.totals.original_prs.repair_verified}/${data.totals.original_prs.tested} probes passed · Unseen: ${data.totals.unseen_prs.repair_verified}/${data.totals.unseen_prs.tested} probes passed · False alarm rate unmeasured (no healthy control set)`,box)
+ for(const [setName,group] of Object.entries(data.sets)){
+  el('h3',setName.replace(/_/g,' '),box)
+  for(const r of group.results){
+   const row=el('div','',box);row.className='row'
+   const link=el('a',`${r.repo} #${r.number} (${r.package}) ↗`,row)
+   link.href=`https://github.com/${r.repo}/pull/${r.number}`
+   const tag=el('span',`${r.verdict.startsWith('Repair verified')?'Probe passed':r.verdict} · ${r.seconds}s`,row)
+   if(r.verdict.startsWith('Repair verified'))tag.className='pass'
+   el('p',r.change||r.reason||'',row)
+  }
+ }
+}
+apiEval().catch(()=>document.querySelector('#api-eval').textContent='Automatic API evaluation summary could not load.')
+function runs(data){
+ const retry=data.arm_followup
+ if(retry){
+  const outcome=retry.status==='Both passed'?'passed '+retry.base_check.passed+' tests on the base and '+retry.head_check.passed+' on the head':'ended with '+retry.status
+  document.querySelector('#retry').textContent='Separate Linux ARM64 replay of Checkpointer #2 '+outcome+' in '+retry.seconds+'s including setup. The totals retain the batch result.'
+ }
+ const filter=document.querySelector('select'), list=document.querySelector('#list')
+ for(const [key,count] of Object.entries(data.latest.counts)){
+  const box=el('div','',document.querySelector('#totals'));el('b',count,box);box.append(key)
+  el('option',key,filter)
+ }
+ const ready=r=>['Both passed','Repair verified'].reduce((n,key)=>n+(r.counts[key]||0),0)
+ document.querySelector('#timing').textContent='Two passes or a verified repair, including setup time with four workers. '+[data.baseline,data.updated,data.latest].map((r,i)=>['Baseline','Second','Latest'][i]+' '+ready(r)+'/20 in '+r.wall_seconds+'s').join(' · ')
+ function render(){
+  list.replaceChildren()
+  for(const c of data.cases){
+   const r=c.latest
+   if(filter.value&&r.status!==filter.value)continue
+   const box=el('details','',list)
+   const title=el('summary',c.repo+' #'+c.number,box)
+   const tag=el('span',r.status,title)
+   if(['Both passed','Repair verified'].includes(r.status))tag.className='pass'
+   const link=el('a',c.title+' ↗',el('p','',box));link.href='https://github.com/'+c.repo+'/pull/'+c.number
+   el('small',(c.control?'Known control · ':'')+c.check+' · '+c.base.slice(0,9)+' → '+c.head.slice(0,9),box)
+   for(const [label,row] of [['Baseline',c.baseline],['Second',c.updated],['Latest',r]]){
+    el('p',label+' · '+row.status+' · '+row.seconds+'s · '+row.reason+(row.base_check?' · Python '+row.python+' · exit '+row.base_check.exit+' → '+row.head_check.exit:''),box)
+   }
+   el('p',[r.platform,r.command?.some(x=>x.includes('/openapi.json'))?'GET /openapi.json instead of help':c.check,...(r.resolutions||[])].join(' · '),box)
+   if(r.changes)el('code',r.changes.map(x=>x.name+' '+(x.before||'absent')+' → '+(x.after||'absent')).join('\n')||'No installed version changes',box)
+  }
+ }
+ filter.onchange=render;render()
+}
+fetch('/pr20.json').then(r=>r.json()).then(runs).catch(()=>document.querySelector('#list').textContent='Could not load results. Reload the page or download the JSON.')
+</script></body></html>

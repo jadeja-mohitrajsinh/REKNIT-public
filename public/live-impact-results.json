@@ -1,0 +1,126 @@
+[
+  {
+    "revision": {
+      "full_name": "narumiruna/exchange-changelog",
+      "sha": "a04d2792cc1504e02d724bc1e092db99ce98eb22",
+      "folder": "",
+      "keep": "click",
+      "test": false,
+      "pr": {
+        "number": 104,
+        "base": "fe353dc9e4f8690571e016ec64242ec12dd72f76",
+        "target": "fe353dc9e4f8690571e016ec64242ec12dd72f76",
+        "check": "help"
+      },
+      "public": true
+    },
+    "map": {
+      "files": 12,
+      "definitions": 50,
+      "links": 119,
+      "warnings": 24
+    },
+    "repo": "narumiruna/exchange-changelog",
+    "base": "fe353dc9e4f8690571e016ec64242ec12dd72f76",
+    "head": "a04d2792cc1504e02d724bc1e092db99ce98eb22",
+    "location": {
+      "file": "src/exchange_changelog/cli.py",
+      "line": 25,
+      "call_line": 25,
+      "detail": "TypeError: Parameter.make_metavar() missing 1 required positional argument: 'ctx'",
+      "keyword": null,
+      "chain": [
+        "typer",
+        "click"
+      ],
+      "versions": {
+        "typer": "0.15.3",
+        "click": "8.2.1"
+      },
+      "changed": [
+        "typer",
+        "click"
+      ],
+      "dependency_frame": "typer/rich_utils.py:373",
+      "source": "typer.run(run)"
+    },
+    "protected": [
+      "click"
+    ],
+    "seconds": 25.35,
+    "verdict": "Repair verified for this check",
+    "exit_codes": [
+      0,
+      1,
+      0
+    ],
+    "repair": [
+      {
+        "name": "typer",
+        "before": "0.15.3",
+        "after": "0.16.0",
+        "kind": "direct"
+      }
+    ]
+  },
+  {
+    "revision": {
+      "full_name": "Noai-oss/uvg",
+      "sha": "00f0b042a5e854ac197e0ff28bfd93544a4dc9fb",
+      "folder": "",
+      "keep": "typer",
+      "test": false,
+      "pr": {
+        "number": 25,
+        "base": "41ada0dcd28cd7e52b948a6fea496922635ba945",
+        "target": "41ada0dcd28cd7e52b948a6fea496922635ba945",
+        "check": "help"
+      },
+      "public": true
+    },
+    "map": {
+      "files": 21,
+      "definitions": 65,
+      "links": 174,
+      "warnings": 15
+    },
+    "repo": "Noai-oss/uvg",
+    "base": "41ada0dcd28cd7e52b948a6fea496922635ba945",
+    "head": "00f0b042a5e854ac197e0ff28bfd93544a4dc9fb",
+    "location": {
+      "file": "src/uvg/__main__.py",
+      "line": 6,
+      "call_line": 6,
+      "detail": "ModuleNotFoundError: No module named 'click'",
+      "keyword": null,
+      "chain": [
+        "typer",
+        "click"
+      ],
+      "versions": {},
+      "changed": [
+        "click"
+      ],
+      "dependency_frame": null,
+      "source": "import click"
+    },
+    "protected": [
+      "typer"
+    ],
+    "seconds": 9.15,
+    "verdict": "Repair verified for this check",
+    "exit_codes": [
+      0,
+      1,
+      0
+    ],
+    "repair": [
+      {
+        "name": "click",
+        "before": null,
+        "after": "8.4.1",
+        "kind": "direct"
+      }
+    ]
+  }
+]

@@ -1,0 +1,42 @@
+.runs {padding-block:40px;max-width:1160px}
+.runs-lead,.run-head,.tally,.run-pair {display:flex;align-items:center;justify-content:space-between;gap:16px}
+.runs-lead {margin-bottom:24px}
+.runs small {font:600 12px monospace;letter-spacing:.08em;color:#53675e}
+.runs h1 {font-size:clamp(30px,3.4vw,46px);margin:12px 0;max-width:none}
+.runs p {line-height:1.55;margin:12px 0}
+.tally span {font-size:13px;white-space:nowrap}
+.tally b {display:block;font-size:28px;color:#195c48}
+.runs-grid {display:grid;grid-template-columns:minmax(235px,28%) minmax(0,1fr);gap:22px;align-items:start}
+.chains,.run {border:1px solid #d7dfda;border-radius:14px;background:white;min-width:0}
+.chains {padding:7px;display:grid;gap:3px}
+.chains button,.run-head button {background:white;border:none;color:#273933;text-align:left;font-size:14px;padding:15px 12px}
+.runs button:hover {background:#e5efe9;color:#173329}
+.runs button[aria-pressed=true] {background:#16392f;color:white}
+.chains span,.run-head span {opacity:.8}
+.run {padding:22px;overflow-wrap:anywhere}
+.run-head {flex-wrap:wrap}
+.run-head button {padding:9px 12px;font-size:13px}
+.run-pair {margin:18px 0;align-items:stretch}
+.run-pair>div {flex:1;min-width:0;padding:16px;border-radius:10px;font-size:14px}
+.run-pair strong {display:block;font:600 16px monospace;margin:7px 0}
+.run-pair .ok {background:#edf7f0;color:#13523a}
+.run-pair .fail,.exception {background:#fff0ee;color:#97251f}
+.run-code {padding:18px 14px;background:#121e1b;color:#f3fff9;border-radius:9px;overflow:auto;white-space:pre;font:14px/1.8 monospace}
+.run-code span {display:inline-block;width:30px;color:#96afa7;user-select:none}
+.exception {padding:12px;font:14px monospace;border-left:3px solid #cf4036}
+.run summary {cursor:pointer;font-weight:600;padding:6px 0}
+.run-meta,.run-note {font-size:14px;color:#566960}
+.reproduce {margin-top:18px;border-top:1px solid #dbe3da;padding-top:12px}
+.reproduce a {display:inline-block;margin:0 18px 8px 0}
+.reproduce code {display:block;margin:8px 0 14px}
+@media(max-width:900px){
+ .runs-grid {grid-template-columns:100%}
+ .chains {display:flex;overflow-x:auto}
+ .chains button {white-space:nowrap}
+ .runs-lead {align-items:start;flex-direction:column;gap:0}
+ .run {padding:14px}
+ .run-pair {gap:6px}
+ .run-pair>div {padding:10px}
+ .runs {padding-block:24px}
+}
+@media(max-width:540px){.brand {flex-wrap:wrap;justify-content:center;padding-block:9px}.navigation {margin:auto}}

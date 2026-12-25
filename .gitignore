@@ -1,0 +1,10 @@
+.venv/
+node_modules/
+dist/
+release/
+packages/reknit/python/
+__pycache__/
+*.pyc
+.aws-sam/
+.env*
+*.zip

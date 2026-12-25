@@ -1,0 +1,2665 @@
+{
+  "anthropic==0.39.0": {
+    "metadata_path": "anthropic-0.39.0.dist-info/METADATA",
+    "requirements": [
+      "anyio<5,>=3.5.0",
+      "cached-property; python_version < '3.8'",
+      "distro<2,>=1.7.0",
+      "httpx<1,>=0.23.0",
+      "jiter<1,>=0.4.0",
+      "pydantic<3,>=1.9.0",
+      "sniffio",
+      "typing-extensions<5,>=4.7",
+      "boto3>=1.28.57; extra == 'bedrock'",
+      "botocore>=1.31.57; extra == 'bedrock'",
+      "google-auth<3,>=2; extra == 'vertex'"
+    ],
+    "sha256": "ea17093ae0ce0e1768b0c46501d6086b5bcd74ff39d68cd2d6396374e9de7c09",
+    "sources": {
+      "anthropic/_base_client.py": {
+        "calls": [
+          [
+            "super().__init__",
+            "proxies",
+            848,
+            "proxies"
+          ],
+          [
+            "super().__init__",
+            "transport",
+            850,
+            "transport"
+          ],
+          [
+            "super().__init__",
+            "proxies",
+            1430,
+            "proxies"
+          ],
+          [
+            "super().__init__",
+            "transport",
+            1431,
+            "transport"
+          ],
+          [
+            "SyncHttpxClientWrapper",
+            "proxies",
+            860,
+            "proxies"
+          ],
+          [
+            "SyncHttpxClientWrapper",
+            "transport",
+            861,
+            "transport"
+          ]
+        ],
+        "definitions": [
+          [
+            "PageInfo.__init__",
+            [
+              "self",
+              "url"
+            ],
+            false,
+            125
+          ],
+          [
+            "PageInfo.__init__",
+            [
+              "self",
+              "params"
+            ],
+            false,
+            132
+          ],
+          [
+            "PageInfo.__init__",
+            [
+              "self",
+              "url",
+              "params"
+            ],
+            false,
+            138
+          ],
+          [
+            "AsyncPaginator.__init__",
+            [
+              "self",
+              "client",
+              "options",
+              "page_cls",
+              "model"
+            ],
+            false,
+            249
+          ],
+          [
+            "BaseClient.__init__",
+            [
+              "self",
+              "version",
+              "base_url",
+              "_strict_response_validation",
+              "max_retries",
+              "timeout",
+              "limits",
+              "transport",
+              "proxies",
+              "custom_headers",
+              "custom_query"
+            ],
+            false,
+            342
+          ],
+          [
+            "_DefaultHttpxClient.__init__",
+            [
+              "self"
+            ],
+            true,
+            750
+          ],
+          [
+            "SyncAPIClient.__init__",
+            [
+              "self",
+              "version",
+              "base_url",
+              "max_retries",
+              "timeout",
+              "transport",
+              "proxies",
+              "limits",
+              "http_client",
+              "custom_headers",
+              "custom_query",
+              "_strict_response_validation"
+            ],
+            false,
+            781
+          ],
+          [
+            "_DefaultAsyncHttpxClient.__init__",
+            [
+              "self"
+            ],
+            true,
+            1330
+          ],
+          [
+            "AsyncAPIClient.__init__",
+            [
+              "self",
+              "version",
+              "base_url",
+              "_strict_response_validation",
+              "max_retries",
+              "timeout",
+              "transport",
+              "proxies",
+              "limits",
+              "http_client",
+              "custom_headers",
+              "custom_query"
+            ],
+            false,
+            1362
+          ],
+          [
+            "OtherPlatform.__init__",
+            [
+              "self",
+              "name"
+            ],
+            false,
+            1933
+          ],
+          [
+            "OtherArch.__init__",
+            [
+              "self",
+              "name"
+            ],
+            false,
+            2011
+          ]
+        ],
+        "exports": {},
+        "guards": [],
+        "imports": []
+      }
+    },
+    "url": "https://files.pythonhosted.org/packages/94/61/2580eaa171cab20708d59d39cadd15f78a6c617759e8d0a12e18fe3302d1/anthropic-0.39.0-py3-none-any.whl",
+    "wheel": "anthropic-0.39.0-py3-none-any.whl"
+  },
+  "anthropic==0.40.0": {
+    "metadata_path": "anthropic-0.40.0.dist-info/METADATA",
+    "requirements": [
+      "anyio<5,>=3.5.0",
+      "distro<2,>=1.7.0",
+      "httpx<1,>=0.23.0",
+      "jiter<1,>=0.4.0",
+      "pydantic<3,>=1.9.0",
+      "sniffio",
+      "typing-extensions<5,>=4.7",
+      "boto3>=1.28.57; extra == 'bedrock'",
+      "botocore>=1.31.57; extra == 'bedrock'",
+      "google-auth<3,>=2; extra == 'vertex'"
+    ],
+    "sha256": "442028ae8790ff9e3b6f8912043918755af1230d193904ae2ef78cc22995280c",
+    "sources": {
+      "anthropic/_base_client.py": {
+        "calls": [
+          [
+            "super().__init__",
+            "proxies",
+            851,
+            "proxies"
+          ],
+          [
+            "super().__init__",
+            "transport",
+            853,
+            "transport"
+          ],
+          [
+            "super().__init__",
+            "proxies",
+            1435,
+            "proxies"
+          ],
+          [
+            "super().__init__",
+            "transport",
+            1436,
+            "transport"
+          ]
+        ],
+        "definitions": [
+          [
+            "PageInfo.__init__",
+            [
+              "self",
+              "url"
+            ],
+            false,
+            125
+          ],
+          [
+            "PageInfo.__init__",
+            [
+              "self",
+              "params"
+            ],
+            false,
+            132
+          ],
+          [
+            "PageInfo.__init__",
+            [
+              "self",
+              "url",
+              "params"
+            ],
+            false,
+            138
+          ],
+          [
+            "AsyncPaginator.__init__",
+            [
+              "self",
+              "client",
+              "options",
+              "page_cls",
+              "model"
+            ],
+            false,
+            249
+          ],
+          [
+            "BaseClient.__init__",
+            [
+              "self",
+              "version",
+              "base_url",
+              "_strict_response_validation",
+              "max_retries",
+              "timeout",
+              "limits",
+              "transport",
+              "proxies",
+              "custom_headers",
+              "custom_query"
+            ],
+            false,
+            342
+          ],
+          [
+            "_DefaultHttpxClient.__init__",
+            [
+              "self"
+            ],
+            true,
+            750
+          ],
+          [
+            "SyncAPIClient.__init__",
+            [
+              "self",
+              "version",
+              "base_url",
+              "max_retries",
+              "timeout",
+              "transport",
+              "proxies",
+              "limits",
+              "http_client",
+              "custom_headers",
+              "custom_query",
+              "_strict_response_validation"
+            ],
+            false,
+            781
+          ],
+          [
+            "_DefaultAsyncHttpxClient.__init__",
+            [
+              "self"
+            ],
+            true,
+            1332
+          ],
+          [
+            "AsyncAPIClient.__init__",
+            [
+              "self",
+              "version",
+              "base_url",
+              "_strict_response_validation",
+              "max_retries",
+              "timeout",
+              "transport",
+              "proxies",
+              "limits",
+              "http_client",
+              "custom_headers",
+              "custom_query"
+            ],
+            false,
+            1364
+          ],
+          [
+            "OtherPlatform.__init__",
+            [
+              "self",
+              "name"
+            ],
+            false,
+            1937
+          ],
+          [
+            "OtherArch.__init__",
+            [
+              "self",
+              "name"
+            ],
+            false,
+            2015
+          ]
+        ],
+        "exports": {},
+        "guards": [
+          [
+            "proxies is not None",
+            "kwargs['proxies'] = proxies",
+            819
+          ],
+          [
+            "proxies is not None",
+            "kwargs['proxies'] = proxies",
+            1402
+          ]
+        ],
+        "imports": []
+      }
+    },
+    "url": "https://files.pythonhosted.org/packages/cb/18/a68cfb9a11990377650c36c25b5dfb0baece900e9e505b68e1aa06ad0227/anthropic-0.40.0-py3-none-any.whl",
+    "wheel": "anthropic-0.40.0-py3-none-any.whl"
+  },
+  "fastapi==0.163.2": {
+    "metadata_path": "fastapi-0.163.2.dist-info/METADATA",
+    "requirements": [
+      "starlette>=0.46.0",
+      "anyio>=4.1.0",
+      "pydantic>=2.9.0",
+      "typing-extensions>=4.8.0",
+      "typing-inspection>=0.4.2",
+      "annotated-doc>=0.0.2",
+      "opentelemetry-api>=1.44.0",
+      "opentelemetry-sdk>=1.44.0; extra == \"opentelemetry\"",
+      "opentelemetry-exporter-otlp-proto-http>=1.44.0; extra == \"opentelemetry\"",
+      "opentelemetry-sdk>=1.44.0; extra == \"standard\"",
+      "opentelemetry-exporter-otlp-proto-http>=1.44.0; extra == \"standard\"",
+      "fastapi-cli[standard]>=0.0.32; extra == \"standard\"",
+      "fastar>=0.9.0; extra == \"standard\"",
+      "httpx<1.0.0,>=0.23.0; extra == \"standard\"",
+      "httpx2>=2.0.0; extra == \"standard\"",
+      "jinja2>=3.1.5; extra == \"standard\"",
+      "python-multipart>=0.0.18; extra == \"standard\"",
+      "email-validator>=2.0.0; extra == \"standard\"",
+      "uvicorn[standard]>=0.12.0; extra == \"standard\"",
+      "pydantic-settings>=2.0.0; extra == \"standard\"",
+      "pydantic-extra-types>=2.0.0; extra == \"standard\"",
+      "opentelemetry-sdk>=1.44.0; extra == \"standard-no-fastapi-cloud-cli\"",
+      "opentelemetry-exporter-otlp-proto-http>=1.44.0; extra == \"standard-no-fastapi-cloud-cli\"",
+      "fastapi-cli[standard-no-fastapi-cloud-cli]>=0.0.32; extra == \"standard-no-fastapi-cloud-cli\"",
+      "httpx<1.0.0,>=0.23.0; extra == \"standard-no-fastapi-cloud-cli\"",
+      "httpx2>=2.0.0; extra == \"standard-no-fastapi-cloud-cli\"",
+      "jinja2>=3.1.5; extra == \"standard-no-fastapi-cloud-cli\"",
+      "python-multipart>=0.0.18; extra == \"standard-no-fastapi-cloud-cli\"",
+      "email-validator>=2.0.0; extra == \"standard-no-fastapi-cloud-cli\"",
+      "uvicorn[standard]>=0.12.0; extra == \"standard-no-fastapi-cloud-cli\"",
+      "pydantic-settings>=2.0.0; extra == \"standard-no-fastapi-cloud-cli\"",
+      "pydantic-extra-types>=2.0.0; extra == \"standard-no-fastapi-cloud-cli\"",
+      "opentelemetry-sdk>=1.44.0; extra == \"all\"",
+      "opentelemetry-exporter-otlp-proto-http>=1.44.0; extra == \"all\"",
+      "fastapi-cli[standard]>=0.0.32; extra == \"all\"",
+      "httpx<1.0.0,>=0.23.0; extra == \"all\"",
+      "httpx2>=2.0.0; extra == \"all\"",
+      "jinja2>=3.1.5; extra == \"all\"",
+      "python-multipart>=0.0.18; extra == \"all\"",
+      "itsdangerous>=1.1.0; extra == \"all\"",
+      "pyyaml>=5.3.1; extra == \"all\"",
+      "email-validator>=2.0.0; extra == \"all\"",
+      "uvicorn[standard]>=0.12.0; extra == \"all\"",
+      "pydantic-settings>=2.0.0; extra == \"all\"",
+      "pydantic-extra-types>=2.0.0; extra == \"all\""
+    ],
+    "sha256": "825a8fdd18d7bfcb1b86735e9805c59b7400d55c4060d3df5331b62ae452f004",
+    "sources": {},
+    "url": "https://files.pythonhosted.org/packages/58/ef/bf79bc47e914dfabc56657bb6a2d33340b1faa5a514b0b92e842aa088d1e/fastapi-0.163.2-py3-none-any.whl",
+    "wheel": "fastapi-0.163.2-py3-none-any.whl"
+  },
+  "fastapi==0.165.0": {
+    "metadata_path": "fastapi-0.165.0.dist-info/METADATA",
+    "requirements": [
+      "starlette>=1.6.0",
+      "anyio>=4.1.0",
+      "pydantic>=2.9.0",
+      "typing-extensions>=4.8.0",
+      "typing-inspection>=0.4.2",
+      "annotated-doc>=0.0.2",
+      "opentelemetry-api>=1.44.0",
+      "opentelemetry-sdk>=1.44.0; extra == \"opentelemetry\"",
+      "opentelemetry-exporter-otlp-proto-http>=1.44.0; extra == \"opentelemetry\"",
+      "opentelemetry-sdk>=1.44.0; extra == \"standard\"",
+      "opentelemetry-exporter-otlp-proto-http>=1.44.0; extra == \"standard\"",
+      "fastapi-cli[standard]>=0.0.32; extra == \"standard\"",
+      "fastar>=0.9.0; extra == \"standard\"",
+      "httpx<1.0.0,>=0.23.0; extra == \"standard\"",
+      "httpx2>=2.0.0; extra == \"standard\"",
+      "jinja2>=3.1.5; extra == \"standard\"",
+      "python-multipart>=0.0.18; extra == \"standard\"",
+      "email-validator>=2.0.0; extra == \"standard\"",
+      "uvicorn[standard]>=0.12.0; extra == \"standard\"",
+      "pydantic-settings>=2.0.0; extra == \"standard\"",
+      "pydantic-extra-types>=2.0.0; extra == \"standard\"",
+      "opentelemetry-sdk>=1.44.0; extra == \"standard-no-fastapi-cloud-cli\"",
+      "opentelemetry-exporter-otlp-proto-http>=1.44.0; extra == \"standard-no-fastapi-cloud-cli\"",
+      "fastapi-cli[standard-no-fastapi-cloud-cli]>=0.0.32; extra == \"standard-no-fastapi-cloud-cli\"",
+      "httpx<1.0.0,>=0.23.0; extra == \"standard-no-fastapi-cloud-cli\"",
+      "httpx2>=2.0.0; extra == \"standard-no-fastapi-cloud-cli\"",
+      "jinja2>=3.1.5; extra == \"standard-no-fastapi-cloud-cli\"",
+      "python-multipart>=0.0.18; extra == \"standard-no-fastapi-cloud-cli\"",
+      "email-validator>=2.0.0; extra == \"standard-no-fastapi-cloud-cli\"",
+      "uvicorn[standard]>=0.12.0; extra == \"standard-no-fastapi-cloud-cli\"",
+      "pydantic-settings>=2.0.0; extra == \"standard-no-fastapi-cloud-cli\"",
+      "pydantic-extra-types>=2.0.0; extra == \"standard-no-fastapi-cloud-cli\"",
+      "opentelemetry-sdk>=1.44.0; extra == \"all\"",
+      "opentelemetry-exporter-otlp-proto-http>=1.44.0; extra == \"all\"",
+      "fastapi-cli[standard]>=0.0.32; extra == \"all\"",
+      "httpx<1.0.0,>=0.23.0; extra == \"all\"",
+      "httpx2>=2.0.0; extra == \"all\"",
+      "jinja2>=3.1.5; extra == \"all\"",
+      "python-multipart>=0.0.18; extra == \"all\"",
+      "itsdangerous>=1.1.0; extra == \"all\"",
+      "pyyaml>=5.3.1; extra == \"all\"",
+      "email-validator>=2.0.0; extra == \"all\"",
+      "uvicorn[standard]>=0.12.0; extra == \"all\"",
+      "pydantic-settings>=2.0.0; extra == \"all\"",
+      "pydantic-extra-types>=2.0.0; extra == \"all\""
+    ],
+    "sha256": "896f48462042bb4f162147eb8fac7e858753dc1f486765709baf105d70e4fc5b",
+    "sources": {},
+    "url": "https://files.pythonhosted.org/packages/c4/c1/3b74c030262a1b38b1fee180f80b4007bbc11c9ac12028cb18c7bcecaec9/fastapi-0.165.0-py3-none-any.whl",
+    "wheel": "fastapi-0.165.0-py3-none-any.whl"
+  },
+  "gradio-client==1.10.4": {
+    "metadata_path": "gradio_client-1.10.4.dist-info/METADATA",
+    "requirements": [
+      "fsspec",
+      "httpx>=0.24.1",
+      "huggingface-hub>=0.19.3",
+      "packaging",
+      "typing-extensions~=4.0",
+      "websockets<16.0,>=10.0"
+    ],
+    "sha256": "271018368f4f0a2d2dfb943bbd495277518172be50e44f54d99c62fa5533ae09",
+    "sources": {},
+    "url": "https://files.pythonhosted.org/packages/3d/b5/bbf3a8649f3b496e4054c970e517b508c581de24c1ccc06fe5960bf7554e/gradio_client-1.10.4-py3-none-any.whl",
+    "wheel": "gradio_client-1.10.4-py3-none-any.whl"
+  },
+  "gradio-client==1.4.0": {
+    "metadata_path": "gradio_client-1.4.0.dist-info/METADATA",
+    "requirements": [
+      "fsspec",
+      "httpx>=0.24.1",
+      "huggingface-hub>=0.19.3",
+      "packaging",
+      "typing-extensions~=4.0",
+      "websockets<13.0,>=10.0"
+    ],
+    "sha256": "6cd0f2c7b83fbab1db904e577c19bccc518dc7a2e8ea02cf3e13f8a9510d83f7",
+    "sources": {},
+    "url": "https://files.pythonhosted.org/packages/25/05/8a55d7fc95792b58aef5ac2656ee6f8307629ddca747a5bfdfd8197c7114/gradio_client-1.4.0-py3-none-any.whl",
+    "wheel": "gradio_client-1.4.0-py3-none-any.whl"
+  },
+  "gradio==5.1.0": {
+    "metadata_path": "gradio-5.1.0.dist-info/METADATA",
+    "requirements": [
+      "aiofiles<24.0,>=22.0",
+      "anyio<5.0,>=3.0",
+      "fastapi<1.0",
+      "ffmpy",
+      "gradio-client==1.4.0",
+      "httpx>=0.24.1",
+      "huggingface-hub>=0.25.1",
+      "jinja2<4.0",
+      "markupsafe~=2.0",
+      "numpy<3.0,>=1.0",
+      "orjson~=3.0",
+      "packaging",
+      "pandas<3.0,>=1.0",
+      "pillow<11.0,>=8.0",
+      "pydantic>=2.0",
+      "pydub",
+      "python-multipart>=0.0.9",
+      "pyyaml<7.0,>=5.0",
+      "ruff>=0.2.2; sys_platform != 'emscripten'",
+      "semantic-version~=2.0",
+      "tomlkit==0.12.0",
+      "typer<1.0,>=0.12; sys_platform != 'emscripten'",
+      "typing-extensions~=4.0",
+      "urllib3~=2.0; sys_platform == 'emscripten'",
+      "uvicorn>=0.14.0; sys_platform != 'emscripten'",
+      "authlib; extra == 'oauth'",
+      "itsdangerous; extra == 'oauth'"
+    ],
+    "sha256": "2a63799e0b6af105a6fb7895341b2594277d75cb83e8509a4fcdca09f2de070a",
+    "sources": {
+      "gradio/events.py": {
+        "calls": [],
+        "definitions": [
+          [
+            "Dependency.__init__",
+            [
+              "self",
+              "trigger",
+              "key_vals",
+              "dep_index",
+              "fn",
+              "associated_timer"
+            ],
+            false,
+            85
+          ],
+          [
+            "EventData.__init__",
+            [
+              "self",
+              "target",
+              "_data"
+            ],
+            false,
+            151
+          ],
+          [
+            "SelectData.__init__",
+            [
+              "self",
+              "target",
+              "data"
+            ],
+            false,
+            183
+          ],
+          [
+            "KeyUpData.__init__",
+            [
+              "self",
+              "target",
+              "data"
+            ],
+            false,
+            230
+          ],
+          [
+            "DeletedFileData.__init__",
+            [
+              "self",
+              "target",
+              "data"
+            ],
+            false,
+            262
+          ],
+          [
+            "LikeData.__init__",
+            [
+              "self",
+              "target",
+              "data"
+            ],
+            false,
+            293
+          ],
+          [
+            "RetryData.__init__",
+            [
+              "self",
+              "target",
+              "data"
+            ],
+            false,
+            331
+          ],
+          [
+            "UndoData.__init__",
+            [
+              "self",
+              "target",
+              "data"
+            ],
+            false,
+            362
+          ],
+          [
+            "EventListener.__init__",
+            [
+              "self",
+              "event_name",
+              "has_trigger",
+              "config_data",
+              "show_progress",
+              "callback",
+              "trigger_after",
+              "trigger_only_on_success",
+              "doc",
+              "connection",
+              "event_specific_args"
+            ],
+            false,
+            410
+          ],
+          [
+            "event_trigger",
+            [
+              "block",
+              "fn",
+              "inputs",
+              "outputs",
+              "api_name",
+              "scroll_to_output",
+              "show_progress",
+              "queue",
+              "batch",
+              "max_batch_size",
+              "preprocess",
+              "postprocess",
+              "cancels",
+              "trigger_mode",
+              "js",
+              "concurrency_limit",
+              "concurrency_id",
+              "show_api",
+              "time_limit",
+              "stream_every",
+              "like_user_message"
+            ],
+            false,
+            477
+          ]
+        ],
+        "exports": {},
+        "guards": [],
+        "imports": []
+      },
+      "gradio/oauth.py": {
+        "calls": [],
+        "definitions": [
+          [
+            "OAuthProfile.__init__",
+            [
+              "self",
+              "data"
+            ],
+            false,
+            262
+          ]
+        ],
+        "exports": {},
+        "guards": [],
+        "imports": [
+          [
+            "huggingface_hub",
+            "HfFolder",
+            13
+          ]
+        ]
+      }
+    },
+    "url": "https://files.pythonhosted.org/packages/bb/98/0e3887333b834e1627d3468138d3436cf1496c8ec633f4dbe48fba670a88/gradio-5.1.0-py3-none-any.whl",
+    "wheel": "gradio-5.1.0-py3-none-any.whl"
+  },
+  "gradio==5.35.0": {
+    "metadata_path": "gradio-5.35.0.dist-info/METADATA",
+    "requirements": [
+      "aiofiles<25.0,>=22.0",
+      "anyio<5.0,>=3.0",
+      "audioop-lts<1.0; python_version >= '3.13'",
+      "fastapi<1.0,>=0.115.2",
+      "ffmpy",
+      "gradio-client==1.10.4",
+      "groovy~=0.1",
+      "httpx>=0.24.1",
+      "huggingface-hub>=0.28.1",
+      "jinja2<4.0",
+      "markupsafe<4.0,>=2.0",
+      "numpy<3.0,>=1.0",
+      "orjson~=3.0",
+      "packaging",
+      "pandas<3.0,>=1.0",
+      "pillow<12.0,>=8.0",
+      "pydantic<2.12,>=2.0",
+      "pydub",
+      "python-multipart>=0.0.18",
+      "pyyaml<7.0,>=5.0",
+      "ruff>=0.9.3; sys_platform != 'emscripten'",
+      "safehttpx<0.2.0,>=0.1.6",
+      "semantic-version~=2.0",
+      "starlette<1.0,>=0.40.0; sys_platform != 'emscripten'",
+      "tomlkit<0.14.0,>=0.12.0",
+      "typer<1.0,>=0.12; sys_platform != 'emscripten'",
+      "typing-extensions~=4.0",
+      "urllib3~=2.0; sys_platform == 'emscripten'",
+      "uvicorn>=0.14.0; sys_platform != 'emscripten'",
+      "mcp==1.9.3; extra == 'mcp'",
+      "pydantic>=2.11; (sys_platform != 'emscripten') and extra == 'mcp'",
+      "authlib; extra == 'oauth'",
+      "itsdangerous; extra == 'oauth'"
+    ],
+    "sha256": "781a80df25355861e44fd2819fac4ed43cf08ea77911570fb0682f6ae16b9c7c",
+    "sources": {
+      "gradio/events.py": {
+        "calls": [
+          [
+            "root_block.set_event_trigger",
+            "show_progress_on",
+            881,
+            "show_progress_on"
+          ],
+          [
+            "root_block.set_event_trigger",
+            "show_progress_on",
+            682,
+            "show_progress_on"
+          ]
+        ],
+        "definitions": [
+          [
+            "Dependency.__init__",
+            [
+              "self",
+              "trigger",
+              "key_vals",
+              "dep_index",
+              "fn",
+              "associated_timer"
+            ],
+            false,
+            87
+          ],
+          [
+            "EventData.__init__",
+            [
+              "self",
+              "target",
+              "_data"
+            ],
+            false,
+            153
+          ],
+          [
+            "SelectData.__init__",
+            [
+              "self",
+              "target",
+              "data"
+            ],
+            false,
+            185
+          ],
+          [
+            "KeyUpData.__init__",
+            [
+              "self",
+              "target",
+              "data"
+            ],
+            false,
+            232
+          ],
+          [
+            "DeletedFileData.__init__",
+            [
+              "self",
+              "target",
+              "data"
+            ],
+            false,
+            264
+          ],
+          [
+            "LikeData.__init__",
+            [
+              "self",
+              "target",
+              "data"
+            ],
+            false,
+            295
+          ],
+          [
+            "RetryData.__init__",
+            [
+              "self",
+              "target",
+              "data"
+            ],
+            false,
+            333
+          ],
+          [
+            "UndoData.__init__",
+            [
+              "self",
+              "target",
+              "data"
+            ],
+            false,
+            364
+          ],
+          [
+            "EditData.__init__",
+            [
+              "self",
+              "target",
+              "data"
+            ],
+            false,
+            396
+          ],
+          [
+            "DownloadData.__init__",
+            [
+              "self",
+              "target",
+              "data"
+            ],
+            false,
+            429
+          ],
+          [
+            "CopyData.__init__",
+            [
+              "self",
+              "target",
+              "data"
+            ],
+            false,
+            454
+          ],
+          [
+            "EventListener.__init__",
+            [
+              "self",
+              "event_name",
+              "has_trigger",
+              "config_data",
+              "show_progress",
+              "callback",
+              "trigger_after",
+              "trigger_only_on_success",
+              "doc",
+              "connection",
+              "event_specific_args"
+            ],
+            false,
+            499
+          ],
+          [
+            "event_trigger",
+            [
+              "block",
+              "fn",
+              "inputs",
+              "outputs",
+              "api_name",
+              "scroll_to_output",
+              "show_progress",
+              "show_progress_on",
+              "queue",
+              "batch",
+              "max_batch_size",
+              "preprocess",
+              "postprocess",
+              "cancels",
+              "trigger_mode",
+              "js",
+              "concurrency_limit",
+              "concurrency_id",
+              "show_api",
+              "time_limit",
+              "stream_every",
+              "like_user_message",
+              "key"
+            ],
+            false,
+            566
+          ]
+        ],
+        "exports": {},
+        "guards": [],
+        "imports": []
+      },
+      "gradio/oauth.py": {
+        "calls": [],
+        "definitions": [
+          [
+            "OAuthProfile.__init__",
+            [
+              "self",
+              "data"
+            ],
+            false,
+            253
+          ]
+        ],
+        "exports": {},
+        "guards": [],
+        "imports": [
+          [
+            "huggingface_hub",
+            "get_token",
+            13
+          ]
+        ]
+      }
+    },
+    "url": "https://files.pythonhosted.org/packages/69/9b/7c0e41bbcaae194b28f599191b5329e21ee91fd789607d6e6fb05ac58c1a/gradio-5.35.0-py3-none-any.whl",
+    "wheel": "gradio-5.35.0-py3-none-any.whl"
+  },
+  "gradio==5.49.1": {
+    "metadata_path": "gradio-5.49.1.dist-info/METADATA",
+    "requirements": [
+      "aiofiles<25.0,>=22.0",
+      "anyio<5.0,>=3.0",
+      "audioop-lts<1.0; python_version >= '3.13'",
+      "brotli>=1.1.0",
+      "fastapi<1.0,>=0.115.2",
+      "ffmpy",
+      "gradio-client==1.13.3",
+      "groovy~=0.1",
+      "httpx<1.0,>=0.24.1",
+      "huggingface-hub<2.0,>=0.33.5",
+      "jinja2<4.0",
+      "markupsafe<4.0,>=2.0",
+      "numpy<3.0,>=1.0",
+      "orjson~=3.0",
+      "packaging",
+      "pandas<3.0,>=1.0",
+      "pillow<12.0,>=8.0",
+      "pydantic<2.12,>=2.0",
+      "pydub",
+      "python-multipart>=0.0.18",
+      "pyyaml<7.0,>=5.0",
+      "ruff>=0.9.3",
+      "safehttpx<0.2.0,>=0.1.6",
+      "semantic-version~=2.0",
+      "starlette<1.0,>=0.40.0",
+      "tomlkit<0.14.0,>=0.12.0",
+      "typer<1.0,>=0.12",
+      "typing-extensions~=4.0",
+      "uvicorn>=0.14.0",
+      "mcp==1.10.1; extra == 'mcp'",
+      "pydantic>=2.11; extra == 'mcp'",
+      "authlib; extra == 'oauth'",
+      "itsdangerous; extra == 'oauth'"
+    ],
+    "sha256": "1b19369387801a26a6ba7fd2f74d46c5b0e2ac9ddef14f24ddc0d11fb19421b7",
+    "sources": {
+      "gradio/chat_interface.py": {
+        "calls": [],
+        "definitions": [
+          [
+            "ChatInterface.__init__",
+            [
+              "self",
+              "fn",
+              "multimodal",
+              "type",
+              "chatbot",
+              "textbox",
+              "additional_inputs",
+              "additional_inputs_accordion",
+              "additional_outputs",
+              "editable",
+              "examples",
+              "example_labels",
+              "example_icons",
+              "run_examples_on_click",
+              "cache_examples",
+              "cache_mode",
+              "title",
+              "description",
+              "theme",
+              "flagging_mode",
+              "flagging_options",
+              "flagging_dir",
+              "css",
+              "css_paths",
+              "js",
+              "head",
+              "head_paths",
+              "analytics_enabled",
+              "autofocus",
+              "autoscroll",
+              "submit_btn",
+              "stop_btn",
+              "concurrency_limit",
+              "delete_cache",
+              "show_progress",
+              "fill_height",
+              "fill_width",
+              "api_name",
+              "api_description",
+              "show_api",
+              "save_history",
+              "validator"
+            ],
+            false,
+            73
+          ]
+        ],
+        "exports": {},
+        "guards": [],
+        "imports": []
+      },
+      "gradio/events.py": {
+        "calls": [
+          [
+            "root_block.set_event_trigger",
+            "show_progress_on",
+            917,
+            "show_progress_on"
+          ],
+          [
+            "root_block.set_event_trigger",
+            "show_progress_on",
+            712,
+            "show_progress_on"
+          ]
+        ],
+        "definitions": [
+          [
+            "Dependency.__init__",
+            [
+              "self",
+              "trigger",
+              "key_vals",
+              "dep_index",
+              "fn",
+              "associated_timer"
+            ],
+            false,
+            87
+          ],
+          [
+            "EventData.__init__",
+            [
+              "self",
+              "target",
+              "_data"
+            ],
+            false,
+            173
+          ],
+          [
+            "SelectData.__init__",
+            [
+              "self",
+              "target",
+              "data"
+            ],
+            false,
+            205
+          ],
+          [
+            "KeyUpData.__init__",
+            [
+              "self",
+              "target",
+              "data"
+            ],
+            false,
+            252
+          ],
+          [
+            "DeletedFileData.__init__",
+            [
+              "self",
+              "target",
+              "data"
+            ],
+            false,
+            284
+          ],
+          [
+            "LikeData.__init__",
+            [
+              "self",
+              "target",
+              "data"
+            ],
+            false,
+            315
+          ],
+          [
+            "RetryData.__init__",
+            [
+              "self",
+              "target",
+              "data"
+            ],
+            false,
+            353
+          ],
+          [
+            "UndoData.__init__",
+            [
+              "self",
+              "target",
+              "data"
+            ],
+            false,
+            384
+          ],
+          [
+            "EditData.__init__",
+            [
+              "self",
+              "target",
+              "data"
+            ],
+            false,
+            416
+          ],
+          [
+            "DownloadData.__init__",
+            [
+              "self",
+              "target",
+              "data"
+            ],
+            false,
+            449
+          ],
+          [
+            "CopyData.__init__",
+            [
+              "self",
+              "target",
+              "data"
+            ],
+            false,
+            474
+          ],
+          [
+            "EventListener.__init__",
+            [
+              "self",
+              "event_name",
+              "has_trigger",
+              "config_data",
+              "show_progress",
+              "callback",
+              "trigger_after",
+              "trigger_only_on_success",
+              "trigger_only_on_failure",
+              "doc",
+              "connection",
+              "event_specific_args"
+            ],
+            false,
+            519
+          ],
+          [
+            "event_trigger",
+            [
+              "block",
+              "fn",
+              "inputs",
+              "outputs",
+              "api_name",
+              "api_description",
+              "scroll_to_output",
+              "show_progress",
+              "show_progress_on",
+              "queue",
+              "batch",
+              "max_batch_size",
+              "preprocess",
+              "postprocess",
+              "cancels",
+              "trigger_mode",
+              "js",
+              "concurrency_limit",
+              "concurrency_id",
+              "show_api",
+              "time_limit",
+              "stream_every",
+              "like_user_message",
+              "key",
+              "validator"
+            ],
+            false,
+            591
+          ]
+        ],
+        "exports": {},
+        "guards": [],
+        "imports": []
+      },
+      "gradio/oauth.py": {
+        "calls": [],
+        "definitions": [
+          [
+            "OAuthProfile.__init__",
+            [
+              "self",
+              "data"
+            ],
+            false,
+            262
+          ]
+        ],
+        "exports": {},
+        "guards": [],
+        "imports": [
+          [
+            "huggingface_hub",
+            "get_token",
+            13
+          ]
+        ]
+      }
+    },
+    "url": "https://files.pythonhosted.org/packages/8d/95/1c25fbcabfa201ab79b016c8716a4ac0f846121d4bbfd2136ffb6d87f31e/gradio-5.49.1-py3-none-any.whl",
+    "wheel": "gradio-5.49.1-py3-none-any.whl"
+  },
+  "gradio==6.15.1": {
+    "metadata_path": "gradio-6.15.1.dist-info/METADATA",
+    "requirements": [
+      "anyio<5.0,>=3.0",
+      "audioop-lts<=0.2.2; python_version >= '3.13'",
+      "brotli>=1.1.0",
+      "fastapi<1.0,>=0.115.2",
+      "gradio-client==2.5.0",
+      "groovy~=0.1",
+      "hf-gradio<1.0,>=0.4.1",
+      "httpx<1.0,>=0.24.1",
+      "huggingface-hub<2.0,>=0.33.5",
+      "jinja2<4.0",
+      "markupsafe<4.0,>=2.0",
+      "numpy<3.0,>=1.0",
+      "orjson~=3.0",
+      "packaging",
+      "pandas<4.0,>=1.0",
+      "pillow<13.0,>=8.0",
+      "pydantic<=3.0,>=2.0",
+      "pydub<1.0",
+      "python-multipart<1.0,>=0.0.18",
+      "pytz>=2017.2",
+      "pyyaml<7.0,>=5.0",
+      "safehttpx<0.2.0,>=0.1.7",
+      "semantic-version~=2.0",
+      "starlette<2.0,>=0.40.0",
+      "tomlkit<0.15.0,>=0.12.0",
+      "typer<1.0,>=0.12",
+      "typing-extensions~=4.0",
+      "uvicorn>=0.14.0",
+      "mcp<2.0.0,>=1.21.0; extra == 'mcp'",
+      "pydantic<=2.12.5,>=2.11.10; extra == 'mcp'",
+      "authlib; extra == 'oauth'",
+      "itsdangerous; extra == 'oauth'"
+    ],
+    "sha256": "f4f50488f8da1137b8e0d65fe656348b11bac3cd2f5ccab60636eb45e5a6f39f",
+    "sources": {
+      "gradio/chat_interface.py": {
+        "calls": [],
+        "definitions": [
+          [
+            "ChatInterface.__init__",
+            [
+              "self",
+              "fn",
+              "multimodal",
+              "chatbot",
+              "textbox",
+              "additional_inputs",
+              "additional_inputs_accordion",
+              "additional_outputs",
+              "editable",
+              "examples",
+              "example_labels",
+              "example_icons",
+              "run_examples_on_click",
+              "cache_examples",
+              "cache_mode",
+              "title",
+              "description",
+              "flagging_mode",
+              "flagging_options",
+              "flagging_dir",
+              "analytics_enabled",
+              "autofocus",
+              "autoscroll",
+              "submit_btn",
+              "stop_btn",
+              "concurrency_limit",
+              "delete_cache",
+              "show_progress",
+              "fill_height",
+              "fill_width",
+              "api_name",
+              "api_description",
+              "api_visibility",
+              "save_history",
+              "validator"
+            ],
+            false,
+            72
+          ]
+        ],
+        "exports": {},
+        "guards": [],
+        "imports": []
+      },
+      "gradio/events.py": {
+        "calls": [
+          [
+            "root_block.set_event_trigger",
+            "show_progress_on",
+            938,
+            "show_progress_on"
+          ],
+          [
+            "root_block.set_event_trigger",
+            "show_progress_on",
+            734,
+            "show_progress_on"
+          ]
+        ],
+        "definitions": [
+          [
+            "Dependency.__init__",
+            [
+              "self",
+              "trigger",
+              "key_vals",
+              "dep_index",
+              "fn",
+              "associated_timer"
+            ],
+            false,
+            105
+          ],
+          [
+            "EventData.__init__",
+            [
+              "self",
+              "target",
+              "_data"
+            ],
+            false,
+            184
+          ],
+          [
+            "SelectData.__init__",
+            [
+              "self",
+              "target",
+              "data"
+            ],
+            false,
+            221
+          ],
+          [
+            "KeyUpData.__init__",
+            [
+              "self",
+              "target",
+              "data"
+            ],
+            false,
+            268
+          ],
+          [
+            "DeletedFileData.__init__",
+            [
+              "self",
+              "target",
+              "data"
+            ],
+            false,
+            300
+          ],
+          [
+            "LikeData.__init__",
+            [
+              "self",
+              "target",
+              "data"
+            ],
+            false,
+            332
+          ],
+          [
+            "RetryData.__init__",
+            [
+              "self",
+              "target",
+              "data"
+            ],
+            false,
+            371
+          ],
+          [
+            "UndoData.__init__",
+            [
+              "self",
+              "target",
+              "data"
+            ],
+            false,
+            402
+          ],
+          [
+            "EditData.__init__",
+            [
+              "self",
+              "target",
+              "data"
+            ],
+            false,
+            435
+          ],
+          [
+            "DownloadData.__init__",
+            [
+              "self",
+              "target",
+              "data"
+            ],
+            false,
+            468
+          ],
+          [
+            "CopyData.__init__",
+            [
+              "self",
+              "target",
+              "data"
+            ],
+            false,
+            493
+          ],
+          [
+            "EventListener.__init__",
+            [
+              "self",
+              "event_name",
+              "has_trigger",
+              "config_data",
+              "show_progress",
+              "callback",
+              "trigger_after",
+              "trigger_only_on_success",
+              "trigger_only_on_failure",
+              "doc",
+              "connection",
+              "event_specific_args"
+            ],
+            false,
+            542
+          ],
+          [
+            "event_trigger",
+            [
+              "block",
+              "fn",
+              "inputs",
+              "outputs",
+              "api_name",
+              "api_description",
+              "scroll_to_output",
+              "show_progress",
+              "show_progress_on",
+              "queue",
+              "batch",
+              "max_batch_size",
+              "preprocess",
+              "postprocess",
+              "cancels",
+              "trigger_mode",
+              "js",
+              "concurrency_limit",
+              "concurrency_id",
+              "api_visibility",
+              "time_limit",
+              "stream_every",
+              "key",
+              "validator"
+            ],
+            false,
+            614
+          ]
+        ],
+        "exports": {},
+        "guards": [],
+        "imports": []
+      },
+      "gradio/oauth.py": {
+        "calls": [],
+        "definitions": [
+          [
+            "OAuthProfile.__init__",
+            [
+              "self",
+              "data"
+            ],
+            false,
+            269
+          ]
+        ],
+        "exports": {},
+        "guards": [],
+        "imports": [
+          [
+            "huggingface_hub",
+            "get_token",
+            13
+          ]
+        ]
+      }
+    },
+    "url": "https://files.pythonhosted.org/packages/00/87/b6d08b4b0a5bf7bb219c4c44d1d267ce6dfbc1ff062ca05ce251a50d18a5/gradio-6.15.1-py3-none-any.whl",
+    "wheel": "gradio-6.15.1-py3-none-any.whl"
+  },
+  "httpx==0.27.2": {
+    "metadata_path": "httpx-0.27.2.dist-info/METADATA",
+    "requirements": [
+      "anyio",
+      "certifi",
+      "httpcore==1.*",
+      "idna",
+      "sniffio",
+      "brotli; (platform_python_implementation == 'CPython') and extra == 'brotli'",
+      "brotlicffi; (platform_python_implementation != 'CPython') and extra == 'brotli'",
+      "click==8.*; extra == 'cli'",
+      "pygments==2.*; extra == 'cli'",
+      "rich<14,>=10; extra == 'cli'",
+      "h2<5,>=3; extra == 'http2'",
+      "socksio==1.*; extra == 'socks'",
+      "zstandard>=0.18.0; extra == 'zstd'"
+    ],
+    "sha256": "7bb2708e112d8fdd7829cd4243970f0c223274051cb35ee80c03301ee29a3df0",
+    "sources": {
+      "httpx/_client.py": {
+        "calls": [
+          [
+            "self._init_transport",
+            "transport",
+            701,
+            "transport"
+          ],
+          [
+            "self._init_transport",
+            "app",
+            702,
+            "app"
+          ],
+          [
+            "self._init_transport",
+            "transport",
+            1448,
+            "transport"
+          ],
+          [
+            "self._init_transport",
+            "app",
+            1449,
+            "app"
+          ]
+        ],
+        "definitions": [
+          [
+            "BoundSyncStream.__init__",
+            [
+              "self",
+              "stream",
+              "response",
+              "timer"
+            ],
+            false,
+            119
+          ],
+          [
+            "BoundAsyncStream.__init__",
+            [
+              "self",
+              "stream",
+              "response",
+              "timer"
+            ],
+            false,
+            142
+          ],
+          [
+            "BaseClient.__init__",
+            [
+              "self",
+              "auth",
+              "params",
+              "headers",
+              "cookies",
+              "timeout",
+              "follow_redirects",
+              "max_redirects",
+              "event_hooks",
+              "base_url",
+              "trust_env",
+              "default_encoding"
+            ],
+            false,
+            163
+          ],
+          [
+            "Client.__init__",
+            [
+              "self",
+              "auth",
+              "params",
+              "headers",
+              "cookies",
+              "verify",
+              "cert",
+              "http1",
+              "http2",
+              "proxy",
+              "proxies",
+              "mounts",
+              "timeout",
+              "follow_redirects",
+              "limits",
+              "max_redirects",
+              "event_hooks",
+              "base_url",
+              "transport",
+              "app",
+              "trust_env",
+              "default_encoding"
+            ],
+            false,
+            628
+          ],
+          [
+            "AsyncClient.__init__",
+            [
+              "self",
+              "auth",
+              "params",
+              "headers",
+              "cookies",
+              "verify",
+              "cert",
+              "http1",
+              "http2",
+              "proxy",
+              "proxies",
+              "mounts",
+              "timeout",
+              "follow_redirects",
+              "limits",
+              "max_redirects",
+              "event_hooks",
+              "base_url",
+              "transport",
+              "app",
+              "trust_env",
+              "default_encoding"
+            ],
+            false,
+            1375
+          ]
+        ],
+        "exports": {},
+        "guards": [],
+        "imports": []
+      }
+    },
+    "url": "https://files.pythonhosted.org/packages/56/95/9377bcb415797e44274b51d46e3249eba641711cf3348050f76ee7b15ffc/httpx-0.27.2-py3-none-any.whl",
+    "wheel": "httpx-0.27.2-py3-none-any.whl"
+  },
+  "httpx==0.28.0": {
+    "metadata_path": "httpx-0.28.0.dist-info/METADATA",
+    "requirements": [
+      "anyio",
+      "certifi",
+      "httpcore==1.*",
+      "idna",
+      "brotli; (platform_python_implementation == 'CPython') and extra == 'brotli'",
+      "brotlicffi; (platform_python_implementation != 'CPython') and extra == 'brotli'",
+      "click==8.*; extra == 'cli'",
+      "pygments==2.*; extra == 'cli'",
+      "rich<14,>=10; extra == 'cli'",
+      "h2<5,>=3; extra == 'http2'",
+      "socksio==1.*; extra == 'socks'",
+      "zstandard>=0.18.0; extra == 'zstd'"
+    ],
+    "sha256": "dc0b419a0cfeb6e8b34e85167c0da2671206f5095f1baa9663d23bcfd6b535fc",
+    "sources": {
+      "httpx/_client.py": {
+        "calls": [
+          [
+            "self._init_transport",
+            "transport",
+            697,
+            "transport"
+          ],
+          [
+            "self._init_transport",
+            "transport",
+            1411,
+            "transport"
+          ]
+        ],
+        "definitions": [
+          [
+            "BoundSyncStream.__init__",
+            [
+              "self",
+              "stream",
+              "response",
+              "start"
+            ],
+            false,
+            145
+          ],
+          [
+            "BoundAsyncStream.__init__",
+            [
+              "self",
+              "stream",
+              "response",
+              "start"
+            ],
+            false,
+            168
+          ],
+          [
+            "BaseClient.__init__",
+            [
+              "self",
+              "auth",
+              "params",
+              "headers",
+              "cookies",
+              "timeout",
+              "follow_redirects",
+              "max_redirects",
+              "event_hooks",
+              "base_url",
+              "trust_env",
+              "default_encoding"
+            ],
+            false,
+            189
+          ],
+          [
+            "Client.__init__",
+            [
+              "self",
+              "auth",
+              "params",
+              "headers",
+              "cookies",
+              "verify",
+              "cert",
+              "trust_env",
+              "http1",
+              "http2",
+              "proxy",
+              "mounts",
+              "timeout",
+              "follow_redirects",
+              "limits",
+              "max_redirects",
+              "event_hooks",
+              "base_url",
+              "transport",
+              "default_encoding"
+            ],
+            false,
+            641
+          ],
+          [
+            "AsyncClient.__init__",
+            [
+              "self",
+              "auth",
+              "params",
+              "headers",
+              "cookies",
+              "verify",
+              "cert",
+              "http1",
+              "http2",
+              "proxy",
+              "mounts",
+              "timeout",
+              "follow_redirects",
+              "limits",
+              "max_redirects",
+              "event_hooks",
+              "base_url",
+              "transport",
+              "trust_env",
+              "default_encoding"
+            ],
+            false,
+            1355
+          ]
+        ],
+        "exports": {},
+        "guards": [],
+        "imports": []
+      }
+    },
+    "url": "https://files.pythonhosted.org/packages/8f/fb/a19866137577ba60c6d8b69498dc36be479b13ba454f691348ddf428f185/httpx-0.28.0-py3-none-any.whl",
+    "wheel": "httpx-0.28.0-py3-none-any.whl"
+  },
+  "huggingface-hub==2.4.0": {
+    "metadata_path": "huggingface_hub-2.4.0.dist-info/METADATA",
+    "requirements": [
+      "click<9.0.0,>=8.4.2",
+      "filelock>=3.10.0",
+      "fsspec>=2023.5.0",
+      "hf-xet<2.0.0,>=1.6.0; platform_machine == \"x86_64\" or platform_machine == \"amd64\" or platform_machine == \"AMD64\" or platform_machine == \"arm64\" or platform_machine == \"ARM64\" or platform_machine == \"aarch64\"",
+      "httpx2<3,>=2.0.0",
+      "packaging>=20.9",
+      "pyyaml>=5.1",
+      "tomli>=1.1.0; python_version < \"3.11\"",
+      "tqdm>=4.42.1",
+      "typing-extensions>=4.1.0",
+      "authlib>=1.8.0; extra == \"oauth\"",
+      "fastapi; extra == \"oauth\"",
+      "itsdangerous; extra == \"oauth\"",
+      "torch; extra == \"torch\"",
+      "safetensors[torch]; extra == \"torch\"",
+      "toml; extra == \"fastai\"",
+      "fastai>=2.4; extra == \"fastai\"",
+      "fastcore>=1.3.27; extra == \"fastai\"",
+      "hf-xet<2.0.0,>=1.6.0; extra == \"hf-xet\"",
+      "mcp<2.0.0,>=1.9.4; extra == \"mcp\"",
+      "authlib>=1.8.0; extra == \"testing\"",
+      "fastapi; extra == \"testing\"",
+      "itsdangerous; extra == \"testing\"",
+      "jedi; extra == \"testing\"",
+      "Jinja2; extra == \"testing\"",
+      "pytest>=8.4.2; extra == \"testing\"",
+      "pytest-cov; extra == \"testing\"",
+      "pytest-env; extra == \"testing\"",
+      "pytest-xdist; extra == \"testing\"",
+      "pytest-vcr; extra == \"testing\"",
+      "pytest-asyncio; extra == \"testing\"",
+      "pytest-rerunfailures>=16.2; extra == \"testing\"",
+      "pytest-mock; extra == \"testing\"",
+      "soundfile; extra == \"testing\"",
+      "Pillow; extra == \"testing\"",
+      "numpy; extra == \"testing\"",
+      "duckdb; python_version < \"3.15\" and extra == \"testing\"",
+      "fastapi; extra == \"testing\"",
+      "gradio>=5.0.0; extra == \"gradio\"",
+      "requests; extra == \"gradio\"",
+      "typing-extensions>=4.8.0; extra == \"typing\"",
+      "types-PyYAML; extra == \"typing\"",
+      "types-simplejson; extra == \"typing\"",
+      "types-toml; extra == \"typing\"",
+      "types-tqdm; extra == \"typing\"",
+      "types-urllib3; extra == \"typing\"",
+      "ruff>=0.9.0; extra == \"quality\"",
+      "mypy==1.15.0; extra == \"quality\"",
+      "libcst>=1.4.0; extra == \"quality\"",
+      "ty; extra == \"quality\"",
+      "authlib>=1.8.0; extra == \"all\"",
+      "fastapi; extra == \"all\"",
+      "itsdangerous; extra == \"all\"",
+      "jedi; extra == \"all\"",
+      "Jinja2; extra == \"all\"",
+      "pytest>=8.4.2; extra == \"all\"",
+      "pytest-cov; extra == \"all\"",
+      "pytest-env; extra == \"all\"",
+      "pytest-xdist; extra == \"all\"",
+      "pytest-vcr; extra == \"all\"",
+      "pytest-asyncio; extra == \"all\"",
+      "pytest-rerunfailures>=16.2; extra == \"all\"",
+      "pytest-mock; extra == \"all\"",
+      "soundfile; extra == \"all\"",
+      "Pillow; extra == \"all\"",
+      "numpy; extra == \"all\"",
+      "duckdb; python_version < \"3.15\" and extra == \"all\"",
+      "fastapi; extra == \"all\"",
+      "ruff>=0.9.0; extra == \"all\"",
+      "mypy==1.15.0; extra == \"all\"",
+      "libcst>=1.4.0; extra == \"all\"",
+      "ty; extra == \"all\"",
+      "typing-extensions>=4.8.0; extra == \"all\"",
+      "types-PyYAML; extra == \"all\"",
+      "types-simplejson; extra == \"all\"",
+      "types-toml; extra == \"all\"",
+      "types-tqdm; extra == \"all\"",
+      "types-urllib3; extra == \"all\"",
+      "authlib>=1.8.0; extra == \"dev\"",
+      "fastapi; extra == \"dev\"",
+      "itsdangerous; extra == \"dev\"",
+      "jedi; extra == \"dev\"",
+      "Jinja2; extra == \"dev\"",
+      "pytest>=8.4.2; extra == \"dev\"",
+      "pytest-cov; extra == \"dev\"",
+      "pytest-env; extra == \"dev\"",
+      "pytest-xdist; extra == \"dev\"",
+      "pytest-vcr; extra == \"dev\"",
+      "pytest-asyncio; extra == \"dev\"",
+      "pytest-rerunfailures>=16.2; extra == \"dev\"",
+      "pytest-mock; extra == \"dev\"",
+      "soundfile; extra == \"dev\"",
+      "Pillow; extra == \"dev\"",
+      "numpy; extra == \"dev\"",
+      "duckdb; python_version < \"3.15\" and extra == \"dev\"",
+      "fastapi; extra == \"dev\"",
+      "ruff>=0.9.0; extra == \"dev\"",
+      "mypy==1.15.0; extra == \"dev\"",
+      "libcst>=1.4.0; extra == \"dev\"",
+      "ty; extra == \"dev\"",
+      "typing-extensions>=4.8.0; extra == \"dev\"",
+      "types-PyYAML; extra == \"dev\"",
+      "types-simplejson; extra == \"dev\"",
+      "types-toml; extra == \"dev\"",
+      "types-tqdm; extra == \"dev\"",
+      "types-urllib3; extra == \"dev\""
+    ],
+    "sha256": "42ecfd93ede47bdd333daebbf66a32d7bfe2e18752754fe4d2d4f98a0179d801",
+    "sources": {
+      "huggingface_hub/__init__.py": {
+        "calls": [],
+        "definitions": [],
+        "exports": {
+          "get_token": 632
+        },
+        "guards": [],
+        "imports": [
+          [
+            "utils",
+            "get_token",
+            1825
+          ]
+        ]
+      }
+    },
+    "url": "https://files.pythonhosted.org/packages/d4/55/ff47f1b082ecf5f43f4bc1e3b932d68eead171dabbbd1a92666c686301d7/huggingface_hub-2.4.0-py3-none-any.whl",
+    "wheel": "huggingface_hub-2.4.0-py3-none-any.whl"
+  },
+  "huggingface-hub==2.8.0": {
+    "metadata_path": "huggingface_hub-2.8.0.dist-info/METADATA",
+    "requirements": [
+      "click<9.0.0,>=8.4.2",
+      "filelock>=3.10.0",
+      "fsspec>=2023.5.0",
+      "hf-xet<2.0.0,>=1.8.0; platform_machine == \"x86_64\" or platform_machine == \"amd64\" or platform_machine == \"AMD64\" or platform_machine == \"arm64\" or platform_machine == \"ARM64\" or platform_machine == \"aarch64\"",
+      "httpx2<3,>=2.0.0",
+      "packaging>=20.9",
+      "pyyaml>=5.1",
+      "tomli>=1.1.0; python_version < \"3.11\"",
+      "tqdm>=4.42.1",
+      "typing-extensions>=4.1.0",
+      "authlib>=1.8.0; extra == \"oauth\"",
+      "fastapi; extra == \"oauth\"",
+      "itsdangerous; extra == \"oauth\"",
+      "torch; extra == \"torch\"",
+      "safetensors[torch]; extra == \"torch\"",
+      "fastai>=2.4; extra == \"fastai\"",
+      "fastcore>=1.3.27; extra == \"fastai\"",
+      "hf-xet<2.0.0,>=1.8.0; extra == \"hf-xet\"",
+      "mcp<2.0.0,>=1.9.4; extra == \"mcp\"",
+      "authlib>=1.8.0; extra == \"testing\"",
+      "fastapi; extra == \"testing\"",
+      "itsdangerous; extra == \"testing\"",
+      "jedi; extra == \"testing\"",
+      "Jinja2; extra == \"testing\"",
+      "pytest>=8.4.2; extra == \"testing\"",
+      "pytest-cov; extra == \"testing\"",
+      "pytest-env; extra == \"testing\"",
+      "pytest-xdist; extra == \"testing\"",
+      "pytest-vcr; extra == \"testing\"",
+      "pytest-asyncio; extra == \"testing\"",
+      "pytest-rerunfailures>=16.2; extra == \"testing\"",
+      "pytest-mock; extra == \"testing\"",
+      "soundfile; extra == \"testing\"",
+      "Pillow; extra == \"testing\"",
+      "numpy; extra == \"testing\"",
+      "duckdb; python_version < \"3.15\" and extra == \"testing\"",
+      "fastapi; extra == \"testing\"",
+      "gradio>=5.0.0; extra == \"gradio\"",
+      "requests; extra == \"gradio\"",
+      "typing-extensions>=4.8.0; extra == \"typing\"",
+      "types-PyYAML; extra == \"typing\"",
+      "types-simplejson; extra == \"typing\"",
+      "types-tqdm; extra == \"typing\"",
+      "types-urllib3; extra == \"typing\"",
+      "ruff>=0.9.0; extra == \"quality\"",
+      "mypy==1.15.0; extra == \"quality\"",
+      "libcst>=1.4.0; extra == \"quality\"",
+      "ty; extra == \"quality\"",
+      "authlib>=1.8.0; extra == \"all\"",
+      "fastapi; extra == \"all\"",
+      "itsdangerous; extra == \"all\"",
+      "jedi; extra == \"all\"",
+      "Jinja2; extra == \"all\"",
+      "pytest>=8.4.2; extra == \"all\"",
+      "pytest-cov; extra == \"all\"",
+      "pytest-env; extra == \"all\"",
+      "pytest-xdist; extra == \"all\"",
+      "pytest-vcr; extra == \"all\"",
+      "pytest-asyncio; extra == \"all\"",
+      "pytest-rerunfailures>=16.2; extra == \"all\"",
+      "pytest-mock; extra == \"all\"",
+      "soundfile; extra == \"all\"",
+      "Pillow; extra == \"all\"",
+      "numpy; extra == \"all\"",
+      "duckdb; python_version < \"3.15\" and extra == \"all\"",
+      "fastapi; extra == \"all\"",
+      "ruff>=0.9.0; extra == \"all\"",
+      "mypy==1.15.0; extra == \"all\"",
+      "libcst>=1.4.0; extra == \"all\"",
+      "ty; extra == \"all\"",
+      "typing-extensions>=4.8.0; extra == \"all\"",
+      "types-PyYAML; extra == \"all\"",
+      "types-simplejson; extra == \"all\"",
+      "types-tqdm; extra == \"all\"",
+      "types-urllib3; extra == \"all\"",
+      "authlib>=1.8.0; extra == \"dev\"",
+      "fastapi; extra == \"dev\"",
+      "itsdangerous; extra == \"dev\"",
+      "jedi; extra == \"dev\"",
+      "Jinja2; extra == \"dev\"",
+      "pytest>=8.4.2; extra == \"dev\"",
+      "pytest-cov; extra == \"dev\"",
+      "pytest-env; extra == \"dev\"",
+      "pytest-xdist; extra == \"dev\"",
+      "pytest-vcr; extra == \"dev\"",
+      "pytest-asyncio; extra == \"dev\"",
+      "pytest-rerunfailures>=16.2; extra == \"dev\"",
+      "pytest-mock; extra == \"dev\"",
+      "soundfile; extra == \"dev\"",
+      "Pillow; extra == \"dev\"",
+      "numpy; extra == \"dev\"",
+      "duckdb; python_version < \"3.15\" and extra == \"dev\"",
+      "fastapi; extra == \"dev\"",
+      "ruff>=0.9.0; extra == \"dev\"",
+      "mypy==1.15.0; extra == \"dev\"",
+      "libcst>=1.4.0; extra == \"dev\"",
+      "ty; extra == \"dev\"",
+      "typing-extensions>=4.8.0; extra == \"dev\"",
+      "types-PyYAML; extra == \"dev\"",
+      "types-simplejson; extra == \"dev\"",
+      "types-tqdm; extra == \"dev\"",
+      "types-urllib3; extra == \"dev\""
+    ],
+    "sha256": "e70940e7dda7b2c49d5bfe521d380501322ba9b96c33745318ffd902793c5ad6",
+    "sources": {
+      "huggingface_hub/__init__.py": {
+        "calls": [],
+        "definitions": [],
+        "exports": {
+          "get_token": 646
+        },
+        "guards": [],
+        "imports": [
+          [
+            "utils",
+            "get_token",
+            1867
+          ]
+        ]
+      }
+    },
+    "url": "https://files.pythonhosted.org/packages/3f/46/7eaf352186f0255785a32016ea418f1f8a835b660a91c2cf14af70474ed5/huggingface_hub-2.8.0-py3-none-any.whl",
+    "wheel": "huggingface_hub-2.8.0-py3-none-any.whl"
+  },
+  "pdf2zh-next==2.10.2": {
+    "metadata_path": "pdf2zh_next-2.10.2.dist-info/METADATA",
+    "requirements": [
+      "azure-ai-translation-text<=1.0.1",
+      "babeldoc<0.8.0,>=0.7.1",
+      "chardet>=5.2.0",
+      "deepl",
+      "fastapi>=0.115.12",
+      "fonttools",
+      "gradio-i18n==0.3.4",
+      "gradio-pdf>=0.0.21",
+      "gradio<5.36",
+      "httpx>=0.28.1",
+      "legacy-cgi; python_version >= '3.13'",
+      "numpy",
+      "ollama",
+      "openai>=1.0.0",
+      "peewee>=3.17.8",
+      "pydantic-settings>=2.8.1",
+      "pydantic>=2.10.6",
+      "pyyaml>=6.0.2",
+      "requests",
+      "rich",
+      "sse-starlette>=2.3.3",
+      "tenacity",
+      "tencentcloud-sdk-python-tmt",
+      "tqdm",
+      "uvicorn>=0.34.2",
+      "xinference-client"
+    ],
+    "sha256": "20faba1312a837a3c70f95aec9e148614181917bb739f813b49c9e6590893376",
+    "sources": {
+      "pdf2zh_next/gui.py": {
+        "calls": [
+          [
+            "translate_btn.click",
+            "show_progress_on",
+            3765,
+            "[preview]"
+          ]
+        ],
+        "definitions": [],
+        "exports": {},
+        "guards": [],
+        "imports": []
+      }
+    },
+    "url": "https://files.pythonhosted.org/packages/7f/4f/fbf073e9b502e4cc7a5db15f3fce89c82ff6f843ddc06542881acfca6535/pdf2zh_next-2.10.2-py3-none-any.whl",
+    "wheel": "pdf2zh_next-2.10.2-py3-none-any.whl"
+  },
+  "pydantic==2.11.10": {
+    "metadata_path": "pydantic-2.11.10.dist-info/METADATA",
+    "requirements": [
+      "annotated-types>=0.6.0",
+      "pydantic-core==2.33.2",
+      "typing-extensions>=4.12.2",
+      "typing-inspection>=0.4.0",
+      "email-validator>=2.0.0; extra == 'email'",
+      "tzdata; (python_version >= '3.9' and platform_system == 'Windows') and extra == 'timezone'"
+    ],
+    "sha256": "802a655709d49bd004c31e865ef37da30b540786a46bfce02333e0e24b5fe29a",
+    "sources": {},
+    "url": "https://files.pythonhosted.org/packages/bd/1f/73c53fcbfb0b5a78f91176df41945ca466e71e9d9d836e5c522abda39ee7/pydantic-2.11.10-py3-none-any.whl",
+    "wheel": "pydantic-2.11.10-py3-none-any.whl"
+  },
+  "pydantic==2.14.4": {
+    "metadata_path": "pydantic-2.14.4.dist-info/METADATA",
+    "requirements": [
+      "annotated-types>=0.6.0",
+      "pydantic-core==2.50.5",
+      "typing-extensions>=4.16.0",
+      "typing-inspection>=0.4.4",
+      "email-validator>=2.0.0; extra == 'email'",
+      "tzdata; (platform_system == 'Windows') and extra == 'timezone'"
+    ],
+    "sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc",
+    "sources": {},
+    "url": "https://files.pythonhosted.org/packages/8a/8c/824a686c4ba815ddb0722f9e66272088bccd4e1ae1d2f7015375e4a4fc7f/pydantic-2.14.4-py3-none-any.whl",
+    "wheel": "pydantic-2.14.4-py3-none-any.whl"
+  },
+  "speaches==0.1.0": {
+    "metadata_path": "pyproject.toml",
+    "requirements": [
+      "ctranslate2>=4.5.0",
+      "fastapi>=0.121.1",
+      "faster-whisper>=1.1.1",
+      "huggingface-hub[hf-transfer]>=0.33.4",
+      "kokoro-onnx[gpu]>=0.4.5,<0.5.0",
+      "numpy>=2.3.1",
+      "piper-tts>=1.3.0",
+      "pydantic-settings>=2.10.1",
+      "pydantic>=2.11.7",
+      "python-multipart>=0.0.10",
+      "sounddevice>=0.5.2",
+      "soundfile>=0.13.1",
+      "uvicorn>=0.35.0",
+      "aiostream>=0.7.0",
+      "cachetools>=6.1.0",
+      "httpx-ws>=0.7.2",
+      "aiortc>=1.13.0",
+      "httpx>=0.28.1",
+      "onnx-asr>=0.7.0",
+      "openai[realtime]>=2.7.1",
+      "gradio>=5.49.1",
+      "httpx-sse>=0.4.1",
+      "opentelemetry-distro>=0.50b0",
+      "opentelemetry-exporter-otlp>=1.27.0",
+      "opentelemetry-instrumentation-asgi==0.50b0",
+      "opentelemetry-instrumentation-asyncio==0.50b0",
+      "opentelemetry-instrumentation-logging==0.50b0",
+      "opentelemetry-instrumentation-threading==0.50b0",
+      "opentelemetry-instrumentation-urllib==0.50b0",
+      "opentelemetry-instrumentation-fastapi==0.50b0",
+      "opentelemetry-instrumentation-grpc==0.50b0",
+      "opentelemetry-instrumentation-httpx==0.50b0",
+      "opentelemetry-instrumentation-requests==0.50b0",
+      "opentelemetry-instrumentation-urllib3==0.50b0",
+      "opentelemetry-instrumentation-openai-v2>=2.1b0",
+      "opentelemetry-instrumentation-openai>=0.37.1",
+      "onnx-diarization>=0.1.0"
+    ],
+    "requires_python": "==3.12.*",
+    "source_commit": "24f209c90218187747a9205f0b84bc06b42ce775",
+    "source_hashes": {
+      "pyproject.toml": "50e444405a3ad5f9194507956576501dfaa1e784693d752d7376b426d14d431d",
+      "src/speaches/ui/tabs/audio_chat.py": "30ca540569a3c70ee7cef1e208dd7c01cf1176d6d0d0953cb5c4f504611084be"
+    },
+    "source_repository": "speaches-ai/speaches",
+    "sources": {
+      "src/speaches/ui/tabs/audio_chat.py": {
+        "calls": [
+          [
+            "gr.ChatInterface",
+            "type",
+            274,
+            "'messages'"
+          ]
+        ],
+        "definitions": [],
+        "exports": {},
+        "guards": [],
+        "imports": []
+      }
+    },
+    "url": "https://github.com/speaches-ai/speaches/tree/24f209c90218187747a9205f0b84bc06b42ce775"
+  },
+  "starlette==0.36.3": {
+    "metadata_path": "starlette-0.36.3.dist-info/METADATA",
+    "requirements": [
+      "anyio<5,>=3.4.0",
+      "typing-extensions>=3.10.0; python_version < '3.10'",
+      "httpx>=0.22.0; extra == 'full'",
+      "itsdangerous; extra == 'full'",
+      "jinja2; extra == 'full'",
+      "python-multipart>=0.0.7; extra == 'full'",
+      "pyyaml; extra == 'full'"
+    ],
+    "sha256": "13d429aa93a61dc40bf503e8c801db1f1bca3dc706b10ef2434a36123568f044",
+    "sources": {
+      "starlette/testclient.py": {
+        "calls": [
+          [
+            "super().__init__",
+            "app",
+            430,
+            "self.app"
+          ],
+          [
+            "super().__init__",
+            "transport",
+            433,
+            "transport"
+          ]
+        ],
+        "definitions": [
+          [
+            "_WrapASGI2.__init__",
+            [
+              "self",
+              "app"
+            ],
+            false,
+            63
+          ],
+          [
+            "_Upgrade.__init__",
+            [
+              "self",
+              "session"
+            ],
+            false,
+            77
+          ],
+          [
+            "WebSocketTestSession.__init__",
+            [
+              "self",
+              "app",
+              "scope",
+              "portal_factory"
+            ],
+            false,
+            82
+          ],
+          [
+            "_TestClientTransport.__init__",
+            [
+              "self",
+              "app",
+              "portal_factory",
+              "raise_server_exceptions",
+              "root_path",
+              "app_state"
+            ],
+            false,
+            215
+          ],
+          [
+            "TestClient.__init__",
+            [
+              "self",
+              "app",
+              "base_url",
+              "raise_server_exceptions",
+              "root_path",
+              "backend",
+              "backend_options",
+              "cookies",
+              "headers",
+              "follow_redirects"
+            ],
+            false,
+            397
+          ]
+        ],
+        "exports": {},
+        "guards": [],
+        "imports": []
+      }
+    },
+    "url": "https://files.pythonhosted.org/packages/eb/f7/372e3953b6e6fbfe0b70a1bb52612eae16e943f4288516480860fcd4ac41/starlette-0.36.3-py3-none-any.whl",
+    "wheel": "starlette-0.36.3-py3-none-any.whl"
+  },
+  "starlette==0.37.2": {
+    "metadata_path": "starlette-0.37.2.dist-info/METADATA",
+    "requirements": [
+      "anyio<5,>=3.4.0",
+      "typing-extensions>=3.10.0; python_version < '3.10'",
+      "httpx>=0.22.0; extra == 'full'",
+      "itsdangerous; extra == 'full'",
+      "jinja2; extra == 'full'",
+      "python-multipart>=0.0.7; extra == 'full'",
+      "pyyaml; extra == 'full'"
+    ],
+    "sha256": "6fe59f29268538e5d0d182f2791a479a0c64638e6935d1c6989e63fb2699c6ee",
+    "sources": {
+      "starlette/testclient.py": {
+        "calls": [
+          [
+            "super().__init__",
+            "transport",
+            458,
+            "transport"
+          ]
+        ],
+        "definitions": [
+          [
+            "_WrapASGI2.__init__",
+            [
+              "self",
+              "app"
+            ],
+            false,
+            63
+          ],
+          [
+            "_Upgrade.__init__",
+            [
+              "self",
+              "session"
+            ],
+            false,
+            77
+          ],
+          [
+            "WebSocketTestSession.__init__",
+            [
+              "self",
+              "app",
+              "scope",
+              "portal_factory"
+            ],
+            false,
+            92
+          ],
+          [
+            "_TestClientTransport.__init__",
+            [
+              "self",
+              "app",
+              "portal_factory",
+              "raise_server_exceptions",
+              "root_path",
+              "app_state"
+            ],
+            false,
+            240
+          ],
+          [
+            "TestClient.__init__",
+            [
+              "self",
+              "app",
+              "base_url",
+              "raise_server_exceptions",
+              "root_path",
+              "backend",
+              "backend_options",
+              "cookies",
+              "headers",
+              "follow_redirects"
+            ],
+            false,
+            423
+          ]
+        ],
+        "exports": {},
+        "guards": [],
+        "imports": []
+      }
+    },
+    "url": "https://files.pythonhosted.org/packages/fd/18/31fa32ed6c68ba66220204ef0be798c349d0a20c1901f9d4a794e08c76d8/starlette-0.37.2-py3-none-any.whl",
+    "wheel": "starlette-0.37.2-py3-none-any.whl"
+  },
+  "starlette==0.52.1": {
+    "metadata_path": "starlette-0.52.1.dist-info/METADATA",
+    "requirements": [
+      "anyio<5,>=3.6.2",
+      "typing-extensions>=4.10.0; python_version < '3.13'",
+      "httpx<0.29.0,>=0.27.0; extra == 'full'",
+      "itsdangerous; extra == 'full'",
+      "jinja2; extra == 'full'",
+      "python-multipart>=0.0.18; extra == 'full'",
+      "pyyaml; extra == 'full'"
+    ],
+    "sha256": "0029d43eb3d273bc4f83a08720b4912ea4b071087a3b48db01b7c839f7954d74",
+    "sources": {
+      "starlette/testclient.py": {
+        "calls": [
+          [
+            "super().__init__",
+            "transport",
+            408,
+            "transport"
+          ]
+        ],
+        "definitions": [
+          [
+            "_WrapASGI2.__init__",
+            [
+              "self",
+              "app"
+            ],
+            false,
+            66
+          ],
+          [
+            "_Upgrade.__init__",
+            [
+              "self",
+              "session"
+            ],
+            false,
+            80
+          ],
+          [
+            "WebSocketTestSession.__init__",
+            [
+              "self",
+              "app",
+              "scope",
+              "portal_factory"
+            ],
+            false,
+            95
+          ],
+          [
+            "_TestClientTransport.__init__",
+            [
+              "self",
+              "app",
+              "portal_factory",
+              "raise_server_exceptions",
+              "root_path",
+              "client",
+              "app_state"
+            ],
+            false,
+            200
+          ],
+          [
+            "TestClient.__init__",
+            [
+              "self",
+              "app",
+              "base_url",
+              "raise_server_exceptions",
+              "root_path",
+              "backend",
+              "backend_options",
+              "cookies",
+              "headers",
+              "follow_redirects",
+              "client"
+            ],
+            false,
+            373
+          ]
+        ],
+        "exports": {},
+        "guards": [],
+        "imports": []
+      }
+    },
+    "url": "https://files.pythonhosted.org/packages/81/0d/13d1d239a25cbfb19e740db83143e95c772a1fe10202dda4b76792b114dd/starlette-0.52.1-py3-none-any.whl",
+    "wheel": "starlette-0.52.1-py3-none-any.whl"
+  },
+  "starlette==1.10.0": {
+    "metadata_path": "starlette-1.10.0.dist-info/METADATA",
+    "requirements": [
+      "anyio<5,>=4.0.0",
+      "typing-extensions>=4.10.0; python_version < '3.13'",
+      "httpx2>=2.0.0; extra == 'full'",
+      "httpx<0.29.0,>=0.27.0; extra == 'full'",
+      "itsdangerous; extra == 'full'",
+      "jinja2; extra == 'full'",
+      "opentelemetry-api; extra == 'full'",
+      "python-multipart>=0.0.18; extra == 'full'",
+      "pyyaml; extra == 'full'"
+    ],
+    "sha256": "478c0ab3b4ced6e82719849c118fa406f0278a3499c1a898cd15cd31bdc38ce4",
+    "sources": {
+      "starlette/testclient.py": {
+        "calls": [
+          [
+            "super().__init__",
+            "transport",
+            480,
+            "transport"
+          ]
+        ],
+        "definitions": [
+          [
+            "_WrapASGI2.__init__",
+            [
+              "self",
+              "app"
+            ],
+            false,
+            67
+          ],
+          [
+            "_Upgrade.__init__",
+            [
+              "self",
+              "session"
+            ],
+            false,
+            81
+          ],
+          [
+            "WebSocketTestSession.__init__",
+            [
+              "self",
+              "app",
+              "scope",
+              "portal_factory"
+            ],
+            false,
+            96
+          ],
+          [
+            "_TestClientResponseStream.__init__",
+            [
+              "self",
+              "body",
+              "exit_stack"
+            ],
+            false,
+            199
+          ],
+          [
+            "_TestClientTransport.__init__",
+            [
+              "self",
+              "app",
+              "portal_factory",
+              "raise_server_exceptions",
+              "root_path",
+              "client",
+              "app_state"
+            ],
+            false,
+            211
+          ],
+          [
+            "TestClient.__init__",
+            [
+              "self",
+              "app",
+              "base_url",
+              "raise_server_exceptions",
+              "root_path",
+              "backend",
+              "backend_options",
+              "cookies",
+              "headers",
+              "follow_redirects",
+              "client"
+            ],
+            false,
+            445
+          ]
+        ],
+        "exports": {},
+        "guards": [],
+        "imports": []
+      }
+    },
+    "url": "https://files.pythonhosted.org/packages/88/2e/947cfe02def9371c07cd5bf5b6b61c829e9aecb9904db02a66cfafbc1eec/starlette-1.10.0-py3-none-any.whl",
+    "wheel": "starlette-1.10.0-py3-none-any.whl"
+  }
+}

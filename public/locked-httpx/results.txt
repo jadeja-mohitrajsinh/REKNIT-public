@@ -1,0 +1,100 @@
+Anthropic=0.39.0 Starlette=0.36.3
+WARNING: The directory '/nonexistent/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+No broken requirements found.
+test_asgi (test_clients.Compatibility.test_asgi) ... ERROR
+test_sdk (test_clients.Compatibility.test_sdk) ... ERROR
+
+======================================================================
+ERROR: test_asgi (test_clients.Compatibility.test_asgi)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/app/test_clients.py", line 14, in test_asgi
+    with TestClient(Starlette()) as browser:
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/0.39.0-0.36.3/lib/python3.12/site-packages/starlette/testclient.py", line 429, in __init__
+    super().__init__(
+TypeError: Client.__init__() got an unexpected keyword argument 'app'
+
+======================================================================
+ERROR: test_sdk (test_clients.Compatibility.test_sdk)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/app/test_clients.py", line 10, in test_sdk
+    with Anthropic(api_key="unused") as sdk:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/0.39.0-0.36.3/lib/python3.12/site-packages/anthropic/_client.py", line 117, in __init__
+    super().__init__(
+  File "/tmp/0.39.0-0.36.3/lib/python3.12/site-packages/anthropic/_base_client.py", line 856, in __init__
+    self._client = http_client or SyncHttpxClientWrapper(
+                                  ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/0.39.0-0.36.3/lib/python3.12/site-packages/anthropic/_base_client.py", line 754, in __init__
+    super().__init__(**kwargs)
+TypeError: Client.__init__() got an unexpected keyword argument 'proxies'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.006s
+
+FAILED (errors=2)
+Anthropic=0.39.0 Starlette=0.37.2
+WARNING: The directory '/nonexistent/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+No broken requirements found.
+test_asgi (test_clients.Compatibility.test_asgi) ... ok
+test_sdk (test_clients.Compatibility.test_sdk) ... ERROR
+
+======================================================================
+ERROR: test_sdk (test_clients.Compatibility.test_sdk)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/app/test_clients.py", line 10, in test_sdk
+    with Anthropic(api_key="unused") as sdk:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/0.39.0-0.37.2/lib/python3.12/site-packages/anthropic/_client.py", line 117, in __init__
+    super().__init__(
+  File "/tmp/0.39.0-0.37.2/lib/python3.12/site-packages/anthropic/_base_client.py", line 856, in __init__
+    self._client = http_client or SyncHttpxClientWrapper(
+                                  ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/0.39.0-0.37.2/lib/python3.12/site-packages/anthropic/_base_client.py", line 754, in __init__
+    super().__init__(**kwargs)
+TypeError: Client.__init__() got an unexpected keyword argument 'proxies'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.022s
+
+FAILED (errors=1)
+Anthropic=0.40.0 Starlette=0.36.3
+WARNING: The directory '/nonexistent/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+No broken requirements found.
+test_asgi (test_clients.Compatibility.test_asgi) ... ERROR
+test_sdk (test_clients.Compatibility.test_sdk) ... ok
+
+======================================================================
+ERROR: test_asgi (test_clients.Compatibility.test_asgi)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/app/test_clients.py", line 14, in test_asgi
+    with TestClient(Starlette()) as browser:
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/0.40.0-0.36.3/lib/python3.12/site-packages/starlette/testclient.py", line 429, in __init__
+    super().__init__(
+TypeError: Client.__init__() got an unexpected keyword argument 'app'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.033s
+
+FAILED (errors=1)
+Anthropic=0.40.0 Starlette=0.37.2
+WARNING: The directory '/nonexistent/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+No broken requirements found.
+test_asgi (test_clients.Compatibility.test_asgi) ... ok
+test_sdk (test_clients.Compatibility.test_sdk) ... /tmp/0.40.0-0.37.2/lib/python3.12/site-packages/anyio/streams/memory.py:360: ResourceWarning: Unclosed <MemoryObjectSendStream at 7ef599c1e660>
+  warnings.warn(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/0.40.0-0.37.2/lib/python3.12/site-packages/anyio/streams/memory.py:207: ResourceWarning: Unclosed <MemoryObjectReceiveStream at 7ef599c1e630>
+  warnings.warn(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.054s
+
+OK

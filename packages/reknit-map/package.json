@@ -1,0 +1,50 @@
+{
+  "name": "reknit-map",
+  "version": "0.2.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Local incremental Python and TypeScript code intelligence for developers and agents",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "reknit-map": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "src",
+    "test",
+    "benchmark",
+    "tsconfig.json",
+    "DESIGN.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "format": "prettier --write src test benchmark/run.js",
+    "prepack": "npm run build",
+    "test": "npm run build && node --test test/*.test.js",
+    "benchmark": "npm run build && node benchmark/run.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.2",
+    "@types/node": "^24.19.5",
+    "diff": "^8.0.3",
+    "gpt-tokenizer": "^3.4.0",
+    "ignore": "^7.0.5",
+    "tree-sitter-wasms": "0.1.13",
+    "typescript": "5.9.3",
+    "vscode-languageserver": "^9.0.1",
+    "vscode-uri": "^3.1.0",
+    "web-tree-sitter": "0.25.10",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}

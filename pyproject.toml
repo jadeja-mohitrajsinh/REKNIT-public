@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "reknit"
+version = "0.1.0"
+description = "Evidence-based Python dependency repair plans"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["packaging>=24.2", "tomli>=2; python_version < '3.11'"]
+
+[project.scripts]
+reknit = "snippetcompat.cli:main"
+snippetcompat = "snippetcompat.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["snippetcompat"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/snippetcompat", "/pyproject.toml", "/README.md"]
